@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import service from "../services/index.services";
 
@@ -26,6 +26,22 @@ function HomePage() {
 
   // the filter panel is closed until I tap "Filters"
   const [showFilters, setShowFilters] = useState(false);
+
+  // true while the list is scrolling, so the sand scroll bar shows
+  const [isScrolling, setIsScrolling] = useState(false);
+
+  // useRef keeps the timer between renders without showing anything on screen
+  const scrollTimer = useRef(null);
+
+  const handleListScroll = () => {
+    setIsScrolling(true);
+
+    // the timer starts again on every scroll, so the bar hides 1 second after the scrolling stops
+    clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => {
+      setIsScrolling(false);
+    }, 1000);
+  };
 
   // I ask the backend again every time a filter changes
   useEffect(() => {
@@ -75,44 +91,52 @@ function HomePage() {
     emptyMessage = "No places match these filters";
   }
 
+  // is-scrolling shows the sand scroll bar (the style is in glass.css)
+  let listClass = "home-list glass";
+  if (isScrolling) {
+    listClass = "home-list glass is-scrolling";
+  }
+
   return (
     // home-page lets the map use the full width, even on big screens
     <div className="home-page">
-      {/* one small row on top: the Filters button and, on phones, the Map / List buttons */}
-      <div className="home-toolbar">
-        <button className="ws-btn ws-btn--outline" onClick={() => setShowFilters(true)}>
-          Filters
-          {/* coral circle with the number of filters that are on */}
-          {filterCount > 0 && <span className="filter-count">{filterCount}</span>}
-        </button>
-
-        <MapListToggle view={view} setView={setView} />
-      </div>
-
-      {showFilters && (
-        <FilterPanel
-          filterType={filterType}
-          setFilterType={setFilterType}
-          filterFeatures={filterFeatures}
-          setFilterFeatures={setFilterFeatures}
-          filterVisited={filterVisited}
-          setFilterVisited={setFilterVisited}
-          closePanel={() => setShowFilters(false)}
-        />
-      )}
-
       {/* show-map or show-list tells the CSS what to show on phones. On big screens both show */}
       <div className={"home-layout show-" + view}>
-        <div className="home-list">
+        {/* the map is the background, everything else floats on top of it */}
+        <div className="home-map">
+          <PlaceMap places={places} />
+        </div>
+
+        {/* one small row on top of the map: the Filters button and, on phones, the Map / List buttons */}
+        <div className="home-toolbar">
+          <button className="ws-btn ws-btn--outline" onClick={() => setShowFilters(true)}>
+            Filters
+            {/* coral circle with the number of filters that are on */}
+            {filterCount > 0 && <span className="filter-count">{filterCount}</span>}
+          </button>
+
+          <MapListToggle view={view} setView={setView} />
+        </div>
+
+        {showFilters && (
+          <FilterPanel
+            filterType={filterType}
+            setFilterType={setFilterType}
+            filterFeatures={filterFeatures}
+            setFilterFeatures={setFilterFeatures}
+            filterVisited={filterVisited}
+            setFilterVisited={setFilterVisited}
+            closePanel={() => setShowFilters(false)}
+          />
+        )}
+
+        {/* the list floats on the map as a glass panel */}
+        <div className={listClass} onScroll={handleListScroll}>
           {places.length === 0 && <p>{emptyMessage}</p>}
 
           {places.map((eachPlace) => {
             return <PlaceCard key={eachPlace._id} place={eachPlace} />;
           })}
-        </div>
-
-        <div className="home-map">
-          <PlaceMap places={places} />
         </div>
       </div>
     </div>

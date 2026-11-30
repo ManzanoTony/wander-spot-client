@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import placeholderImg from "../assets/place-placeholder.svg";
+import placeholderImg from "../assets/place-placeholder-glass.svg";
 
 // one place in the list. The whole card is a link to its details
 function PlaceCard(props) {

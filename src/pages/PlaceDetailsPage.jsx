@@ -5,7 +5,7 @@ import service from "../services/index.services";
 
 import PlaceMap from "../components/PlaceMap";
 import Loader from "../components/Loader";
-import placeholderImg from "../assets/place-placeholder.svg";
+import placeholderImg from "../assets/place-placeholder-glass.svg";
 
 // here go the photo, info, mini map and reviews of one place
 function PlaceDetailsPage() {

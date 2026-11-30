@@ -1,0 +1,207 @@
+/* glass style, like the new Apple style: see-through, blurry and a bit shiny.
+   It only looks good with the map behind it, so I only use it on the home page.
+   Everything about the glass is in this file, so it's easy to remove */
+
+/* ---------- the glass look ---------- */
+
+.glass {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); /* Safari needs this one */
+  backdrop-filter: blur(16px) saturate(170%); /* blurs what is behind */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), /* the shine on the top edge */
+    0 8px 24px rgba(15, 92, 99, 0.18);
+}
+
+/* the Filters and Map / List buttons that are not chosen */
+.home-toolbar .ws-btn--outline {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+/* zoom buttons on the map: one rounded glass pill with + and - inside.
+   The blur goes on the pill, not on each button, if not Chrome shows square corners */
+.home-map .leaflet-bar {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+/* the buttons are see-through, the pill gives the glass look */
+.home-map .leaflet-bar a {
+  background: transparent;
+  border-radius: 0;
+  color: var(--color-text);
+}
+
+/* soft white line between + and - instead of the grey one */
+.home-map .leaflet-bar a:first-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.home-map .leaflet-bar a:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* the small box that opens when I tap a pin */
+.home-map .leaflet-popup-content-wrapper,
+.home-map .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  color: var(--color-text);
+}
+
+/* the cards inside the glass list are a bit see-through, without their own blur (faster on phones) */
+.home-list .place-card {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* the scroll bar of the list: no white lane behind it, and a thin round sand bar
+   that only shows while I scroll (HomePage adds is-scrolling for 1 second) */
+.home-list {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent; /* hidden when I'm not scrolling */
+}
+
+.home-list.is-scrolling {
+  scrollbar-color: #E9C98A transparent; /* sand bar, no lane */
+}
+
+/* the same for Safari, which uses its own way */
+.home-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.home-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.home-list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.home-list.is-scrolling::-webkit-scrollbar-thumb {
+  background: #E9C98A;
+}
+
+/* people who turn on "Reduce transparency" on their phone or Mac get solid colors */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .home-toolbar .ws-btn--outline,
+  .home-map .leaflet-bar,
+  .home-map .leaflet-popup-content-wrapper,
+  .home-map .leaflet-popup-tip,
+  .home-list .place-card {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- home: the map in the background, everything else on top ---------- */
+
+.home-layout {
+  position: relative;
+  display: block;
+  height: calc(100dvh - var(--topbar-h) - 32px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* the map fills the whole box, also in the list view (it stays behind, blurred) */
+.home-map,
+.home-layout.show-list .home-map {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* keeps Leaflet's own layers under the floating things */
+}
+
+.home-map .leaflet-container {
+  height: 100%;
+}
+
+/* the zoom buttons go to the right, so they don't sit under the Filters button or the list */
+.home-map .leaflet-top.leaflet-left {
+  left: auto;
+  right: 0;
+  top: 60px;
+}
+
+.home-map .leaflet-left .leaflet-control {
+  margin-left: 0;
+  margin-right: 12px;
+}
+
+/* the Filters and Map / List buttons float on the top of the map */
+.home-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none; /* the empty space between the buttons lets me use the map */
+}
+
+.home-toolbar button {
+  pointer-events: auto;
+}
+
+/* phones: the list is a glass panel over the map, with space at the bottom for the map credits */
+.home-list {
+  position: absolute;
+  top: 68px;
+  left: 12px;
+  right: 12px;
+  bottom: 36px;
+  z-index: 1;
+  height: auto;
+  overflow-y: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+/* big screens: the list is always there, on the left, and the filter panel opens next to it */
+@media (min-width: 900px) {
+  .home-layout {
+    display: block;
+  }
+
+  .home-list {
+    right: auto;
+    width: 380px;
+    bottom: 12px;
+    height: auto;
+  }
+
+  .home-layout .filter-panel {
+    position: absolute;
+    top: 68px;
+    left: 404px;
+    z-index: 2;
+    width: min(560px, calc(100% - 416px));
+    max-height: calc(100% - 80px);
+    overflow-y: auto;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+}

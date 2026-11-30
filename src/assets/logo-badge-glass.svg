@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="175 60 450 450" width="64" height="64">
+  <title>WanderSpot logo (glass)</title>
+  <defs>
+    <clipPath id="badge"><circle cx="400" cy="270" r="196"/></clipPath>
+  
+    <!-- glass: shine from the top left, like light on glass -->
+    <linearGradient id="glassShine" x1="0" y1="0" x2="0.7" y2="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- glass: soft light on the bottom edge -->
+    <linearGradient id="glassEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.35"/>
+    </linearGradient>
+    <!-- glass: shine on the pin -->
+    <linearGradient id="pinShine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- soft shadow under the badge, so it floats -->
+    <filter id="floatShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- glass: soft floating shadow -->
+  <ellipse cx="400" cy="478" rx="170" ry="22" fill="#0F5C63" opacity="0.25" filter="url(#floatShadow)"/>
+
+  <!-- ===== badge scene (clipped to the circle) ===== -->
+  <g clip-path="url(#badge)">
+    <!-- sky -->
+    <rect x="190" y="60" width="420" height="420" fill="#D3F2F0"/>
+    <!-- sun -->
+    <circle cx="292" cy="150" r="30" fill="#F6C667"/>
+    <!-- clouds -->
+    <g fill="#FFFFFF" stroke="#0F5C63" stroke-width="4">
+      <path d="M488.1 194.5 A14.8 11 0 0 1 490.7 174.5 A18.8 14 0 0 1 523 166.5 A17.5 13 0 0 1 552.5 172.5 A14.8 11 0 0 1 571.3 188.5 A12.1 9 0 0 1 557.9 202.5 A14.8 11 0 0 1 531 206.5 A14.8 11 0 0 1 504.2 205.5 A12.1 9 0 0 1 488.1 194.5 Z"/>
+      <path d="M222.7 203.3 A12.4 9.2 0 0 1 225 186.5 A15.7 11.7 0 0 1 251.9 179.8 A14.6 10.9 0 0 1 276.7 184.9 A12.4 9.2 0 0 1 292.4 198.3 A10.1 7.5 0 0 1 281.2 210 A12.4 9.2 0 0 1 258.7 213.3 A12.4 9.2 0 0 1 236.2 212.5 A10.1 7.5 0 0 1 222.7 203.3 Z"/>
+    </g>
+
+    <!-- back mountain range -->
+    <path d="M190 330 L270 236 L318 282 L372 214 L404 244 L452 168 L520 262 L560 226 L620 300 L620 340 L190 340 Z"
+          fill="#1FA2A6" stroke="#0F5C63" stroke-width="5" stroke-linejoin="round"/>
+    <!-- sunny faces (sand) -->
+    <path d="M452 168 L520 262 L470 262 L462 214 Z" fill="#F6C667"/>
+    <path d="M270 236 L318 282 L286 282 Z" fill="#F6C667"/>
+    <path d="M560 226 L620 300 L585 300 Z" fill="#F6C667"/>
+    <!-- snow cap -->
+    <path d="M452 168 L476 202 L464 196 L452 210 L440 196 L430 202 Z" fill="#FFFFFF" stroke="#0F5C63" stroke-width="4" stroke-linejoin="round"/>
+    <!-- redraw main peak outline on top -->
+    <path d="M372 214 L404 244 L452 168 L520 262" fill="none" stroke="#0F5C63" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- lake -->
+    <rect x="190" y="326" width="420" height="70" fill="#5CC9C6"/>
+    <path d="M190 326 L610 326" stroke="#0F5C63" stroke-width="5"/>
+    <!-- mountain reflections + ripples -->
+    <path d="M400 330 L452 372 L504 330 Z" fill="#3DB5B3"/>
+    <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M232 346 L276 346"/>
+      <path d="M300 364 L356 364"/>
+      <path d="M520 352 L572 352"/>
+      <path d="M440 382 L478 382"/>
+    </g>
+
+    <!-- shore -->
+    <path d="M190 396 Q300 384 400 392 Q500 400 610 388 L610 480 L190 480 Z" fill="#F6C667" stroke="#0F5C63" stroke-width="5"/>
+
+    <!-- pine trees -->
+    <g fill="#0F5C63">
+      <path d="M248 300 L268 336 L259 336 L276 364 L266 364 L284 394 L212 394 L230 364 L220 364 L237 336 L228 336 Z"/>
+      <path d="M290 330 L304 354 L298 354 L310 374 L303 374 L316 396 L264 396 L277 374 L270 374 L282 354 L276 354 Z"/>
+      <path d="M560 296 L580 332 L571 332 L588 360 L578 360 L596 392 L524 392 L542 360 L532 360 L549 332 L540 332 Z"/>
+      <path d="M520 328 L534 352 L528 352 L540 372 L533 372 L546 394 L494 394 L507 372 L500 372 L512 352 L506 352 Z"/>
+    </g>
+  </g>
+
+  <!-- glass: frosted shine and edge light on top of the scene -->
+  <g clip-path="url(#badge)">
+    <rect x="190" y="60" width="420" height="420" fill="url(#glassShine)"/>
+    <rect x="190" y="60" width="420" height="420" fill="url(#glassEdge)"/>
+    <path d="M232 170 Q300 96 400 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- badge ring -->
+  <circle cx="400" cy="270" r="196" fill="none" stroke="#0F5C63" stroke-width="8"/>
+  <!-- glass: white rim inside the ring -->
+  <circle cx="400" cy="270" r="189" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="5"/>
+
+  <!-- ===== GPS pin over the main peak ===== -->
+  <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
+        fill="#F07C5A" stroke="#0F5C63" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="452" cy="99" r="12" fill="#FFFFFF" stroke="#0F5C63" stroke-width="4"/>
+  <!-- glass: shine on the pin -->
+  <path d="M428 92 Q430 74 448 70" fill="none" stroke="url(#pinShine)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- ===== camper (breaks out of the circle at the bottom) ===== -->
+  <g stroke="#0F5C63" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- roof rack -->
+    <path d="M318 384 L318 372 L452 372 L452 384 M352 372 L352 384 M386 372 L386 384 M420 372 L420 384" fill="none"/>
+    <!-- body -->
+    <path d="M314 384 L474 384 Q496 384 502 406 L510 444 Q512 476 492 478 L300 478 Q284 478 284 462 L284 402 Q284 384 314 384 Z" fill="#FFF7E8"/>
+    <!-- coral roof stripe -->
+    <path d="M286 400 Q290 386 314 386 L474 386 Q492 386 498 402 Z" fill="#F07C5A" stroke="none"/>
+    <path d="M284 402 L500 402" fill="none"/>
+    <!-- windows -->
+    <rect x="300" y="414" width="40" height="28" rx="5" fill="#5CC9C6"/>
+    <rect x="352" y="414" width="40" height="28" rx="5" fill="#5CC9C6"/>
+    <path d="M456 414 L484 414 Q492 414 494 422 L498 442 L456 442 Z" fill="#5CC9C6"/>
+    <!-- door -->
+    <rect x="404" y="414" width="40" height="64" rx="4" fill="#F6C667"/>
+    <circle cx="436" cy="448" r="3" fill="#0F5C63" stroke="none"/>
+    <!-- belt line -->
+    <path d="M284 454 L404 454 M444 454 L510 454" fill="none" stroke-width="4"/>
+    <!-- headlight -->
+    <circle cx="502" cy="462" r="5" fill="#F6C667" stroke-width="3"/>
+    <!-- bumper -->
+    <path d="M278 480 L516 480" fill="none"/>
+    <!-- wheels -->
+    <circle cx="336" cy="482" r="22" fill="#0F5C63"/>
+    <circle cx="336" cy="482" r="8" fill="#D3F2F0" stroke="none"/>
+    <circle cx="466" cy="482" r="22" fill="#0F5C63"/>
+    <circle cx="466" cy="482" r="8" fill="#D3F2F0" stroke="none"/>
+  </g>
+
+  <!-- ===== wordmark ===== -->
+  <text x="400" y="590" text-anchor="middle" fill="#13878D"
+        font-family="Avenir Next, Montserrat, Helvetica Neue, Arial, sans-serif"
+        font-size="78" font-weight="800" letter-spacing="4">WANDERSPOT</text>
+  <text x="400" y="638" text-anchor="middle" fill="#E5694A"
+        font-family="Avenir Next, Montserrat, Helvetica Neue, Arial, sans-serif"
+        font-size="25" font-weight="600" letter-spacing="8">CREATE A HAPPY PLACE</text>
+</svg>

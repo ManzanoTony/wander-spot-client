@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
-import logoBadge from "../assets/logo-badge.svg";
+import logoBadge from "../assets/logo-badge-glass.svg";
 
 // menu on top of every page. The links change if I'm logged in or not
 function Navbar() {

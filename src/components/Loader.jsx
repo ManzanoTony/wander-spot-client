@@ -1,4 +1,4 @@
-import loaderImg from "../assets/wanderspot-loader.svg";
+import loaderImg from "../assets/wanderspot-loader-glass.svg";
 
 // shows my wanderspot spinner while loading data from the server
 function Loader() {

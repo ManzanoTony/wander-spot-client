@@ -5,6 +5,9 @@ import "./index.css";
 // the styles Leaflet needs so the map and the pins look right
 import "leaflet/dist/leaflet.css";
 
+// the glass style for the home page. It goes last, so it wins over the other styles
+import "./glass.css";
+
 import { BrowserRouter } from "react-router-dom";
 import { AuthWrapper } from "./context/auth.context.jsx";
 
