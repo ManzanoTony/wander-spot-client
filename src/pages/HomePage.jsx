@@ -33,7 +33,8 @@ function HomePage() {
   }
 
   return (
-    <div>
+    // home-page lets the map use the full width, even on big screens
+    <div className="home-page">
       <PlaceMap places={places} />
     </div>
   );

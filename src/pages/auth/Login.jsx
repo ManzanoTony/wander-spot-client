@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/auth.context";
 import service from "../../services/index.services";
+import paddleSurfImg from "../../assets/paddle-surf.svg";
 
 // login form
 function Login() {
@@ -48,38 +49,41 @@ function Login() {
   };
 
   return (
-    <div>
-      <h1>Log in</h1>
+    // on big screens the drawing goes next to the form, on phones it's a small banner on top
+    <div className="auth-page">
+      <img className="auth-art" src={paddleSurfImg} alt="" />
 
-      <form onSubmit={handleLogin}>
-        <label>Email:</label>
-        <input
-          type="email"
-          name="email"
-          value={email}
-          onChange={handleEmailChange}
-        />
+      <div className="auth-card">
+        <h1>Log in</h1>
 
-        <br />
+        <form onSubmit={handleLogin}>
+          <label>Email:</label>
+          <input
+            className="ws-input"
+            type="email"
+            name="email"
+            value={email}
+            onChange={handleEmailChange}
+          />
 
-        <label>Password:</label>
-        <input
-          type="password"
-          name="password"
-          value={password}
-          onChange={handlePasswordChange}
-        />
+          <label>Password:</label>
+          <input
+            className="ws-input"
+            type="password"
+            name="password"
+            value={password}
+            onChange={handlePasswordChange}
+          />
 
-        <br />
+          <button className="ws-btn" type="submit">Log in</button>
 
-        <button type="submit">Log in</button>
+          {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
+        </form>
 
-        {errorMessage && <p>{errorMessage}</p>}
-      </form>
-
-      <p>
-        No account yet? <Link to="/signup">Sign up</Link>
-      </p>
+        <p>
+          No account yet? <Link to="/signup">Sign up</Link>
+        </p>
+      </div>
     </div>
   );
 }

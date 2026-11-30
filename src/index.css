@@ -1,1 +1,241 @@
-  
+/* colors, fonts and base styles for WanderSpot */
+
+:root {
+  /* my colors, taken from the logo */
+  --ws-turquoise: #1FA2A6;        /* main turquoise, for icons and borders */
+  --ws-turquoise-deep: #0F7C82;   /* darker turquoise for buttons and the navbar, white text reads well on it */
+  --ws-turquoise-deeper: #0E7177; /* even darker, when I hover or press a button */
+  --ws-turquoise-light: #5CC9C6;  /* light turquoise, like the lake */
+  --ws-aqua: #D3F2F0;             /* light blue like the sky, for soft backgrounds */
+  --ws-aqua-soft: #EEF9F8;        /* the page background */
+  --ws-coral: #F07C5A;            /* coral, like the pin in the logo */
+  --ws-coral-strong: #E5694A;     /* stronger coral for coral buttons */
+  --ws-sand: #F6C667;             /* yellow like the sun, for the rating stars */
+  --ws-teal: #0F5C63;             /* dark teal for text and outlines */
+  --ws-white: #FFFFFF;
+
+  /* the colors I use in my components. If I change one here, it changes everywhere */
+  --color-bg: var(--ws-aqua-soft);
+  --color-surface: var(--ws-white);          /* cards and forms */
+  --color-surface-alt: var(--ws-aqua);       /* small labels and highlighted parts */
+  --color-text: var(--ws-teal);
+  --color-text-muted: #3D7A80;
+  --color-primary: var(--ws-turquoise-deep);
+  --color-primary-hover: var(--ws-turquoise-deeper);
+  --color-on-primary: var(--ws-white);
+  --color-brand: var(--ws-turquoise);
+  --color-accent: var(--ws-coral-strong);
+  --color-on-accent: var(--ws-white);
+  --color-star: var(--ws-sand);
+  --color-border: #BFE3E1;
+  --color-focus: var(--ws-coral);
+  --color-error: #C0392B;
+  --color-success: var(--ws-turquoise-deep);
+  --color-backdrop: rgba(15, 92, 99, 0.45);
+
+  /* round corners, shadows and spaces */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(15, 92, 99, 0.12);
+  --shadow: 0 6px 18px rgba(15, 92, 99, 0.14);
+  --shadow-lg: 0 14px 34px rgba(15, 92, 99, 0.2);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --tap: 44px;                  
+
+  /* heights of the top bar and the bottom menu on phones */
+  --topbar-h: 56px;
+  --bottomnav-h: 64px;
+
+  /* my font */
+  --font: "Nunito", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* speeds for the animations */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 520ms;
+
+  color-scheme: light;
+}
+
+/* dark mode colors, for later when I add the ThemeContext */
+:root[data-theme="dark"] {
+  --color-bg: #0B2B2F;
+  --color-surface: #123A3F;
+  --color-surface-alt: #1A4A50;
+  --color-text: #E6F6F5;
+  --color-text-muted: #9CC9C8;
+  --color-primary: #2BB8BC;
+  --color-primary-hover: #49C9CC;
+  --color-on-primary: #0B2B2F;
+  --color-brand: #2BB8BC;
+  --color-accent: #F58A6A;
+  --color-on-accent: #0B2B2F;
+  --color-border: #24555B;
+  --color-focus: #F58A6A;
+  --color-error: #FF8A7A;
+  --color-success: #2BB8BC;
+  --color-backdrop: rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+/* basic styles for the whole page */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur) ease, color var(--dur) ease;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--ws-turquoise-light);
+  color: var(--ws-teal);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* small pieces I can reuse with a className */
+
+/* buttons: className="ws-btn", plus ws-btn--outline or ws-btn--accent for the other styles */
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) ease;
+}
+.ws-btn:hover { background: var(--color-primary-hover); }
+.ws-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.ws-btn--outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.ws-btn--outline:hover { background: var(--color-surface-alt); }
+.ws-btn--accent { background: var(--color-accent); color: var(--color-on-accent); }
+.ws-btn--accent:hover { filter: brightness(0.95); background: var(--color-accent); }
+.ws-btn--danger { background: transparent; color: var(--color-error); border-color: var(--color-error); }
+
+/* round + button to add a place */
+.ws-fab {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+
+/* cards for places and panels */
+.ws-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+/* small labels for the features, like dog friendly */
+.ws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* inputs. The text must be 16px or the iPhone zooms in when I tap them */
+.ws-input,
+.ws-select,
+.ws-textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.ws-input:focus,
+.ws-select:focus,
+.ws-textarea:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 25%, transparent);
+}
+.ws-error-text {
+  color: var(--color-error);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* rating stars */
+.ws-star { color: var(--color-star); }
+.ws-star--empty { color: var(--color-border); }

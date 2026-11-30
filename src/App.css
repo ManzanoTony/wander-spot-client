@@ -14,3 +14,133 @@
   justify-content: center;
   padding: 40px;
 }
+
+/* the menu on top: links in a row, wrapping to a second line if the phone is narrow */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  min-height: var(--topbar-h);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* the first link is the logo and the app name, a bit bigger */
+.navbar a:first-child {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-right: auto;
+}
+
+/* the logo sits next to the word WanderSpot */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navbar-brand img {
+  width: 36px;
+  height: 36px;
+}
+
+/* the teardrop map pin (the drawing is in PlaceMap.jsx). It fills the 30 x 40 box Leaflet gives it */
+.map-pin {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* space around every page */
+.page {
+  padding: var(--space-4);
+}
+
+/* on big screens every page stops at 1100px and stays in the middle, so there is less empty space */
+.page > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* but the home map uses the full width */
+.page > .home-page {
+  max-width: none;
+}
+
+/* login and signup: on phones the drawing is a small banner above the form */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.auth-art {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center 80%; /* on phones I show the lower part, so the board and the dog are visible */
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--ws-teal);
+}
+
+/* the white box around the form */
+.auth-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+}
+
+.auth-card form {
+  max-width: none;
+}
+
+/* on big screens (laptop, iPad landscape) the form is on the left and the drawing on the right */
+@media (min-width: 900px) {
+  .auth-page {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: calc(100dvh - var(--topbar-h) - 48px);
+  }
+
+  .auth-card {
+    flex: 1;
+    padding: var(--space-6);
+  }
+
+  .auth-art {
+    flex: 1;
+    order: 2;
+    height: auto;
+    max-height: 480px;
+  }
+}
+
+/* forms: each label on top of its input, with space between the fields */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 400px;
+}
+
+form label {
+  font-weight: 700;
+  margin-top: var(--space-2);
+}
+
+form button {
+  margin-top: var(--space-3);
+}

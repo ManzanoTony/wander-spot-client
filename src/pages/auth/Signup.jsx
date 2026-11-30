@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import service from "../../services/index.services";
+import paddleSurfImg from "../../assets/paddle-surf.svg";
 
 // signup form
 function Signup() {
@@ -43,48 +44,50 @@ function Signup() {
   };
 
   return (
-    <div>
-      <h1>Sign up</h1>
+    // on big screens the drawing goes next to the form, on phones it's a small banner on top
+    <div className="auth-page">
+      <img className="auth-art" src={paddleSurfImg} alt="" />
 
-      <form onSubmit={handleSignup}>
-        <label>Email:</label>
-        <input
-          type="email"
-          name="email"
-          value={email}
-          onChange={handleEmailChange}
-        />
+      <div className="auth-card">
+        <h1>Sign up</h1>
 
-        <br />
+        <form onSubmit={handleSignup}>
+          <label>Email:</label>
+          <input
+            className="ws-input"
+            type="email"
+            name="email"
+            value={email}
+            onChange={handleEmailChange}
+          />
 
-        <label>Username:</label>
-        <input
-          type="text"
-          name="username"
-          value={username}
-          onChange={handleUsernameChange}
-        />
+          <label>Username:</label>
+          <input
+            className="ws-input"
+            type="text"
+            name="username"
+            value={username}
+            onChange={handleUsernameChange}
+          />
 
-        <br />
+          <label>Password:</label>
+          <input
+            className="ws-input"
+            type="password"
+            name="password"
+            value={password}
+            onChange={handlePasswordChange}
+          />
 
-        <label>Password:</label>
-        <input
-          type="password"
-          name="password"
-          value={password}
-          onChange={handlePasswordChange}
-        />
+          <button className="ws-btn" type="submit">Sign up</button>
 
-        <br />
+          {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
+        </form>
 
-        <button type="submit">Sign up</button>
-
-        {errorMessage && <p>{errorMessage}</p>}
-      </form>
-
-      <p>
-        Already have an account? <Link to="/login">Log in</Link>
-      </p>
+        <p>
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
+      </div>
     </div>
   );
 }

@@ -23,6 +23,8 @@ function App() {
       {/* outside Routes, so it shows on every page */}
       <Navbar />
 
+      {/* the page class gives some space around every page */}
+      <main className="page">
       <Routes>
         <Route path="/" element={<HomePage />} />
 
@@ -41,6 +43,7 @@ function App() {
         <Route path="/error" element={<ErrorPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </main>
     </div>
   );
 }

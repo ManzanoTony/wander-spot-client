@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
+import logoBadge from "../assets/logo-badge.svg";
 
 // menu on top of every page. The links change if I'm logged in or not
 function Navbar() {
@@ -17,8 +18,12 @@ function Navbar() {
   };
 
   return (
-    <nav>
-      <Link to="/">WanderSpot</Link>
+    <nav className="navbar">
+      {/* my logo and the app name, both take me home */}
+      <Link to="/" className="navbar-brand">
+        <img src={logoBadge} alt="" />
+        WanderSpot
+      </Link>
 
       {/* only when nobody is logged in */}
       {!loggedUser && <Link to="/login">Log in</Link>}
@@ -28,7 +33,7 @@ function Navbar() {
       {loggedUser && <Link to="/places/new">Add place</Link>}
       {loggedUser && <Link to="/my-places">My places</Link>}
       {loggedUser && <span>Hi, {loggedUser.username}</span>}
-      {loggedUser && <button onClick={handleLogout}>Log out</button>}
+      {loggedUser && <button className="ws-btn ws-btn--outline" onClick={handleLogout}>Log out</button>}
     </nav>
   );
 }
