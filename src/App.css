@@ -1,0 +1,16 @@
+/* without a height the map is invisible. dvh follows the real screen height on phones (the Safari address bar changes it) */
+.leaflet-container {
+  height: 75dvh;
+  width: 100%;
+}
+
+/*  small map in the place details page */
+.leaflet-container.mini-map {
+  height: 250px;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}

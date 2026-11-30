@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import service from "../services/index.services";
+import Loader from "../components/Loader";
 
 const AuthContext = createContext();
 
@@ -47,7 +48,7 @@ function AuthWrapper(props) {
   }, []);
 
   if (isAuthenticating) {
-    return <h2>...Authenticating</h2>;
+    return <Loader />;
   }
 
   return (
