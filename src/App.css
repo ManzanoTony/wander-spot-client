@@ -4,6 +4,12 @@
   width: 100%;
 }
 
+/* Leaflet mixes the map squares (tiles) with a special blend mode, and in Chrome that shows thin
+   white lines between them. With the normal mode the lines are gone */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
 /*  small map in the place details page */
 .leaflet-container.mini-map {
   height: 250px;
@@ -13,6 +19,212 @@
   display: flex;
   justify-content: center;
   padding: 40px;
+}
+
+/* home page: the small row on top with the Filters button and the Map / List buttons */
+.home-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* the two Map / List buttons */
+.map-list-toggle {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* the filter panel. On phones it covers the whole screen, so it's easy to tap.
+   z-index puts it on top of the map (Leaflet uses numbers up to 1000) */
+.filter-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-panel > label {
+  font-weight: 700;
+  margin-top: var(--space-3);
+}
+
+/* one checkbox or radio with its text */
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+}
+
+.filter-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+.filter-features {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* on big screens the panel is a white box above the list and the map, with the features in 3 columns */
+@media (min-width: 900px) {
+  .filter-panel {
+    position: static;
+    margin-bottom: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+
+  .filter-features {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .filter-buttons {
+    justify-content: flex-end;
+  }
+}
+
+/* on phones I only show one of the two: the list or the map */
+.home-layout.show-map .home-list {
+  display: none;
+}
+
+.home-layout.show-list .home-map {
+  display: none;
+}
+
+.home-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* on big screens the list is on the left and the map on the right, and the buttons hide */
+@media (min-width: 900px) {
+  .map-list-toggle {
+    display: none;
+  }
+
+  .home-layout {
+    display: grid;
+    /* the list has a fixed width and the map takes the rest of the screen */
+    grid-template-columns: 380px 1fr;
+    gap: var(--space-4);
+  }
+
+  /* both show on big screens, even if the buttons said only one */
+  .home-layout.show-map .home-list,
+  .home-layout.show-list .home-map {
+    display: block;
+  }
+
+  /* the list scrolls by itself, so the map stays where it is */
+  .home-list {
+    height: calc(100dvh - var(--topbar-h) - 40px);
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+
+  .home-list .place-card {
+    margin-bottom: var(--space-3);
+  }
+
+  .home-map .leaflet-container {
+    height: calc(100dvh - var(--topbar-h) - 40px);
+  }
+}
+
+/* one place in the list: photo on the left, text on the right */
+.place-card {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* coral border on hover, like a chosen pin */
+.place-card:hover {
+  border-color: var(--ws-coral);
+}
+
+/* the been there / want to go tag on the cards */
+.place-tag {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* light coral with dark coral text, so small text is still easy to read */
+.place-tag--want {
+  background: #FCE5DC;
+  color: #A3442A;
+}
+
+.place-tag--been {
+  background: var(--ws-aqua);
+  color: var(--ws-turquoise-deep);
+}
+
+/* coral circle with the number of filters that are on */
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--ws-coral-strong);
+  color: var(--ws-white);
+  font-size: 0.85rem;
+}
+
+.place-card img {
+  width: 110px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.place-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 var(--space-1);
+}
+
+.place-card p {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.place-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
 /* the menu on top: links in a row, wrapping to a second line if the phone is narrow */
@@ -49,6 +261,13 @@
 .navbar-brand img {
   width: 36px;
   height: 36px;
+}
+
+/* coral Add place button, a bit smaller so it fits in the navbar */
+.navbar .navbar-add {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  color: var(--color-on-accent);
 }
 
 /* the teardrop map pin (the drawing is in PlaceMap.jsx). It fills the 30 x 40 box Leaflet gives it */

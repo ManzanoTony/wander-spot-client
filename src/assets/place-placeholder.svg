@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" width="800" height="680">
-  <title>WanderSpot logo (turquoise)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <title>No photo yet</title>
+
+  <!-- soft aqua box with the shape of a photo -->
+  <rect x="0" y="0" width="400" height="300" rx="16" fill="#D3F2F0"/>
+
+  <!-- my round logo badge in the middle, the same one as in the navbar -->
+  <svg x="110" y="60" width="180" height="180" viewBox="175 60 450 450">
   <defs>
     <clipPath id="badge"><circle cx="400" cy="270" r="196"/></clipPath>
   </defs>
@@ -89,11 +95,5 @@
     <circle cx="466" cy="482" r="8" fill="#D3F2F0" stroke="none"/>
   </g>
 
-  <!-- ===== wordmark ===== -->
-  <text x="400" y="590" text-anchor="middle" fill="#13878D"
-        font-family="Avenir Next, Montserrat, Helvetica Neue, Arial, sans-serif"
-        font-size="78" font-weight="800" letter-spacing="4">WANDERSPOT</text>
-  <text x="400" y="638" text-anchor="middle" fill="#E5694A"
-        font-family="Avenir Next, Montserrat, Helvetica Neue, Arial, sans-serif"
-        font-size="25" font-weight="600" letter-spacing="8">CREATE A HAPPY PLACE</text>
+  </svg>
 </svg>

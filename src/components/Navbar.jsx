@@ -30,7 +30,8 @@ function Navbar() {
       {!loggedUser && <Link to="/signup">Sign up</Link>}
 
       {/* only when I'm logged in */}
-      {loggedUser && <Link to="/places/new">Add place</Link>}
+      {/* the main action of the app, so it gets the coral button */}
+      {loggedUser && <Link to="/places/new" className="ws-btn ws-btn--accent navbar-add">Add place</Link>}
       {loggedUser && <Link to="/my-places">My places</Link>}
       {loggedUser && <span>Hi, {loggedUser.username}</span>}
       {loggedUser && <button className="ws-btn ws-btn--outline" onClick={handleLogout}>Log out</button>}

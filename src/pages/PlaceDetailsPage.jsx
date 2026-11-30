@@ -12,12 +12,10 @@ function PlaceDetailsPage() {
 
   const navigate = useNavigate();
 
-  // the id of the place comes from the URL: /places/:placeId
   const { placeId } = useParams();
 
   const { loggedUser } = useContext(AuthContext);
 
-  // null means the data did not arrive yet
   const [place, setPlace] = useState(null);
   const [reviews, setReviews] = useState(null);
 

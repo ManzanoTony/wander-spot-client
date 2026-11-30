@@ -7,7 +7,10 @@
   --ws-turquoise-deeper: #0E7177; /* even darker, when I hover or press a button */
   --ws-turquoise-light: #5CC9C6;  /* light turquoise, like the lake */
   --ws-aqua: #D3F2F0;             /* light blue like the sky, for soft backgrounds */
-  --ws-aqua-soft: #EEF9F8;        /* the page background */
+  --ws-aqua-soft: #EEF9F8;        /* very light aqua */
+  --ws-cream: #FBF6EC;            /* the page background, warm like sand */
+  --ws-sand-light: #FCEFD2;       /* light sand for the feature chips */
+  --ws-brown: #6B4E12;            /* dark brown text on the light sand */
   --ws-coral: #F07C5A;            /* coral, like the pin in the logo */
   --ws-coral-strong: #E5694A;     /* stronger coral for coral buttons */
   --ws-sand: #F6C667;             /* yellow like the sun, for the rating stars */
@@ -15,7 +18,7 @@
   --ws-white: #FFFFFF;
 
   /* the colors I use in my components. If I change one here, it changes everywhere */
-  --color-bg: var(--ws-aqua-soft);
+  --color-bg: var(--ws-cream);
   --color-surface: var(--ws-white);          /* cards and forms */
   --color-surface-alt: var(--ws-aqua);       /* small labels and highlighted parts */
   --color-text: var(--ws-teal);
@@ -27,7 +30,7 @@
   --color-accent: var(--ws-coral-strong);
   --color-on-accent: var(--ws-white);
   --color-star: var(--ws-sand);
-  --color-border: #BFE3E1;
+  --color-border: #E9DCC3;                   /* soft sand lines around cards, inputs and the navbar */
   --color-focus: var(--ws-coral);
   --color-error: #C0392B;
   --color-success: var(--ws-turquoise-deep);
@@ -202,8 +205,8 @@ img {
   gap: var(--space-1);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
-  background: var(--color-surface-alt);
-  color: var(--color-text);
+  background: var(--ws-sand-light); /* sand chips, so the cards are not all blue */
+  color: var(--ws-brown);
   font-size: 0.85rem;
   font-weight: 600;
 }

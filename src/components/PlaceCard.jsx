@@ -1,0 +1,50 @@
+import { Link } from "react-router-dom";
+import placeholderImg from "../assets/place-placeholder.svg";
+
+// one place in the list. The whole card is a link to its details
+function PlaceCard(props) {
+
+  const { place } = props;
+
+  // if the place has no photo yet, I show my badge placeholder
+  let imageSrc = placeholderImg;
+  if (place.imageUrl) {
+    imageSrc = place.imageUrl;
+  }
+
+  // small tag: coral for want to go, turquoise for been there
+  let visitedText = "Want to go";
+  let tagClass = "place-tag place-tag--want";
+  if (place.visited === true) {
+    visitedText = "Been there";
+    tagClass = "place-tag place-tag--been";
+  }
+
+  // I only show the first 3 features, so the card stays small
+  const someFeatures = place.features.slice(0, 3);
+
+  return (
+    <Link to={`/places/${place._id}`} className="place-card">
+      <img src={imageSrc} alt={place.name} />
+
+      <div className="place-card-info">
+        <h3>{place.name}</h3>
+        <p>
+          {place.type} <span className={tagClass}>{visitedText}</span>
+        </p>
+
+        <div className="place-card-chips">
+          {someFeatures.map((eachFeature) => {
+            return (
+              <span key={eachFeature} className="ws-chip">
+                {eachFeature}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export default PlaceCard;

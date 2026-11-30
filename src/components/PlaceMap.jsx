@@ -62,7 +62,6 @@ function PlaceMap(props) {
 
       {/* one pin for each place. Tapping the pin opens a small box with a link to the details */}
       {places.map((eachPlace) => {
-        // turquoise if we've been there, coral if we want to go
         let pinIcon = wantToGoPin;
         if (eachPlace.visited === true) {
           pinIcon = visitedPin;
