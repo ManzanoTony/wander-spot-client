@@ -1,4 +1,4 @@
-// here goes the same form, filled with the place data
+//  form, filled with the place data
 function EditPlacePage() {
   return (
     <div>

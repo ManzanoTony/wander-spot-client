@@ -12,23 +12,30 @@ import Signup from "./pages/auth/Signup";
 import ErrorPage from "./pages/ErrorPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
+// components
+import Navbar from "./components/Navbar";
+import OnlyPrivate from "./components/OnlyPrivate";
+import NotLogged from "./components/NotLogged";
+
 function App() {
   return (
     <div>
-      {/* the Navbar goes here later, so it shows on every page */}
+      {/* outside Routes, so it shows on every page */}
+      <Navbar />
 
       <Routes>
         <Route path="/" element={<HomePage />} />
 
         {/* places */}
-        <Route path="/places/new" element={<AddPlacePage />} />
+        <Route path="/places/new" element={<OnlyPrivate><AddPlacePage /></OnlyPrivate>} />
         <Route path="/places/:placeId" element={<PlaceDetailsPage />} />
-        <Route path="/places/:placeId/edit" element={<EditPlacePage />} />
-        <Route path="/my-places" element={<MyPlacesPage />} />
+        {/* OnlyPrivate checks I'm logged in. The page and the backend check the place is mine */}
+        <Route path="/places/:placeId/edit" element={<OnlyPrivate><EditPlacePage /></OnlyPrivate>} />
+        <Route path="/my-places" element={<OnlyPrivate><MyPlacesPage /></OnlyPrivate>} />
 
         {/* auth */}
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<NotLogged><Signup /></NotLogged>} />
+        <Route path="/login" element={<NotLogged><Login /></NotLogged>} />
 
         {/* errors */}
         <Route path="/error" element={<ErrorPage />} />

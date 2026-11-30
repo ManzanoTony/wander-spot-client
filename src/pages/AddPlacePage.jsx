@@ -1,4 +1,4 @@
-// here goes the form to add a new place, with the map to drop the pin
+// form to add a new place, with the map to drop the pin
 function AddPlacePage() {
   return (
     <div>
