@@ -208,8 +208,11 @@ function HomePage() {
           </svg>
         </button>
 
+        {/* the + is drawn, not typed, so it stays in the exact middle with any font */}
         <Link to="/places/new" className="ws-fab home-fab" aria-label="Add place">
-          +
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+            <path d="M12 4 L12 20 M4 12 L20 12" />
+          </svg>
         </Link>
 
         {/* one small row on top of the map: the Filters button and, on phones, the Map / List buttons */}
