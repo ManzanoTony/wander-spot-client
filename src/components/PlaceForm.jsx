@@ -44,6 +44,7 @@ function PlaceForm(props) {
 
   const [flyTarget, setFlyTarget] = useState(null);
   const [locateMessage, setLocateMessage] = useState(null);
+  const [formError, setFormError] = useState(null);
 
   // drops the pin where I'm standing, handy when I'm already at the spot
   const handleUseMyLocation = () => {
@@ -77,6 +78,13 @@ function PlaceForm(props) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setFormError(null);
+
+    // the pin is not an input, so the browser can't check it for me
+    if (latitude === null) {
+      setFormError("Please tap the map to choose where the place is");
+      return;
+    }
 
     // a viewpoint can't be nudist, so I take it out in case it was ticked before changing the type
     let featuresToSave = features;
@@ -139,10 +147,19 @@ function PlaceForm(props) {
 
       <form className="place-form" onSubmit={handleSubmit}>
         <label>Name:</label>
-        <input className="ws-input" type="text" name="name" value={name} onChange={handleNameChange} />
+        <input
+          className="ws-input"
+          type="text"
+          name="name"
+          required
+          minLength={3}
+          maxLength={60}
+          value={name}
+          onChange={handleNameChange}
+        />
 
         <label>Type:</label>
-        <select className="ws-select" name="type" value={type} onChange={handleTypeChange}>
+        <select className="ws-select" name="type" required value={type} onChange={handleTypeChange}>
           <option value="">Choose a type</option>
           {allTypes.map((eachType) => {
             return (
@@ -158,6 +175,7 @@ function PlaceForm(props) {
           className="ws-input"
           name="description"
           rows="4"
+          maxLength={1000}
           value={description}
           onChange={handleDescriptionChange}
         />
@@ -191,6 +209,7 @@ function PlaceForm(props) {
 
         <button className="ws-btn ws-btn--accent" type="submit">{buttonText}</button>
 
+        {formError && <p className="ws-error-text">{formError}</p>}
         {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
       </form>
     </div>

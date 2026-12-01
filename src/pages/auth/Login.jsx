@@ -62,6 +62,7 @@ function Login() {
             className="ws-input"
             type="email"
             name="email"
+            required
             value={email}
             onChange={handleEmailChange}
           />
@@ -71,6 +72,7 @@ function Login() {
             className="ws-input"
             type="password"
             name="password"
+            required
             value={password}
             onChange={handlePasswordChange}
           />

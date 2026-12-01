@@ -57,6 +57,7 @@ function Signup() {
             className="ws-input"
             type="email"
             name="email"
+            required
             value={email}
             onChange={handleEmailChange}
           />
@@ -66,6 +67,9 @@ function Signup() {
             className="ws-input"
             type="text"
             name="username"
+            required
+            minLength={3}
+            maxLength={20}
             value={username}
             onChange={handleUsernameChange}
           />
@@ -75,6 +79,9 @@ function Signup() {
             className="ws-input"
             type="password"
             name="password"
+            required
+            minLength={6}
+            maxLength={20}
             value={password}
             onChange={handlePasswordChange}
           />
