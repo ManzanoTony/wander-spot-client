@@ -1,0 +1,335 @@
+<svg viewBox="0 0 600 500" width="600" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A camper driving towards the mountains at sunrise">
+  <title>A camper driving to a happy place at sunrise</title>
+  <style>
+    /* sun comes up from behind the mountains, then glows softly */
+    .sun-rise { animation: sunRise 5s ease-out both; }
+    @keyframes sunRise { from { transform: translateY(70px); } to { transform: translateY(0); } }
+    .sun-glow { transform-box: fill-box; transform-origin: center; animation: glow 6s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+    .rays { transform-box: fill-box; transform-origin: center; animation: spin 80s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* the layers drift at different speeds, the far ones move less (parallax) */
+    .drift-far { animation: drift 18s ease-in-out infinite alternate; --d: 8px; }
+    .drift-mid { animation: drift 18s ease-in-out infinite alternate; --d: 16px; }
+    .drift-cloud { animation: drift 14s ease-in-out infinite alternate; --d: 30px; }
+    .drift-cloud-2 { animation: drift 20s ease-in-out infinite alternate-reverse; --d: 24px; }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--d)); } }
+
+    /* birds fly across now and then */
+    .birds { animation: fly 34s linear infinite; }
+    @keyframes fly { from { transform: translate(-80px, 0); } to { transform: translate(700px, -40px); } }
+    .wing { transform-box: fill-box; transform-origin: center; animation: flap 0.6s ease-in-out infinite; }
+    @keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.3); } }
+
+    /* the camper bounces a little and the wheels turn */
+    .bob { animation: bob 0.6s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin 0.8s linear infinite; }
+
+    /* the parked camper only shows when animations are off */
+    .parked { display: none; }
+
+    /* the pin drops in once, then a ring pulses around it */
+    .pin-drop { animation: pinDrop 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both; }
+    @keyframes pinDrop {
+      0% { transform: translateY(-140px); opacity: 0; }
+      60% { opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .pin-ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out 2.6s infinite both; }
+    @keyframes ring { from { transform: scale(0.4); opacity: 0.7; } to { transform: scale(2.4); opacity: 0; } }
+
+    /* little flowers in the grass that twinkle */
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+    .twinkle:nth-child(2) { animation-delay: 0.8s; }
+    .twinkle:nth-child(3) { animation-delay: 1.6s; }
+    .twinkle:nth-child(4) { animation-delay: 2.2s; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    .sway { transform-box: fill-box; transform-origin: bottom center; animation: sway 5s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      /* the drive is not CSS, so I swap it for a parked camper */
+      .driving, .sparkles { display: none; }
+      .parked { display: inline; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFE8E5" />
+      <stop offset="0.45" stop-color="#E8F4E8" />
+      <stop offset="0.8" stop-color="#FDE7C2" />
+      <stop offset="1" stop-color="#F9CF8E" />
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#FFF6DA" stop-opacity="1" />
+      <stop offset="0.35" stop-color="#F6C667" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#F6C667" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FD0CC" />
+      <stop offset="1" stop-color="#D6EFE9" />
+    </linearGradient>
+    <linearGradient id="midMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E9FA1" />
+      <stop offset="1" stop-color="#86CFC8" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A9A9C" />
+      <stop offset="1" stop-color="#0F6E73" />
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F6C667" />
+      <stop offset="1" stop-color="#FDF0D2" />
+    </linearGradient>
+
+    <!-- glass: shine from the top left and soft light on the bottom edge -->
+    <linearGradient id="glassShine" x1="0" y1="0" x2="0.7" y2="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="glassEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.75" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.3" />
+    </linearGradient>
+
+    <path id="cloud" d="M7.2 9.7 A13.3 9.9 0 0 1 9.6 -8.2 A16.9 12.6 0 0 1 38.6 -15.4 A15.7 11.7 0 0 1 65.1 -10 A13.3 9.9 0 0 1 82 4.3 A10.8 8.1 0 0 1 69.9 16.9 A13.3 9.9 0 0 1 45.8 20.5 A13.3 9.9 0 0 1 21.7 19.6 A10.8 8.1 0 0 1 7.2 9.7 Z" />
+    <path id="pine" d="M0 -94 L20 -58 L11 -58 L28 -30 L18 -30 L36 0 L-36 0 L-18 -30 L-28 -30 L-11 -58 L-20 -58 Z" />
+  </defs>
+
+  <!-- sky -->
+  <rect width="600" height="500" fill="url(#sky)" />
+
+  <!-- sun with soft rays, it rises from behind the mountains -->
+  <g class="sun-rise">
+    <g class="rays" fill="#FFFFFF" opacity="0.22">
+      <path d="M200 135 L194 0 L206 0 Z" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(30 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(60 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(90 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(120 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(150 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(180 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(210 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(240 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(270 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(300 200 135)" />
+      <path d="M200 135 L194 0 L206 0 Z" transform="rotate(330 200 135)" />
+    </g>
+    <circle class="sun-glow" cx="200" cy="135" r="95" fill="url(#sunGlow)" />
+    <circle cx="200" cy="135" r="34" fill="#FBD580" />
+    <circle cx="200" cy="135" r="26" fill="#FFE7A8" />
+  </g>
+
+  <!-- clouds -->
+  <g class="drift-cloud" fill="#FFFFFF" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="2">
+    <use href="#cloud" transform="translate(400 80) scale(1.1)" />
+  </g>
+  <g class="drift-cloud-2" fill="#FFFFFF" fill-opacity="0.5" stroke="#FFFFFF" stroke-width="2.5">
+    <use href="#cloud" transform="translate(60 70) scale(0.7)" />
+    <use href="#cloud" transform="translate(500 150) scale(0.5)" />
+  </g>
+
+  <!-- birds -->
+  <g class="birds" fill="none" stroke="#0F5C63" stroke-width="1.8" stroke-linecap="round" opacity="0.7">
+    <path class="wing" d="M0 120 Q5 114 10 120 Q15 114 20 120" />
+    <path class="wing" d="M26 108 Q30 103 34 108 Q38 103 42 108" style="animation-delay: 0.2s" />
+  </g>
+
+  <!-- far mountains, light and hazy -->
+  <g class="drift-far">
+    <path d="M-40 305 L40 215 L110 250 L190 172 L270 236 L340 188 L420 240 L500 178 L580 230 L660 200 L660 320 L-40 320 Z"
+      fill="url(#farMtn)" stroke="#9AD5D0" stroke-width="6" stroke-linejoin="round" />
+    <path d="M190 172 L204 186 L197 184 L190 191 L183 184 L176 186 Z" fill="#FFFFFF" opacity="0.9" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+    <path d="M500 178 L513 191 L506 189 L500 196 L494 189 L487 191 Z" fill="#FFFFFF" opacity="0.9" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  <!-- middle mountains, with a sunny side -->
+  <g class="drift-mid">
+    <path d="M-40 312 L60 252 L130 286 L230 212 L320 282 L390 242 L470 292 L560 236 L660 280 L660 340 L-40 340 Z"
+      fill="url(#midMtn)" stroke="#36A4A5" stroke-width="6" stroke-linejoin="round" />
+    <path d="M230 212 L320 282 L262 282 Z" fill="#FFF3D6" opacity="0.18" />
+    <path d="M560 236 L660 280 L600 284 Z" fill="#FFF3D6" opacity="0.18" />
+    <path d="M230 212 L246 226 L238 224 L230 232 L222 224 L214 226 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+    <path d="M560 236 L575 249 L567 247 L560 254 L553 247 L545 249 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  <!-- morning mist at the foot of the mountains -->
+  <rect x="0" y="285" width="600" height="60" fill="url(#mist)" />
+
+  <!-- rolling meadows -->
+  <path d="M-40 332 Q100 302 220 320 T460 316 T680 322 L680 370 L-40 370 Z" fill="#6CC6BF" />
+  <path d="M-40 362 Q120 332 280 352 T680 346 L680 410 L-40 410 Z" fill="#2FA9A6" />
+
+  <!-- small trees far away -->
+  <g fill="#178E92">
+    <use href="#pine" transform="translate(120 352) scale(0.28)" />
+    <use href="#pine" transform="translate(140 355) scale(0.22)" />
+    <use href="#pine" transform="translate(520 348) scale(0.3)" />
+    <use href="#pine" transform="translate(542 350) scale(0.22)" />
+  </g>
+
+  <!-- front ground -->
+  <path d="M-40 412 Q150 376 330 396 T680 390 L680 500 L-40 500 Z" fill="url(#front)" />
+
+  <!-- the road winds towards the mountains -->
+  <path d="M140 500 C240 440, 430 444, 418 380 C410 345, 398 322, 427 302 L433 302 C412 322, 424 345, 444 380 C468 448, 370 452, 320 500 Z"
+    fill="url(#road)" />
+  <path d="M230 500 C310 446, 452 446, 431 380 C420 345, 410 322, 430 302"
+    fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 10" opacity="0.85" />
+
+  <!-- the camper drives along the middle of the road and gets smaller as it goes far away.
+       At the pin it fades out, then the trip starts again (9 seconds) -->
+  <g class="driving" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear"
+      keyTimes="0;0.3;0.55;0.8;0.9;1" keyPoints="0;0.45;0.8;0.98;1;1"
+      path="M230 500 C310 446, 452 446, 431 380 C420 345, 410 322, 430 302" />
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite"
+      values="0;1;1;0;0" keyTimes="0;0.06;0.8;0.88;1" />
+    <g>
+      <animateTransform attributeName="transform" type="scale" dur="9s" repeatCount="indefinite"
+        keyTimes="0;0.3;0.55;0.8;0.9;1" values="1.2;0.75;0.4;0.16;0.1;0.1" />
+      <g transform="translate(-47 0)">
+    <ellipse cx="47" cy="2" rx="50" ry="4" fill="#0F5C63" opacity="0.25" />
+    <g class="bob">
+      <path d="M0 -46 Q0 -54 8 -54 L72 -54 Q82 -54 86 -44 L94 -22 Q96 -8 88 -8 L4 -8 Q0 -8 0 -14 Z" fill="#FFF7E8" />
+      <path d="M0 -40 L0 -46 Q0 -54 8 -54 L72 -54 Q82 -54 86 -44 L87.5 -40 Z" fill="#F07C5A" />
+      <rect x="0" y="-19" width="95" height="4" fill="#1FA2A6" />
+      <rect x="0" y="-12" width="92" height="4" fill="#0F5C63" opacity="0.12" />
+      <rect x="8" y="-35" width="16" height="12" rx="3" fill="#5CC9C6" />
+      <rect x="28" y="-35" width="18" height="12" rx="3" fill="#5CC9C6" />
+      <path d="M72 -35 L82 -35 Q84 -35 85 -33 L89 -23 L72 -23 Z" fill="#5CC9C6" />
+      <rect x="52" y="-35" width="14" height="27" rx="2" fill="#F6C667" />
+      <circle cx="63" cy="-20" r="1.2" fill="#0F5C63" />
+      <circle cx="92" cy="-14" r="2.2" fill="#FFE7A8" />
+      <!-- glass shine on the windows -->
+      <path d="M11 -25 L17 -33 M31 -25 L37 -33 M75 -25 L80 -33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+      <!-- the dog -->
+      <path d="M31 -23 Q31 -31 37 -31 Q43 -31 43 -23 Z" fill="#FFF7E8" />
+      <path d="M33 -30 Q30 -34 31 -27 Z" fill="#C98B5A" />
+      <path d="M41 -30 Q44 -34 43 -27 Z" fill="#C98B5A" />
+      <circle cx="35" cy="-27" r="1" fill="#0F5C63" />
+      <circle cx="39.5" cy="-27" r="1" fill="#0F5C63" />
+      <circle cx="37.2" cy="-25" r="1.1" fill="#0F5C63" />
+      <!-- roof rack -->
+      <path d="M10 -56 L70 -56 M18 -56 L18 -54 M44 -56 L44 -54 M64 -56 L64 -54" stroke="#0F5C63" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+    </g>
+    <g class="wheel">
+      <circle cx="20" cy="-6" r="8" fill="#0F5C63" />
+      <circle cx="20" cy="-6" r="3" fill="#D3F2F0" />
+      <path d="M20 -12 L20 0 M14 -6 L26 -6" stroke="#0F5C63" stroke-width="1.6" />
+    </g>
+    <g class="wheel">
+      <circle cx="74" cy="-6" r="8" fill="#0F5C63" />
+      <circle cx="74" cy="-6" r="3" fill="#D3F2F0" />
+      <path d="M74 -12 L74 0 M68 -6 L80 -6" stroke="#0F5C63" stroke-width="1.6" />
+    </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- a parked camper for people who turn animations off -->
+  <g class="parked" transform="translate(318 452) scale(1.05)">
+    <g transform="translate(-47 0)">
+    <ellipse cx="47" cy="2" rx="50" ry="4" fill="#0F5C63" opacity="0.25" />
+    <g class="bob">
+      <path d="M0 -46 Q0 -54 8 -54 L72 -54 Q82 -54 86 -44 L94 -22 Q96 -8 88 -8 L4 -8 Q0 -8 0 -14 Z" fill="#FFF7E8" />
+      <path d="M0 -40 L0 -46 Q0 -54 8 -54 L72 -54 Q82 -54 86 -44 L87.5 -40 Z" fill="#F07C5A" />
+      <rect x="0" y="-19" width="95" height="4" fill="#1FA2A6" />
+      <rect x="0" y="-12" width="92" height="4" fill="#0F5C63" opacity="0.12" />
+      <rect x="8" y="-35" width="16" height="12" rx="3" fill="#5CC9C6" />
+      <rect x="28" y="-35" width="18" height="12" rx="3" fill="#5CC9C6" />
+      <path d="M72 -35 L82 -35 Q84 -35 85 -33 L89 -23 L72 -23 Z" fill="#5CC9C6" />
+      <rect x="52" y="-35" width="14" height="27" rx="2" fill="#F6C667" />
+      <circle cx="63" cy="-20" r="1.2" fill="#0F5C63" />
+      <circle cx="92" cy="-14" r="2.2" fill="#FFE7A8" />
+      <!-- glass shine on the windows -->
+      <path d="M11 -25 L17 -33 M31 -25 L37 -33 M75 -25 L80 -33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+      <!-- the dog -->
+      <path d="M31 -23 Q31 -31 37 -31 Q43 -31 43 -23 Z" fill="#FFF7E8" />
+      <path d="M33 -30 Q30 -34 31 -27 Z" fill="#C98B5A" />
+      <path d="M41 -30 Q44 -34 43 -27 Z" fill="#C98B5A" />
+      <circle cx="35" cy="-27" r="1" fill="#0F5C63" />
+      <circle cx="39.5" cy="-27" r="1" fill="#0F5C63" />
+      <circle cx="37.2" cy="-25" r="1.1" fill="#0F5C63" />
+      <!-- roof rack -->
+      <path d="M10 -56 L70 -56 M18 -56 L18 -54 M44 -56 L44 -54 M64 -56 L64 -54" stroke="#0F5C63" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+    </g>
+    <g class="wheel">
+      <circle cx="20" cy="-6" r="8" fill="#0F5C63" />
+      <circle cx="20" cy="-6" r="3" fill="#D3F2F0" />
+      <path d="M20 -12 L20 0 M14 -6 L26 -6" stroke="#0F5C63" stroke-width="1.6" />
+    </g>
+    <g class="wheel">
+      <circle cx="74" cy="-6" r="8" fill="#0F5C63" />
+      <circle cx="74" cy="-6" r="3" fill="#D3F2F0" />
+      <path d="M74 -12 L74 0 M68 -6 L80 -6" stroke="#0F5C63" stroke-width="1.6" />
+    </g>
+    </g>
+  </g>
+
+  <!-- the happy place waiting at the end of the road -->
+  <g transform="translate(430 300)">
+    <ellipse class="pin-ring" cx="0" cy="0" rx="10" ry="3.5" fill="none" stroke="#F07C5A" stroke-width="2" />
+    <ellipse cx="0" cy="0" rx="6" ry="2" fill="#0F5C63" opacity="0.25" />
+    <g class="pin-drop">
+      <!-- the pin does a happy hop when the camper arrives -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="9s" repeatCount="indefinite"
+          values="0 0;0 0;0 -14;0 0;0 -5;0 0;0 0" keyTimes="0;0.8;0.84;0.88;0.91;0.94;1" />
+        <path d="M0 0 C-6 -9 -13 -15 -13 -25 A13 13 0 1 1 13 -25 C13 -15 6 -9 0 0 Z" fill="#F07C5A" />
+        <circle cx="0" cy="-25" r="5" fill="#FFFFFF" />
+        <!-- glass shine on the pin -->
+        <ellipse cx="-6" cy="-31" rx="4" ry="2.2" fill="#FFFFFF" opacity="0.55" transform="rotate(-35 -6 -31)" />
+
+        <!-- sparkles around the pin -->
+        <g class="sparkles" transform="translate(0 -25)" opacity="0">
+          <animate attributeName="opacity" dur="9s" repeatCount="indefinite"
+            values="0;0;1;0;0" keyTimes="0;0.82;0.85;0.93;1" />
+          <g stroke="#F6C667" stroke-width="2.5" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="scale" dur="9s" repeatCount="indefinite"
+              values="0.6;0.6;1.4;1.4" keyTimes="0;0.82;0.93;1" />
+            <path d="M0 -20 L0 -26" />
+            <path d="M17 -10 L22 -13" />
+            <path d="M17 10 L22 13" />
+            <path d="M-17 -10 L-22 -13" />
+            <path d="M-17 10 L-22 13" />
+            <circle cx="11" cy="-19" r="1.5" fill="#FFFFFF" stroke="none" />
+            <circle cx="-11" cy="-19" r="1.5" fill="#FFFFFF" stroke="none" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- flowers in the grass -->
+  <g fill="#F6C667">
+    <circle class="twinkle" cx="70" cy="440" r="2.5" />
+    <circle class="twinkle" cx="110" cy="460" r="2" />
+    <circle class="twinkle" cx="500" cy="440" r="2.5" />
+    <circle class="twinkle" cx="540" cy="465" r="2" />
+  </g>
+
+  <!-- big trees in front, they sway a little -->
+  <g fill="#0F5C63">
+    <g transform="translate(40 500) scale(1)"><use class="sway" href="#pine" /></g>
+    <g transform="translate(92 506) scale(0.65)"><use class="sway" href="#pine" style="animation-delay: 1s" /></g>
+    <g transform="translate(566 500) scale(1.05)"><use class="sway" href="#pine" style="animation-delay: 0.5s" /></g>
+    <g transform="translate(518 508) scale(0.6)"><use class="sway" href="#pine" style="animation-delay: 1.5s" /></g>
+  </g>
+
+  <!-- glass on top of the whole scene -->
+  <rect width="600" height="500" fill="url(#glassShine)" />
+  <rect width="600" height="500" fill="url(#glassEdge)" />
+  <path d="M22 120 Q24 28 112 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round" />
+</svg>

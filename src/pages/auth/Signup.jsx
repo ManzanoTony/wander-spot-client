@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import service from "../../services/index.services";
-import paddleSurfImg from "../../assets/paddle-surf.svg";
+import signupSceneImg from "../../assets/signup-scene.svg";
 
 // signup form
 function Signup() {
@@ -46,7 +46,7 @@ function Signup() {
   return (
     // on big screens the drawing goes next to the form, on phones it's a small banner on top
     <div className="auth-page">
-      <img className="auth-art" src={paddleSurfImg} alt="" />
+      <img className="auth-art" src={signupSceneImg} alt="" />
 
       <div className="auth-card">
         <h1>Sign up</h1>

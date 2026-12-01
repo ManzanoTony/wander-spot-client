@@ -91,6 +91,7 @@ function PlaceMap(props) {
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        keepBuffer={4}
       />
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}

@@ -160,6 +160,7 @@
   box-shadow: var(--shadow-sm);
   color: var(--color-text);
   text-decoration: none;
+  height: 102px; /* every card the same size: the photo, the padding and the border */
 }
 
 /* coral border on hover, like a chosen pin */
@@ -210,6 +211,20 @@
   flex-shrink: 0;
 }
 
+/* min-width 0 lets the text get shorter than its content, if not the "..." doesn't work */
+.place-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* the name and the type line stay on one line, long ones end with "..." */
+.place-card h3,
+.place-card p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .place-card h3 {
   font-size: 1.05rem;
   margin: 0 0 var(--space-1);
@@ -219,12 +234,27 @@
   margin: 0 0 var(--space-2);
   font-size: 0.9rem;
   color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
 }
 
+/* if there is no space, only the type gets the "...", the tag always shows */
+.place-card-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.place-card .place-tag {
+  flex-shrink: 0;
+}
+
+/* only one row of chips. The ones that don't fit go to a second row that is hidden */
 .place-card-chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+  max-height: 26px;
+  overflow: hidden;
 }
 
 /* the menu on top: links in a row, wrapping to a second line if the phone is narrow */
@@ -307,9 +337,12 @@
   width: 100%;
   height: 170px;
   object-fit: cover;
-  object-position: center 80%; /* on phones I show the lower part, so the board and the dog are visible */
+  object-position: center 80%; /* on phones I show the lower part, so the road and the camper are visible */
   border-radius: var(--radius-lg);
-  border: 3px solid var(--ws-teal);
+  /* two shadows for the glass look: a close one that lifts it and a big soft one so it floats */
+  box-shadow:
+    0 2px 6px rgba(15, 92, 99, 0.15),
+    0 20px 45px rgba(15, 92, 99, 0.28);
 }
 
 /* the white box around the form */

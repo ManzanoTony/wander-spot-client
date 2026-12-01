@@ -24,13 +24,14 @@ function PlaceCard(props) {
   const someFeatures = place.features.slice(0, 3);
 
   return (
-    <Link to={`/places/${place._id}`} className="place-card">
+    <Link to={`/places/${place._id}`} className="place-card" title={place.name}>
       <img src={imageSrc} alt={place.name} />
 
       <div className="place-card-info">
         <h3>{place.name}</h3>
         <p>
-          {place.type} <span className={tagClass}>{visitedText}</span>
+          <span className="place-card-type">{place.type}</span>
+          <span className={tagClass}>{visitedText}</span>
         </p>
 
         <div className="place-card-chips">
