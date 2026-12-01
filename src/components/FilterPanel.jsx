@@ -96,7 +96,7 @@ function FilterPanel(props) {
           Clear
         </button>
         <button className="ws-btn" onClick={closePanel}>
-          Done
+          Apply
         </button>
       </div>
     </div>

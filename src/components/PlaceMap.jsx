@@ -1,9 +1,9 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import { Link } from "react-router-dom";
 import L from "leaflet";
 
-// my own pins instead of the blue Leaflet ones. It's the same coral teardrop as in my logo
-// "want to go" has a white dot in the middle
+// my own pins instead of the blue Leaflet ones. 
 const wantToGoSvg = `
   <svg class="map-pin" viewBox="415 64 74 100" xmlns="http://www.w3.org/2000/svg">
     <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
@@ -23,8 +23,7 @@ const visitedSvg = `
   </svg>
 `;
 
-// iconSize is 30 wide and 40 tall, so the pin looks like a teardrop
-// iconAnchor is the point that touches the place: the middle, at the bottom tip
+// iconAnchor is the point that touches the place
 // popupAnchor opens the little box just above the pin
 const wantToGoPin = L.divIcon({
   className: "",
@@ -42,7 +41,42 @@ const visitedPin = L.divIcon({
   popupAnchor: [0, -38],
 });
 
-// the map is reused in different pages, so it only receives the places to show
+// the "you are here" dot. It's a marker like the pins, so it keeps its size while the map zooms
+const userDot = L.divIcon({
+  className: "",
+  html: '<div class="user-dot"></div>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+});
+
+// listens for taps on the map and sends the coordinates to the form
+function MapClickHandler(props) {
+  useMapEvents({
+    click: (e) => {
+      props.onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+  });
+
+  return null;
+}
+
+// moves the map with a smooth flight every time the page sends a new target
+// offsetX moves the center to the left, so the place lands in the middle of the part I can see
+function FlyTo(props) {
+  const { target, offsetX } = props;
+  const map = useMap();
+
+  useEffect(() => {
+    const targetPoint = map.project(target.center, target.zoom);
+    const shiftedPoint = targetPoint.subtract([offsetX, 0]);
+    const shiftedCenter = map.unproject(shiftedPoint, target.zoom);
+
+    map.flyTo(shiftedCenter, target.zoom);
+  }, [map, target, offsetX]);
+
+  return null;
+}
+
 function PlaceMap(props) {
 
   const { places } = props;
@@ -52,13 +86,19 @@ function PlaceMap(props) {
   const zoom = props.zoom || 6;
 
   return (
-    // className lets a page make the map smaller, like the mini map in the details page
     <MapContainer center={center} zoom={zoom} scrollWheelZoom={true} className={props.className}>
       {/* the map images come from OpenStreetMap. They ask to always show this credit */}
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+
+      {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
+      {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
+      {props.flyTarget && <FlyTo target={props.flyTarget} offsetX={props.flyOffsetX || 0} />}
+
+      {/* "you are here": a turquoise dot with a white border */}
+      {props.userPosition && <Marker position={props.userPosition} icon={userDot} />}
 
       {/* one pin for each place. Tapping the pin opens a small box with a link to the details */}
       {places.map((eachPlace) => {

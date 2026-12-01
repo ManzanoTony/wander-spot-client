@@ -205,3 +205,122 @@
     border: 1px solid rgba(255, 255, 255, 0.6);
   }
 }
+
+/* the coral + button floats on the bottom right of the map, above the map credits */
+.home-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 44px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.home-count {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+}
+
+/* ---------- search bar on top of the map ---------- */
+
+/* phones: the search bar takes the first row, Filters and Map / List go under it */
+.home-toolbar {
+  flex-wrap: wrap;
+}
+
+.map-search {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: none;
+  pointer-events: auto;
+}
+
+.map-search input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.map-search button {
+  margin-top: 0;
+}
+
+.map-search-message {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* the list and the zoom buttons move down, under the two rows */
+.home-list {
+  top: 124px;
+}
+
+.home-map .leaflet-top.leaflet-left {
+  top: 116px;
+}
+
+/* big screens: everything in one row, the search bar as wide as the list */
+@media (min-width: 900px) {
+  .home-toolbar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .map-search {
+    flex: 0 0 380px;
+  }
+
+  .home-list {
+    top: 68px;
+  }
+
+  .home-map .leaflet-top.leaflet-left {
+    top: 60px;
+  }
+}
+
+/* ---------- locate me button, under the zoom buttons ---------- */
+
+.locate-button {
+  position: absolute;
+  right: 7px;
+  top: 198px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-text);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+@media (min-width: 900px) {
+  .locate-button {
+    top: 142px;
+  }
+}
+
+/* the Use my location button in the add and edit form */
+.place-form-locate {
+  margin-top: var(--space-2);
+}

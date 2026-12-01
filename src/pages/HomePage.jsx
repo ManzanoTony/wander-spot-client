@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import service from "../services/index.services";
 
 import PlaceMap from "../components/PlaceMap";
@@ -7,6 +8,8 @@ import PlaceCard from "../components/PlaceCard";
 import MapListToggle from "../components/MapListToggle";
 import FilterPanel from "../components/FilterPanel";
 import Loader from "../components/Loader";
+import MapSearchBar from "../components/MapSearchBar";
+import MessageDialog from "../components/MessageDialog";
 
 // here go the map, the list, the search bar and the filters
 function HomePage() {
@@ -41,6 +44,83 @@ function HomePage() {
     scrollTimer.current = setTimeout(() => {
       setIsScrolling(false);
     }, 1000);
+  };
+
+  // where the map should fly after a search, and the message if nothing was found
+  const [flyTarget, setFlyTarget] = useState(null);
+  const [searchMessage, setSearchMessage] = useState(null);
+
+  const handleSearch = async (text) => {
+    setSearchMessage(null);
+
+    // first I look in my own places by name
+    let foundPlace = null;
+    places.forEach((eachPlace) => {
+      if (foundPlace === null && eachPlace.name.toLowerCase().includes(text.toLowerCase())) {
+        foundPlace = eachPlace;
+      }
+    });
+
+    if (foundPlace !== null) {
+      setFlyTarget({ center: [foundPlace.latitude, foundPlace.longitude], zoom: 14 });
+      setView("map");
+      return;
+    }
+
+    // if it's not one of my places, Nominatim (OpenStreetMap) tells me where the town is
+    try {
+      const response = await axios.get("https://nominatim.openstreetmap.org/search", {
+        params: { q: text, format: "json", limit: 1 },
+      });
+
+      if (response.data.length === 0) {
+        setSearchMessage("We couldn't find that place");
+        return;
+      }
+
+      const result = response.data[0];
+      setFlyTarget({ center: [Number(result.lat), Number(result.lon)], zoom: 15 });
+      setView("map");
+    } catch (error) {
+      console.log(error);
+      setSearchMessage("The search is not working right now, please try again later");
+    }
+  };
+
+  // where I am, after I tap the locate button
+  const [userPosition, setUserPosition] = useState(null);
+  const [locationMessage, setLocationMessage] = useState(null);
+
+  const handleLocate = () => {
+    setSearchMessage(null);
+
+    // very old browsers don't have it
+    if (!navigator.geolocation) {
+      setLocationMessage("Your browser can't share your location.");
+      return;
+    }
+
+    // the browser asks for permission the first time, then calls one of these two functions
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const myPosition = [position.coords.latitude, position.coords.longitude];
+        setUserPosition(myPosition);
+        setFlyTarget({ center: myPosition, zoom: 14 });
+        setView("map");
+      },
+      (error) => {
+        console.log(error);
+        // the code tells me why: 1 blocked in the browser, 2 off on the device, 3 too slow
+        if (error.code === 1) {
+          setLocationMessage("Location is blocked in your browser.");
+        } else if (error.code === 2) {
+          setLocationMessage("Location is turned off on your device or for this browser.");
+        } else {
+          setLocationMessage("We couldn't find your location in time. Please try again.");
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   };
 
   // I ask the backend again every time a filter changes
@@ -91,6 +171,18 @@ function HomePage() {
     emptyMessage = "No places match these filters";
   }
 
+  let countText = places.length + " places";
+  if (places.length === 1) {
+    countText = "1 place";
+  }
+
+  // on big screens the list covers the left 404px of the map (380 list + 12 + 12 space),
+  // so the map moves half of that, and the place shows in the middle of the free part
+  let flyOffsetX = 0;
+  if (window.innerWidth >= 900) {
+    flyOffsetX = 202;
+  }
+
   // is-scrolling shows the sand scroll bar (the style is in glass.css)
   let listClass = "home-list glass";
   if (isScrolling) {
@@ -104,11 +196,26 @@ function HomePage() {
       <div className={"home-layout show-" + view}>
         {/* the map is the background, everything else floats on top of it */}
         <div className="home-map">
-          <PlaceMap places={places} />
+          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} />
         </div>
+
+        {/* if I'm not logged in, OnlyPrivate sends me to the login page first */}
+        <button className="locate-button" onClick={handleLocate} aria-label="Show where I am">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <circle cx="12" cy="12" r="6" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+            <path d="M12 2 L12 5 M12 19 L12 22 M2 12 L5 12 M19 12 L22 12" />
+          </svg>
+        </button>
+
+        <Link to="/places/new" className="ws-fab home-fab" aria-label="Add place">
+          +
+        </Link>
 
         {/* one small row on top of the map: the Filters button and, on phones, the Map / List buttons */}
         <div className="home-toolbar">
+          <MapSearchBar handleSearch={handleSearch} message={searchMessage} />
+
           <button className="ws-btn ws-btn--outline" onClick={() => setShowFilters(true)}>
             Filters
             {/* coral circle with the number of filters that are on */}
@@ -117,6 +224,10 @@ function HomePage() {
 
           <MapListToggle view={view} setView={setView} />
         </div>
+
+        {locationMessage && (
+          <MessageDialog message={locationMessage} handleClose={() => setLocationMessage(null)} />
+        )}
 
         {showFilters && (
           <FilterPanel
@@ -133,6 +244,7 @@ function HomePage() {
         {/* the list floats on the map as a glass panel */}
         <div className={listClass} onScroll={handleListScroll}>
           {places.length === 0 && <p>{emptyMessage}</p>}
+          {places.length > 0 && <p className="home-count">{countText}</p>}
 
           {places.map((eachPlace) => {
             return <PlaceCard key={eachPlace._id} place={eachPlace} />;

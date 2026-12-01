@@ -1,0 +1,200 @@
+import { useState } from "react";
+import PlaceMap from "./PlaceMap";
+import MessageDialog from "./MessageDialog";
+
+// the same form for adding and editing a place.
+// The page gives me the starting values and what to do when I save
+function PlaceForm(props) {
+
+  const { place, handleSave, errorMessage, buttonText } = props;
+
+  const [name, setName] = useState(place.name);
+  const [type, setType] = useState(place.type);
+  const [description, setDescription] = useState(place.description);
+  const [features, setFeatures] = useState(place.features);
+  const [visited, setVisited] = useState(place.visited);
+  const [latitude, setLatitude] = useState(place.latitude);
+  const [longitude, setLongitude] = useState(place.longitude);
+
+  const allTypes = ["beach", "lake", "river", "campsite", "overnight parking", "nature spot", "viewpoint"];
+  const allFeatures = [
+    "dog friendly", "nudist", "overnight allowed", "drinking water", "toilets", "showers", "shade",
+    "free", "electricity", "grey water dump", "black water dump", "good phone signal", "wifi", "supermarket nearby",
+  ];
+
+  const handleNameChange = (e) => setName(e.target.value);
+  const handleTypeChange = (e) => setType(e.target.value);
+  const handleDescriptionChange = (e) => setDescription(e.target.value);
+  const handleVisitedChange = (e) => setVisited(e.target.checked);
+
+  const handleFeatureChange = (e) => {
+    const feature = e.target.value;
+    if (e.target.checked) {
+      setFeatures([...features, feature]);
+    } else {
+      const newFeatures = features.filter((eachFeature) => eachFeature !== feature);
+      setFeatures(newFeatures);
+    }
+  };
+
+  const handleMapClick = (lat, lng) => {
+    setLatitude(lat);
+    setLongitude(lng);
+  };
+
+  const [flyTarget, setFlyTarget] = useState(null);
+  const [locateMessage, setLocateMessage] = useState(null);
+
+  // drops the pin where I'm standing, handy when I'm already at the spot
+  const handleUseMyLocation = () => {
+    setLocateMessage(null);
+
+    if (!navigator.geolocation) {
+      setLocateMessage("Your browser can't share your location.");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLatitude(position.coords.latitude);
+        setLongitude(position.coords.longitude);
+        setFlyTarget({ center: [position.coords.latitude, position.coords.longitude], zoom: 16 });
+      },
+      (error) => {
+        console.log(error);
+        // the code tells me why: 1 blocked in the browser, 2 off on the device, 3 too slow
+        if (error.code === 1) {
+          setLocateMessage("Location is blocked in your browser.");
+        } else if (error.code === 2) {
+          setLocateMessage("Location is turned off on your device or for this browser.");
+        } else {
+          setLocateMessage("We couldn't find your location in time. Please try again.");
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // a viewpoint can't be nudist, so I take it out in case it was ticked before changing the type
+    let featuresToSave = features;
+    if (type === "viewpoint") {
+      featuresToSave = features.filter((eachFeature) => eachFeature !== "nudist");
+    }
+
+    const body = {
+      name,
+      type,
+      description,
+      features: featuresToSave,
+      visited,
+      latitude,
+      longitude,
+    };
+
+    handleSave(body);
+  };
+
+  // the pin only shows after I tap the map
+  let droppedPin = null;
+  if (latitude !== null) {
+    droppedPin = [latitude, longitude];
+  }
+
+  // when I edit, the map opens on the place. When I add, it shows Spain
+  let mapCenter = [40.0, -3.7];
+  let mapZoom = 6;
+  if (place.latitude !== null) {
+    mapCenter = [place.latitude, place.longitude];
+    mapZoom = 13;
+  }
+
+  return (
+    <div className="place-form-page">
+      <div className="place-form-map">
+        <PlaceMap
+          places={[]}
+          center={mapCenter}
+          zoom={mapZoom}
+          onMapClick={handleMapClick}
+          droppedPin={droppedPin}
+          flyTarget={flyTarget}
+        />
+        {latitude === null && <p className="place-form-hint">Tap the map to drop the pin</p>}
+        {latitude !== null && (
+          <p className="place-form-hint">
+            Pin at {latitude.toFixed(5)}, {longitude.toFixed(5)}. Tap again to move it
+          </p>
+        )}
+
+        <button className="ws-btn ws-btn--outline place-form-locate" type="button" onClick={handleUseMyLocation}>
+          Use my location
+        </button>
+        {locateMessage && (
+          <MessageDialog message={locateMessage} handleClose={() => setLocateMessage(null)} />
+        )}
+      </div>
+
+      <form className="place-form" onSubmit={handleSubmit}>
+        <label>Name:</label>
+        <input className="ws-input" type="text" name="name" value={name} onChange={handleNameChange} />
+
+        <label>Type:</label>
+        <select className="ws-select" name="type" value={type} onChange={handleTypeChange}>
+          <option value="">Choose a type</option>
+          {allTypes.map((eachType) => {
+            return (
+              <option key={eachType} value={eachType}>
+                {eachType}
+              </option>
+            );
+          })}
+        </select>
+
+        <label>Description:</label>
+        <textarea
+          className="ws-input"
+          name="description"
+          rows="4"
+          value={description}
+          onChange={handleDescriptionChange}
+        />
+
+        <label>Features:</label>
+        <div className="filter-features">
+          {allFeatures.map((eachFeature) => {
+            // no nudist checkbox for viewpoints
+            if (eachFeature === "nudist" && type === "viewpoint") {
+              return null;
+            }
+
+            return (
+              <label key={eachFeature} className="filter-check">
+                <input
+                  type="checkbox"
+                  value={eachFeature}
+                  checked={features.includes(eachFeature)}
+                  onChange={handleFeatureChange}
+                />
+                {eachFeature}
+              </label>
+            );
+          })}
+        </div>
+
+        <label className="filter-check">
+          <input type="checkbox" name="visited" checked={visited} onChange={handleVisitedChange} />
+          I've been there
+        </label>
+
+        <button className="ws-btn ws-btn--accent" type="submit">{buttonText}</button>
+
+        {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
+      </form>
+    </div>
+  );
+}
+
+export default PlaceForm;

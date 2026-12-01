@@ -363,3 +363,222 @@ form label {
 form button {
   margin-top: var(--space-3);
 }
+
+/* add and edit place: on phones the map is on top and the form below */
+.place-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.place-form-map .leaflet-container {
+  height: 45dvh;
+  border-radius: var(--radius-lg);
+}
+
+.place-form-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* the feature checkboxes in 2 columns, and not bold like the other labels */
+.place-form .filter-features {
+  grid-template-columns: 1fr 1fr;
+}
+
+.place-form .filter-check {
+  font-weight: 400;
+  margin-top: 0;
+}
+
+/* big screens: the form on the left and a big map on the right that stays while I scroll */
+@media (min-width: 900px) {
+  .place-form-page {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .place-form {
+    flex: 0 0 400px;
+  }
+
+  .place-form-map {
+    flex: 1;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-4));
+  }
+
+  .place-form-map .leaflet-container {
+    height: calc(100dvh - var(--topbar-h) - 120px);
+  }
+}
+
+/* Edit and Delete buttons on the details page */
+.owner-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+/* the "are you sure?" box. It covers the whole page, over the map too (Leaflet goes up to 1000) */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(15, 92, 99, 0.45);
+}
+
+.confirm-box {
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* review stars in sand, the empty ones light */
+.rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 1.2rem;
+  color: var(--color-border);
+}
+
+.star--on {
+  color: #E9A93B;
+}
+
+/* the stars I can tap in the form, big enough for a finger */
+.star-button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.review-card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.review-card p {
+  margin: var(--space-2) 0 0;
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-card-date {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.review-card-buttons,
+.review-form-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* my places: map on top on phones, list on the left and map on the right on big screens */
+.my-places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.leaflet-container.my-places-map {
+  height: 40dvh;
+  border-radius: var(--radius-lg);
+}
+
+.my-places-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.my-places-list p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .my-places {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .my-places-list {
+    flex: 0 0 380px;
+  }
+
+  .leaflet-container.my-places-map {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-4));
+    height: calc(100dvh - var(--topbar-h) - 120px);
+  }
+}
+
+/* error and not found pages: everything centered in the middle */
+.message-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}
+
+.message-page img {
+  width: 200px;
+}
+
+.message-page p {
+  max-width: 420px;
+  margin: 0;
+}
+
+/* links that look like buttons don't need the underline */
+a.ws-btn {
+  text-decoration: none;
+}
+
+/* "you are here" dot on the map */
+.user-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1FA2A6;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(15, 92, 99, 0.35);
+}

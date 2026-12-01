@@ -5,6 +5,9 @@ import service from "../services/index.services";
 
 import PlaceMap from "../components/PlaceMap";
 import Loader from "../components/Loader";
+import ConfirmDialog from "../components/ConfirmDialog";
+import ReviewForm from "../components/ReviewForm";
+import ReviewCard from "../components/ReviewCard";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 
 // here go the photo, info, mini map and reviews of one place
@@ -18,10 +21,15 @@ function PlaceDetailsPage() {
 
   const [place, setPlace] = useState(null);
   const [reviews, setReviews] = useState(null);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+
+  const [isEditingReview, setIsEditingReview] = useState(false);
+  const [showDeleteReviewDialog, setShowDeleteReviewDialog] = useState(false);
+  const [reviewErrorMessage, setReviewErrorMessage] = useState(null);
 
   useEffect(() => {
     getData();
-  }, [placeId]); // if the id in the URL changes, I load the new place
+  }, [placeId]); // if the id in the URL changes, the new place loads
 
   const getData = async () => {
     try {
@@ -40,6 +48,75 @@ function PlaceDetailsPage() {
         navigate("/error");
       }
     }
+  };
+
+  const handleDelete = async () => {
+    try {
+      // the backend also deletes the reviews of this place
+      await service.delete(`/places/${placeId}`);
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+      navigate("/error");
+    }
+  };
+
+  // only  one review per place
+  let myReview = null;
+  if (loggedUser && reviews !== null) {
+    reviews.forEach((eachReview) => {
+      if (eachReview.author._id === loggedUser._id) {
+        myReview = eachReview;
+      }
+    });
+  }
+
+  // after every change to a review I call getData again, so the list and the average update
+  const handleCreateReview = async (body) => {
+    try {
+      await service.post(`/places/${placeId}/reviews`, body);
+      setReviewErrorMessage(null);
+      getData();
+    } catch (error) {
+      console.log(error);
+      if (error.response && error.response.status === 400) {
+        setReviewErrorMessage(error.response.data.message);
+      } else {
+        navigate("/error");
+      }
+    }
+  };
+
+  const handleEditReview = async (body) => {
+    try {
+      await service.put(`/reviews/${myReview._id}`, body);
+      setReviewErrorMessage(null);
+      setIsEditingReview(false);
+      getData();
+    } catch (error) {
+      console.log(error);
+      if (error.response && error.response.status === 400) {
+        setReviewErrorMessage(error.response.data.message);
+      } else {
+        navigate("/error");
+      }
+    }
+  };
+
+  const handleDeleteReview = async () => {
+    try {
+      await service.delete(`/reviews/${myReview._id}`);
+      setShowDeleteReviewDialog(false);
+      getData();
+    } catch (error) {
+      console.log(error);
+      navigate("/error");
+    }
+  };
+
+  const handleStartEditReview = () => {
+    setReviewErrorMessage(null);
+    setIsEditingReview(true);
   };
 
   if (place === null || reviews === null) {
@@ -90,11 +167,22 @@ function PlaceDetailsPage() {
 
       <p>Added by {place.createdBy.username}</p>
 
-      {/* only the person who added the place sees these. The delete button works from Wednesday */}
+      {/* only the person who added the place sees these */}
       {isMyPlace && (
-        <div>
-          <Link to={`/places/${place._id}/edit`}>Edit place</Link>
+        <div className="owner-buttons">
+          <Link to={`/places/${place._id}/edit`} className="ws-btn ws-btn--outline">Edit place</Link>
+          <button className="ws-btn ws-btn--danger" onClick={() => setShowDeleteDialog(true)}>
+            Delete place
+          </button>
         </div>
+      )}
+
+      {showDeleteDialog && (
+        <ConfirmDialog
+          message="Delete this place? Its reviews will be deleted too."
+          handleConfirm={handleDelete}
+          handleCancel={() => setShowDeleteDialog(false)}
+        />
       )}
 
       {/* the same map component as the home page, but small and zoomed in on this place */}
@@ -107,19 +195,65 @@ function PlaceDetailsPage() {
 
       <h2>Reviews</h2>
 
+      {!loggedUser && (
+        <p>
+          <Link to="/login">Log in</Link> to write a review
+        </p>
+      )}
+
+      {loggedUser && myReview === null && (
+        <div>
+          <h3>Write a review</h3>
+          <ReviewForm
+            startRating={0}
+            startComment=""
+            handleSave={handleCreateReview}
+            errorMessage={reviewErrorMessage}
+            buttonText="Post review"
+          />
+        </div>
+      )}
+
       {reviews.length === 0 && <p>Be the first to write a review</p>}
 
-      {reviews.map((eachReview) => {
-        return (
-          <div key={eachReview._id}>
-            <p>
-              <b>{eachReview.author.username}</b> · {eachReview.rating} / 5
-            </p>
-            <p>{eachReview.comment}</p>
-            <p>{new Date(eachReview.createdAt).toLocaleDateString()}</p>
-          </div>
-        );
-      })}
+      <div className="review-list">
+        {reviews.map((eachReview) => {
+          const isMine = myReview !== null && eachReview._id === myReview._id;
+
+          // my review turns into the form while I edit it
+          if (isMine && isEditingReview) {
+            return (
+              <ReviewForm
+                key={eachReview._id}
+                startRating={eachReview.rating}
+                startComment={eachReview.comment}
+                handleSave={handleEditReview}
+                handleCancel={() => setIsEditingReview(false)}
+                errorMessage={reviewErrorMessage}
+                buttonText="Save review"
+              />
+            );
+          }
+
+          return (
+            <ReviewCard
+              key={eachReview._id}
+              review={eachReview}
+              isMine={isMine}
+              handleEdit={handleStartEditReview}
+              handleDelete={() => setShowDeleteReviewDialog(true)}
+            />
+          );
+        })}
+      </div>
+
+      {showDeleteReviewDialog && (
+        <ConfirmDialog
+          message="Delete your review?"
+          handleConfirm={handleDeleteReview}
+          handleCancel={() => setShowDeleteReviewDialog(false)}
+        />
+      )}
     </div>
   );
 }

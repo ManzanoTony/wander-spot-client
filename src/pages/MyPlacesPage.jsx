@@ -1,8 +1,62 @@
-// here go only the places I added
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import service from "../services/index.services";
+import PlaceMap from "../components/PlaceMap";
+import PlaceCard from "../components/PlaceCard";
+import Loader from "../components/Loader";
+
+// only the places I added
 function MyPlacesPage() {
+
+  const navigate = useNavigate();
+
+  const [places, setPlaces] = useState(null);
+
+  useEffect(() => {
+    getData();
+  }, []);
+
+  const getData = async () => {
+    try {
+      const response = await service.get("/places/mine");
+      setPlaces(response.data);
+    } catch (error) {
+      console.log(error);
+      navigate("/error");
+    }
+  };
+
+  if (places === null) {
+    return <Loader />;
+  }
+
+  let countText = places.length + " places";
+  if (places.length === 1) {
+    countText = "1 place";
+  }
+
   return (
     <div>
       <h1>My places</h1>
+
+      {places.length === 0 && (
+        <p>
+          You haven't added any places yet. <Link to="/places/new">Add your first one</Link>
+        </p>
+      )}
+
+      {places.length > 0 && (
+        <div className="my-places">
+          <PlaceMap places={places} className="my-places-map" />
+
+          <div className="my-places-list">
+            <p>{countText}</p>
+            {places.map((eachPlace) => {
+              return <PlaceCard key={eachPlace._id} place={eachPlace} />;
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
