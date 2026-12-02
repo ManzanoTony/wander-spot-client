@@ -396,7 +396,8 @@
     flex-direction: row;
     align-items: center;
     gap: var(--space-6);
-    min-height: calc(100dvh - var(--topbar-h) - 48px);
+    /* fills the screen to center the form, minus the footer (56px and the space around it), so no scrolling */
+    min-height: calc(100dvh - var(--topbar-h) - 48px - 96px);
   }
 
   .auth-card {
