@@ -2,6 +2,7 @@
 .leaflet-container {
   height: 75dvh;
   width: 100%;
+  isolation: isolate; /* everything inside the map (zoom buttons, credit, popups) stays inside its own layer, so it scrolls under the navbar */
 }
 
 /* Leaflet mixes the map squares (tiles) with a special blend mode, and in Chrome that shows thin
