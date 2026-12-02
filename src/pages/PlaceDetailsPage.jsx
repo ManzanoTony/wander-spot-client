@@ -10,7 +10,7 @@ import ReviewForm from "../components/ReviewForm";
 import ReviewCard from "../components/ReviewCard";
 import ShareButton from "../components/ShareButton";
 import MapStyleButton from "../components/MapStyleButton";
-import placeholderImg from "../assets/place-placeholder-glass.svg";
+import PhotoGallery from "../components/PhotoGallery";
 
 // here go the photo, info, mini map and reviews of one place
 function PlaceDetailsPage() {
@@ -143,8 +143,8 @@ function PlaceDetailsPage() {
 
   return (
     <div>
-      {/* when Cloudinary is ready, places will have their own photo */}
-      <img src={place.imageUrl || placeholderImg} alt={place.name} width="300" />
+      {/* the photos in a Cover Flow (or the placeholder if there are none) */}
+      <PhotoGallery images={place.images} placeName={place.name} />
 
       <h1>{place.name}</h1>
 

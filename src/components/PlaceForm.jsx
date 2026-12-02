@@ -19,9 +19,12 @@ function PlaceForm(props) {
   const [latitude, setLatitude] = useState(place.latitude);
   const [longitude, setLongitude] = useState(place.longitude);
 
-  // the link of the photo in Cloudinary. When I edit, it starts with the photo the place already has
-  const [imageUrl, setImageUrl] = useState(place.imageUrl || "");
+  // the links of the photos in Cloudinary. When I edit, it starts with the photos the place already has
+  const maxPhotos = 10;
+  const [images, setImages] = useState(place.images || []);
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(null);
+  const isFull = images.length >= maxPhotos;
   const [isDragging, setIsDragging] = useState(false); // true while I hold a photo over the box
 
   const allTypes = ["beach", "lake", "river", "campsite", "overnight parking", "nature spot", "viewpoint"];
@@ -87,43 +90,65 @@ function PlaceForm(props) {
     );
   };
 
-  // the photo goes to Cloudinary as soon as I choose it or drop it, and I keep the link it gives back
-  const uploadPhoto = async (file) => {
-    if (!file) {
+  // the photos go to Cloudinary as soon as I choose them or drop them, and I keep the links they give back
+  const uploadPhotos = async (files) => {
+    if (files.length === 0) {
       return;
     }
 
     setFormError(null);
-    setIsUploading(true);
 
-    try {
-      // phone photos are big, so I make them smaller first
-      const smallImage = await shrinkImage(file);
-
-      // "image" must be the same name as uploader.single("image") in the backend
-      const uploadData = new FormData();
-      uploadData.append("image", smallImage, "photo.jpg");
-
-      const response = await service.post("/upload", uploadData);
-      setImageUrl(response.data.imageUrl);
-    } catch (error) {
-      console.log(error);
-      // I stay on the form, so I don't lose what I already typed
-      setFormError("We couldn't upload the photo, please try another one");
+    // a place can have max 10 photos, so I only upload the ones that still fit
+    const freeSpots = maxPhotos - images.length;
+    let filesToUpload = files;
+    if (files.length > freeSpots) {
+      filesToUpload = files.slice(0, freeSpots);
+      setFormError("Only " + freeSpots + " more photos fit (max " + maxPhotos + ")");
     }
 
+    setIsUploading(true);
+    const newLinks = [];
+
+    // one photo after the other, so I can show "Uploading photo 2 of 4"
+    for (let i = 0; i < filesToUpload.length; i++) {
+      setUploadProgress("Uploading photo " + (i + 1) + " of " + filesToUpload.length + "...");
+
+      try {
+        // phone photos are big, so I make them smaller first
+        const smallImage = await shrinkImage(filesToUpload[i]);
+
+        // "image" must be the same name as uploader.single("image") in the backend
+        const uploadData = new FormData();
+        uploadData.append("image", smallImage, "photo.jpg");
+
+        const response = await service.post("/upload", uploadData);
+        newLinks.push(response.data.imageUrl);
+      } catch (error) {
+        console.log(error);
+        // I stay on the form, so I don't lose what I already typed or the photos that worked
+        setFormError("We couldn't upload one of the photos, please try another one");
+      }
+    }
+
+    // the new photos go after the ones I already had, so editing adds photos instead of replacing them
+    setImages([...images, ...newLinks]);
     setIsUploading(false);
+    setUploadProgress(null);
   };
 
-  // when I choose a photo with the button (or tap the box on a phone)
+  // when I choose photos with the button (or tap the box on a phone)
   const handleFileUpload = (e) => {
-    uploadPhoto(e.target.files[0]);
+    // files is not a normal array, so I turn it into one
+    const files = Array.from(e.target.files);
+    uploadPhotos(files);
+    // this lets me choose the same photo again later
+    e.target.value = "";
   };
 
   // drag and drop on big screens and iPad. preventDefault stops the browser from opening the photo in the tab
   const handleDragOver = (e) => {
     e.preventDefault();
-    if (!isUploading) {
+    if (!isUploading && !isFull) {
       setIsDragging(true);
     }
   };
@@ -134,20 +159,26 @@ function PlaceForm(props) {
     e.preventDefault();
     setIsDragging(false);
 
-    if (isUploading) {
+    if (isUploading || isFull) {
       return;
     }
 
-    const file = e.dataTransfer.files[0];
-    if (!file || !file.type.startsWith("image/")) {
+    // I only keep the files that are photos
+    const droppedFiles = Array.from(e.dataTransfer.files);
+    const photos = droppedFiles.filter((eachFile) => eachFile.type.startsWith("image/"));
+    if (photos.length === 0) {
       setFormError("Please drop a photo");
       return;
     }
 
-    uploadPhoto(file);
+    uploadPhotos(photos);
   };
 
-  const handleRemovePhoto = () => setImageUrl("");
+  // takes out only the photo I tapped the x on
+  const handleRemovePhoto = (indexToRemove) => {
+    const newImages = images.filter((eachImage, index) => index !== indexToRemove);
+    setImages(newImages);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -173,7 +204,7 @@ function PlaceForm(props) {
       visited,
       latitude,
       longitude,
-      imageUrl,
+      images,
     };
 
     handleSave(body);
@@ -286,12 +317,14 @@ function PlaceForm(props) {
           I've been there
         </label>
 
-        <label>Photo (optional):</label>
+        <label>
+          Photos (optional): <span className="photo-count">{images.length} / {maxPhotos}</span>
+        </label>
 
         {/* the whole box is a label, so clicking or tapping it opens the file picker.
-            On phones this lets me take a photo or choose one from the gallery */}
+            On phones this lets me take photos or choose them from the gallery */}
         <label
-          className={"photo-drop" + (isDragging ? " is-dragging" : "") + (isUploading ? " is-uploading" : "")}
+          className={"photo-drop" + (isDragging ? " is-dragging" : "") + (isUploading || isFull ? " is-uploading" : "")}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
@@ -302,27 +335,49 @@ function PlaceForm(props) {
             <circle cx="9" cy="10" r="1.6" />
             <path d="M21 16 L15.5 11 L6 19" />
           </svg>
-          {/* CSS shows the first text on iPad and computers (they can drag) and the second one on phones */}
-          <span className="photo-drop-text-big">Choose a photo or drag it here</span>
-          <span className="photo-drop-text-small">Choose a photo</span>
+          {isFull ? (
+            <span>Maximum {maxPhotos} photos</span>
+          ) : (
+            <>
+              {/* CSS shows the first text on iPad and computers (they can drag) and the second one on phones */}
+              <span className="photo-drop-text-big">Choose photos or drag them here</span>
+              <span className="photo-drop-text-small">Choose photos</span>
+            </>
+          )}
           <input
             className="photo-drop-input"
             type="file"
             name="image"
             accept="image/*"
+            multiple
             onChange={handleFileUpload}
-            disabled={isUploading}
+            disabled={isUploading || isFull}
           />
         </label>
 
-        {isUploading && <p className="place-form-hint">Uploading photo...</p>}
+        {isUploading && <p className="place-form-hint">{uploadProgress}</p>}
 
-        {imageUrl && (
-          <div className="photo-preview">
-            <img src={imageUrl} alt="Photo of the place" />
-            <button className="ws-btn ws-btn--outline" type="button" onClick={handleRemovePhoto}>
-              Remove photo
-            </button>
+        {/* small squares of my photos, each one with an x to take it out */}
+        {images.length > 0 && (
+          <div className="photo-grid">
+            {images.map((eachImage, index) => {
+              return (
+                <div className="photo-thumb" key={eachImage}>
+                  <img src={eachImage} alt={"Photo " + (index + 1) + " of the place"} />
+                  <button
+                    className="photo-remove"
+                    type="button"
+                    onClick={() => handleRemovePhoto(index)}
+                    aria-label={"Remove photo " + (index + 1)}
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                      strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                      <path d="M6 6 L18 18 M18 6 L6 18" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
 

@@ -6,10 +6,10 @@ function PlaceCard(props) {
 
   const { place } = props;
 
-  // if the place has no photo yet, I show my badge placeholder
+  // the first photo is the cover. If the place has no photo yet, I show my badge placeholder
   let imageSrc = placeholderImg;
-  if (place.imageUrl) {
-    imageSrc = place.imageUrl;
+  if (place.images && place.images.length > 0) {
+    imageSrc = place.images[0];
   }
 
   // small tag: coral for want to go, turquoise for been there
