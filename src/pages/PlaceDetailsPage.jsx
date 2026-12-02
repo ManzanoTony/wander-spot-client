@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
 import service from "../services/index.services";
 
@@ -12,11 +12,13 @@ import ShareButton from "../components/ShareButton";
 import RatingStars from "../components/RatingStars";
 import MapStyleButton from "../components/MapStyleButton";
 import PhotoGallery from "../components/PhotoGallery";
+import { BackIcon, DirectionsIcon } from "../components/NavIcons";
 
 // here go the photo, info, mini map and reviews of one place
 function PlaceDetailsPage() {
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { placeId } = useParams();
 
@@ -142,58 +144,143 @@ function PlaceDetailsPage() {
   // createdBy comes with the username (populate in the backend), so I compare its _id with mine
   const isMyPlace = loggedUser && loggedUser._id === place.createdBy._id;
 
+  // Back goes to the page I came from. If I opened this page from a shared link there is no page before,
+  // React Router calls that first page "default", so then I go to the map
+  const handleBack = () => {
+    if (location.key === "default") {
+      navigate("/");
+    } else {
+      navigate(-1);
+    }
+  };
+
+  // Google Maps with the route to this place. On phones it opens the Google Maps app if it's installed
+  const directionsUrl =
+    "https://www.google.com/maps/dir/?api=1&destination=" + place.latitude + "," + place.longitude;
+
+  // the small tag like on the cards: coral for want to go, turquoise for been there
+  let visitedText = "Want to go";
+  let tagClass = "place-tag place-tag--want";
+  if (place.visited === true) {
+    visitedText = "Been there";
+    tagClass = "place-tag place-tag--been";
+  }
+
   return (
-    <div>
-      {/* the photos in a Cover Flow (or the placeholder if there are none) */}
-      <PhotoGallery images={place.images} placeName={place.name} />
+    <div className="details-page">
+      <button className="pill-link details-back" type="button" onClick={handleBack}>
+        <BackIcon />
+        Back
+      </button>
 
-      <h1>{place.name}</h1>
+      {/* the photos in a Cover Flow (or the placeholder if there are none).
+          On big screens it goes over both columns and is bigger, like on Airbnb */}
+      <div className="details-hero">
+        <PhotoGallery images={place.images} placeName={place.name} />
+      </div>
 
-      {/* the rating right under the name, like on Google Maps. The link jumps down to the reviews */}
-      <div className="details-rating">
-        {averageRating ? (
-          <>
-            <RatingStars rating={Math.round(averageRating)} />
-            <b>{averageRating}</b>
-            <span>·</span>
-            <a href="#reviews">
-              {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+      {/* phones: one column. Big screens: main on the left, the location card on the right */}
+      <div className="details-main">
+        {/* big screens: the name, rating and tags on the left, Share on the right of the same row */}
+        <div className="details-title-row">
+          <div className="details-title">
+            <h1>{place.name}</h1>
+
+            {/* the rating right under the name, like on Google Maps. The link jumps down to the reviews */}
+            <div className="details-rating">
+              {averageRating ? (
+                <>
+                  <RatingStars rating={Math.round(averageRating)} />
+                  <b>{averageRating}</b>
+                  <span>·</span>
+                  <a href="#reviews">
+                    {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+                  </a>
+                </>
+              ) : (
+                <span className="details-no-reviews">No reviews yet</span>
+              )}
+            </div>
+
+            <div className="details-tags">
+              <span className="details-type">{place.type}</span>
+              <span className={tagClass}>{visitedText}</span>
+            </div>
+          </div>
+
+          {/* Directions opens Google Maps in a new tab (on big screens it's the big button in the card on the right).
+              Everyone can share a place, logged in or not */}
+          <div className="details-actions">
+            <a className="pill-link pill-link--primary details-directions-small" href={directionsUrl} target="_blank" rel="noreferrer">
+              <DirectionsIcon />
+              Directions
             </a>
-          </>
-        ) : (
-          <span className="details-no-reviews">No reviews yet</span>
+            <ShareButton placeName={place.name} />
+          </div>
+        </div>
+
+        {place.description && (
+          <section className="details-card">
+            <h2>About this place</h2>
+            <p>{place.description}</p>
+          </section>
+        )}
+
+        {place.features.length > 0 && (
+          <section className="details-card">
+            <h2>What's here</h2>
+            <div className="details-chips">
+              {place.features.map((eachFeature) => {
+                return (
+                  <span key={eachFeature} className="ws-chip">
+                    {eachFeature}
+                  </span>
+                );
+              })}
+            </div>
+          </section>
         )}
       </div>
 
-      {/* everyone can share a place, logged in or not */}
-      <ShareButton placeName={place.name} />
+      {/* the location card: on big screens it stays on the right while I scroll */}
+      <aside className="details-side">
+        <section className="details-card">
+          <h2>Location</h2>
 
-      <p>
-        {place.type} · {place.visited ? "Been there" : "Want to go"}
-      </p>
+          {/* the same map component as the home page, but small and zoomed in on this place */}
+          <div className={mapStyle === "satellite" ? "map-box satellite-on" : "map-box"}>
+            <PlaceMap
+              places={[place]}
+              center={[place.latitude, place.longitude]}
+              zoom={13}
+              className="mini-map"
+              mapStyle={mapStyle}
+            />
+            <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
+          </div>
 
+          {/* big screens: the main action of this card, like the button of a booking card */}
+          <a className="ws-btn details-directions-big" href={directionsUrl} target="_blank" rel="noreferrer">
+            <DirectionsIcon />
+            Directions
+          </a>
 
-      {place.features.length > 0 && (
-        <ul>
-          {place.features.map((eachFeature) => {
-            return <li key={eachFeature}>{eachFeature}</li>;
-          })}
-        </ul>
-      )}
+          <p className="details-coords">
+            {place.latitude.toFixed(5)}, {place.longitude.toFixed(5)}
+          </p>
+          <p className="details-added">Added by {place.createdBy.username}</p>
 
-      {place.description && <p>{place.description}</p>}
-
-      <p>Added by {place.createdBy.username}</p>
-
-      {/* only the person who added the place sees these */}
-      {isMyPlace && (
-        <div className="owner-buttons">
-          <Link to={`/places/${place._id}/edit`} className="ws-btn ws-btn--outline">Edit place</Link>
-          <button className="ws-btn ws-btn--danger" onClick={() => setShowDeleteDialog(true)}>
-            Delete place
-          </button>
-        </div>
-      )}
+          {/* only the person who added the place sees these */}
+          {isMyPlace && (
+            <div className="owner-buttons">
+              <Link to={`/places/${place._id}/edit`} className="ws-btn ws-btn--outline">Edit place</Link>
+              <button className="ws-btn ws-btn--danger" onClick={() => setShowDeleteDialog(true)}>
+                Delete place
+              </button>
+            </div>
+          )}
+        </section>
+      </aside>
 
       {showDeleteDialog && (
         <ConfirmDialog
@@ -203,70 +290,61 @@ function PlaceDetailsPage() {
         />
       )}
 
-      {/* the same map component as the home page, but small and zoomed in on this place */}
-      <div className={mapStyle === "satellite" ? "map-box satellite-on" : "map-box"}>
-        <PlaceMap
-          places={[place]}
-          center={[place.latitude, place.longitude]}
-          zoom={13}
-          className="mini-map"
-          mapStyle={mapStyle}
-        />
-        <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
-      </div>
+      <div className="details-reviews">
+        <h2 id="reviews">Reviews</h2>
 
-      <h2 id="reviews">Reviews</h2>
+        {!loggedUser && (
+          <p>
+            <Link to="/login">Log in</Link> to write a review
+          </p>
+        )}
 
-      {!loggedUser && (
-        <p>
-          <Link to="/login">Log in</Link> to write a review
-        </p>
-      )}
+        {loggedUser && myReview === null && (
+          <div>
+            <h3>Write a review</h3>
+            <ReviewForm
+              startRating={0}
+              startComment=""
+              handleSave={handleCreateReview}
+              errorMessage={reviewErrorMessage}
+              buttonText="Post review"
+            />
+          </div>
+        )}
 
-      {loggedUser && myReview === null && (
-        <div>
-          <h3>Write a review</h3>
-          <ReviewForm
-            startRating={0}
-            startComment=""
-            handleSave={handleCreateReview}
-            errorMessage={reviewErrorMessage}
-            buttonText="Post review"
-          />
-        </div>
-      )}
+        {reviews.length === 0 && <p>Be the first to write a review</p>}
 
-      {reviews.length === 0 && <p>Be the first to write a review</p>}
+        <div className="review-list">
+          {reviews.map((eachReview) => {
+            const isMine = myReview !== null && eachReview._id === myReview._id;
 
-      <div className="review-list">
-        {reviews.map((eachReview) => {
-          const isMine = myReview !== null && eachReview._id === myReview._id;
+            // my review turns into the form while I edit it
+            if (isMine && isEditingReview) {
+              return (
+                <ReviewForm
+                  key={eachReview._id}
+                  startRating={eachReview.rating}
+                  startComment={eachReview.comment}
+                  handleSave={handleEditReview}
+                  handleCancel={() => setIsEditingReview(false)}
+                  errorMessage={reviewErrorMessage}
+                  buttonText="Save review"
+                />
+              );
+            }
 
-          // my review turns into the form while I edit it
-          if (isMine && isEditingReview) {
             return (
-              <ReviewForm
+              <ReviewCard
                 key={eachReview._id}
-                startRating={eachReview.rating}
-                startComment={eachReview.comment}
-                handleSave={handleEditReview}
-                handleCancel={() => setIsEditingReview(false)}
-                errorMessage={reviewErrorMessage}
-                buttonText="Save review"
+                review={eachReview}
+                isMine={isMine}
+                handleEdit={handleStartEditReview}
+                handleDelete={() => setShowDeleteReviewDialog(true)}
               />
             );
-          }
+          })}
+        </div>
 
-          return (
-            <ReviewCard
-              key={eachReview._id}
-              review={eachReview}
-              isMine={isMine}
-              handleEdit={handleStartEditReview}
-              handleDelete={() => setShowDeleteReviewDialog(true)}
-            />
-          );
-        })}
       </div>
 
       {showDeleteReviewDialog && (

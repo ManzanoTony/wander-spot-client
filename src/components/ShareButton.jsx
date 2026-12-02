@@ -42,7 +42,8 @@ function ShareButton(props) {
 
   return (
     <div className="share-row">
-      <button className="ws-btn ws-btn--outline" onClick={handleShare}>
+      {/* a glass pill, the same as the other pills of the app */}
+      <button className="pill-link" type="button" onClick={handleShare}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2"
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3 L12 15 M7 8 L12 3 L17 8" />

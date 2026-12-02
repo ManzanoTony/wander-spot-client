@@ -82,3 +82,22 @@ export function MailIcon() {
     </svg>
   );
 }
+
+// the arrow of a navigation app, for Directions
+export function DirectionsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 11 L21 3 L13 21 L11 13 Z" />
+    </svg>
+  );
+}
+
+export function BackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 5 L8 12 L15 19" />
+    </svg>
+  );
+}

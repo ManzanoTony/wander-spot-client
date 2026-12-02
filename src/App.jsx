@@ -67,7 +67,8 @@ function App() {
   }, []);
 
   return (
-    <div>
+    // app-layout keeps the footer at the bottom of the screen, even on short pages (style in glass.css)
+    <div className="app-layout">
       {/* outside Routes, so it shows on every page */}
       <Navbar />
 

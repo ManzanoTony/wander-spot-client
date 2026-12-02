@@ -1056,3 +1056,291 @@ body {
     backdrop-filter: none;
   }
 }
+
+/* ---------- details page ---------- */
+
+/* phones and iPad portrait: one column. The order is main, location card, reviews */
+.details-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.details-back {
+  justify-self: start;
+}
+
+.details-main,
+.details-side,
+.details-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0; /* lets the gallery and the map get smaller than their content */
+}
+
+.details-main h1 {
+  margin-bottom: 0;
+}
+
+/* the name, rating and tags. On phones the buttons go under them */
+.details-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.details-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.details-title .details-rating {
+  margin: 0;
+}
+
+/* the big Directions button only shows in the card on the right, on big screens */
+.details-directions-big {
+  display: none;
+}
+
+.details-tags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.details-type {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.details-tags .place-tag {
+  margin-left: 0;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Share has a small row around it for "Link copied", here it sits next to Directions */
+.details-actions .share-row {
+  margin: 0;
+}
+
+/* a turquoise glass pill for the main action, like the active tab of the menus */
+.pill-link--primary,
+.pill-link--primary:hover {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* each part of the place in a glass card, like the About page */
+.details-card {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(15, 92, 99, 0.1);
+}
+
+.details-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-2);
+}
+
+.details-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.details-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.details-coords {
+  margin-top: var(--space-3) !important;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-added {
+  font-weight: 700;
+}
+
+.details-side .owner-buttons {
+  margin-top: var(--space-3);
+}
+
+/* the map inside the card: the corners follow the card (20px card - 16px space = about 12px) */
+.details-card .leaflet-container.mini-map {
+  border-radius: var(--radius-sm);
+}
+
+/* big screens: main on the left, the location card on the right (it stays while I scroll),
+   and the reviews under the main part */
+@media (min-width: 900px) {
+  .details-page {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas:
+      "back back"
+      "hero hero"
+      "main side"
+      "reviews side";
+    align-items: start;
+    column-gap: var(--space-5);
+  }
+
+  .details-back {
+    grid-area: back;
+  }
+
+  /* A: the photos go over both columns and are bigger */
+  .details-hero {
+    grid-area: hero;
+    min-width: 0;
+  }
+
+  .details-hero .coverflow {
+    height: 480px;
+  }
+
+  .details-hero .coverflow-photo {
+    width: 60%;
+    max-width: 680px;
+    height: 400px;
+  }
+
+  .details-hero .gallery-arrow {
+    top: calc(10px + 200px - 22px); /* the middle of the bigger photo */
+  }
+
+  .details-hero .gallery-single img {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: 420px;
+    margin: 0 auto;
+  }
+
+  /* B: name, rating and tags on the left, Share on the right of the same row */
+  .details-title-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  /* on big screens Directions is the big button in the card on the right */
+  .details-directions-small {
+    display: none;
+  }
+
+  /* C: the card on the right is the "action card": map, the big Directions button, who added it, Edit and Delete */
+  .details-directions-big {
+    display: flex;
+    width: 100%;
+    margin-top: var(--space-3);
+    min-height: 48px;
+    color: #FFFFFF;
+    background: rgba(15, 124, 130, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 6px 18px rgba(15, 92, 99, 0.22);
+  }
+
+  .details-directions-big svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .details-main {
+    grid-area: main;
+  }
+
+  .details-side {
+    grid-area: side;
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-5));
+  }
+
+  .details-reviews {
+    grid-area: reviews;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .details-card {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .pill-link--primary {
+    background: var(--color-primary);
+  }
+}
+
+/* ---------- footer always at the bottom ---------- */
+
+/* the app is at least as tall as the screen, and the page part grows to fill the space,
+   so the footer is always at the bottom, even when a page is short or still loading */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 8px); /* 8px: the space above the top bar */
+}
+
+.app-layout > main {
+  flex: 1;
+}
+
+/* phones and iPad portrait: the space of the bottom menu is not part of the app height */
+@media (max-width: 899px) {
+  .app-layout {
+    min-height: calc(100dvh - 8px - var(--bottomnav-h) - 8px - env(safe-area-inset-bottom));
+  }
+}
+
+/* F: on big monitors the pages can be a bit wider, so there is less empty space on the sides
+   (the text lines stay short enough to read easily) */
+@media (min-width: 1400px) {
+  .page > * {
+    max-width: 1240px;
+  }
+}
+
+/* big screens: the edges of the gallery fade into the page instead of cutting the turned photos in a hard line.
+   Left and right fade over 10% of the width, the top over 24px, the bottom over 80px (the reflections).
+   A spot only shows where both gradients say "visible" (intersect) */
+@media (min-width: 900px) {
+  .details-hero .coverflow {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+      linear-gradient(to bottom, transparent, black 24px, black calc(100% - 80px), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+      linear-gradient(to bottom, transparent, black 24px, black calc(100% - 80px), transparent);
+    mask-composite: intersect;
+  }
+
+  /* the arrows are inside the gallery box, so they move in a bit to stay in the part that is fully visible */
+  .details-hero .gallery-arrow--left {
+    left: 10%;
+  }
+
+  .details-hero .gallery-arrow--right {
+    right: 10%;
+  }
+}
