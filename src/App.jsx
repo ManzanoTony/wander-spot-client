@@ -15,6 +15,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 
 // components
 import Navbar from "./components/Navbar";
+import BottomNav from "./components/BottomNav";
 import OnlyPrivate from "./components/OnlyPrivate";
 import NotLogged from "./components/NotLogged";
 
@@ -89,6 +90,9 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </main>
+
+      {/* the menu at the bottom on phones and iPad portrait, CSS hides it on big screens */}
+      <BottomNav />
     </div>
   );
 }

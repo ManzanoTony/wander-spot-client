@@ -33,7 +33,8 @@ function Navbar() {
       {/* the main action of the app, so it gets the coral button */}
       {loggedUser && <Link to="/places/new" className="ws-btn ws-btn--accent navbar-add">Add place</Link>}
       {loggedUser && <Link to="/my-places" className="ws-btn ws-btn--outline">My places</Link>}
-      {loggedUser && <span>Hi, {loggedUser.username}</span>}
+      {/* on phones this hello is the only thing next to the logo, the buttons are in the BottomNav */}
+      {loggedUser && <span className="navbar-hello">Hi, {loggedUser.username}</span>}
       {loggedUser && <button className="ws-btn ws-btn--outline" onClick={handleLogout}>Log out</button>}
     </nav>
   );

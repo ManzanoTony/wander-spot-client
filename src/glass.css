@@ -675,3 +675,136 @@ body {
 .map-style-button {
   transition: background 0.3s ease;
 }
+
+/* ---------- BottomNav: the menu at the bottom on phones and iPad portrait ---------- */
+
+/* a glass bar floating at the bottom, like the top bar. It stays above the iPhone home bar (safe area) */
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  z-index: 1000; /* above the maps, under the dialogs and the photo viewer */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--bottomnav-h);
+  padding: 10px;
+  border-radius: 32px; /* half of its height, so the ends are round like the top bar */
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(15, 92, 99, 0.14);
+}
+
+/* each tab is its own glass pill, like the logo in the top bar: icon on top, a short word under it.
+   Same shape as the top bar: the button is 0.69 of the bar height (the logo is 0.68),
+   and the corners follow each other: 32px outside - 10px space = 22px inside */
+.bottom-nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 44px;
+  padding: 0;
+  border-radius: 22px; /* half of 44px, a full pill */
+  color: var(--color-text);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottom-nav-tab svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* the map pin is taller than wide, so it keeps the same height as the other icons but is narrower */
+.bottom-nav-tab .bottom-nav-pin {
+  width: 15px;
+  height: 20px;
+  filter: drop-shadow(0 1px 1px rgba(15, 92, 99, 0.3));
+}
+
+/* the page I'm on (NavLink adds "active"): turquoise glass, like Sign up and Search */
+.bottom-nav-tab.active {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Add is coral glass, the main action of the app, like the + button */
+.bottom-nav-add,
+.bottom-nav-add.active {
+  color: #FFFFFF;
+  background: rgba(229, 105, 74, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* on the Add place page it stays coral, with a white ring to show it's the page I'm on */
+.bottom-nav-add.active {
+  box-shadow:
+    0 0 0 2px #FFFFFF,
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+/* big screens use the top bar, so the bottom one is hidden */
+@media (min-width: 900px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+/* phones and iPad portrait: the buttons of the top bar are in the BottomNav now,
+   so the top bar only has the logo (and the hello) and is always one line */
+@media (max-width: 899px) {
+  .navbar .ws-btn {
+    display: none;
+  }
+
+  .navbar-hello {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* space at the bottom of every page, so the last thing is not hidden behind the BottomNav */
+  body {
+    padding-bottom: calc(var(--bottomnav-h) + 8px + env(safe-area-inset-bottom));
+  }
+
+  /* the home map ends above the BottomNav, so the list, the + and the map credits move up with it */
+  .home-layout {
+    height: calc(100dvh - var(--topbar-h) - 40px - var(--bottomnav-h) - 8px - env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bottom-nav,
+  .bottom-nav-tab {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .bottom-nav-tab.active {
+    background: var(--color-primary);
+  }
+
+  .bottom-nav-add,
+  .bottom-nav-add.active {
+    background: var(--color-accent);
+  }
+}
