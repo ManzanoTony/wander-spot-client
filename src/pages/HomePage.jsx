@@ -181,12 +181,19 @@ function HomePage() {
     countText = "1 place";
   }
 
-  // on big screens the list covers the left 404px of the map (380 list + 12 + 12 space),
-  // so the map moves half of that, and the place shows in the middle of the free part
-  let flyOffsetX = 0;
-  if (window.innerWidth >= 900) {
-    flyOffsetX = 202;
+  // on big screens the list covers the left part of the map. It's wider on bigger screens
+  // (380, 420 or 460px, the same numbers as in glass.css), plus 24px of space around it
+  let listCover = 0;
+  if (window.innerWidth >= 1600) {
+    listCover = 460 + 24;
+  } else if (window.innerWidth >= 1200) {
+    listCover = 420 + 24;
+  } else if (window.innerWidth >= 900) {
+    listCover = 380 + 24;
   }
+
+  // the map moves half of that, so a place I fly to shows in the middle of the free part
+  const flyOffsetX = listCover / 2;
 
   // is-scrolling shows the sand scroll bar (the style is in glass.css)
   let listClass = "home-list glass";
@@ -207,7 +214,7 @@ function HomePage() {
       <div className={layoutClass}>
         {/* the map is the background, everything else floats on top of it */}
         <div className="home-map">
-          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} />
+          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} />
         </div>
 
         {/* if I'm not logged in, OnlyPrivate sends me to the login page first */}

@@ -92,6 +92,29 @@ function FlyTo(props) {
   return null;
 }
 
+// zooms the map so all the places fit, instead of showing all of Spain with the pins in a corner.
+// paddingLeft keeps them out from under the list on big screens. maxZoom 12, so one place doesn't zoom in too much.
+// It runs again when the places change (after a filter)
+function FitToPlaces(props) {
+  const { places, paddingLeft } = props;
+  const map = useMap();
+
+  useEffect(() => {
+    if (places.length === 0) {
+      return;
+    }
+
+    const points = places.map((eachPlace) => [eachPlace.latitude, eachPlace.longitude]);
+    map.fitBounds(points, {
+      paddingTopLeft: [paddingLeft + 40, 80], // 80: the search bar and buttons on top
+      paddingBottomRight: [80, 60], // 80: the round buttons on the right
+      maxZoom: 12,
+    });
+  }, [map, places, paddingLeft]);
+
+  return null;
+}
+
 function PlaceMap(props) {
 
   const { places } = props;
@@ -154,6 +177,7 @@ function PlaceMap(props) {
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
       {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
+      {props.fitToPlaces && <FitToPlaces places={places} paddingLeft={props.fitPaddingLeft || 0} />}
       {props.flyTarget && <FlyTo target={props.flyTarget} offsetX={props.flyOffsetX || 0} />}
 
       {/* "you are here": a turquoise dot with a white border */}

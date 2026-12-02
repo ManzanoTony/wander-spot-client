@@ -1720,3 +1720,26 @@ body {
     0 2px 6px rgba(15, 92, 99, 0.12),
     0 10px 24px rgba(15, 92, 99, 0.16);
 }
+
+/* ---------- home on big screens ---------- */
+
+/* B: the list is a bit wider on bigger screens, so the cards are easier to read
+   (HomePage.jsx uses the same numbers to keep the pins out from under it) */
+@media (min-width: 1200px) {
+  .home-list {
+    width: 420px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-list {
+    width: 460px;
+  }
+}
+
+/* C: on very wide monitors the map stops at 1800px and stays in the middle, like the other pages */
+@media (min-width: 1900px) {
+  .page > .home-page {
+    max-width: 1800px;
+  }
+}
