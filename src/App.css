@@ -1037,3 +1037,32 @@ form .photo-remove {
     animation: none;
   }
 }
+
+/* the rating under the place name on the details page: stars, number and a link to the reviews */
+.details-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+}
+
+.details-rating a {
+  font-weight: 700;
+}
+
+.details-no-reviews {
+  color: var(--color-text-muted);
+}
+
+/* after the jump, the Reviews title stays visible under the floating navbar */
+#reviews {
+  scroll-margin-top: calc(var(--topbar-h) + var(--space-5));
+}
+
+/* the jump to the reviews slides down instead of jumping, except with "Reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

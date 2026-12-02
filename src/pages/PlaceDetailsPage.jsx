@@ -9,6 +9,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import ReviewForm from "../components/ReviewForm";
 import ReviewCard from "../components/ReviewCard";
 import ShareButton from "../components/ShareButton";
+import RatingStars from "../components/RatingStars";
 import MapStyleButton from "../components/MapStyleButton";
 import PhotoGallery from "../components/PhotoGallery";
 
@@ -148,6 +149,22 @@ function PlaceDetailsPage() {
 
       <h1>{place.name}</h1>
 
+      {/* the rating right under the name, like on Google Maps. The link jumps down to the reviews */}
+      <div className="details-rating">
+        {averageRating ? (
+          <>
+            <RatingStars rating={Math.round(averageRating)} />
+            <b>{averageRating}</b>
+            <span>·</span>
+            <a href="#reviews">
+              {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+            </a>
+          </>
+        ) : (
+          <span className="details-no-reviews">No reviews yet</span>
+        )}
+      </div>
+
       {/* everyone can share a place, logged in or not */}
       <ShareButton placeName={place.name} />
 
@@ -155,13 +172,6 @@ function PlaceDetailsPage() {
         {place.type} · {place.visited ? "Been there" : "Want to go"}
       </p>
 
-      {averageRating ? (
-        <p>
-          Rating: {averageRating} / 5 ({reviews.length} {reviews.length === 1 ? "review" : "reviews"})
-        </p>
-      ) : (
-        <p>No reviews yet</p>
-      )}
 
       {place.features.length > 0 && (
         <ul>
@@ -205,7 +215,7 @@ function PlaceDetailsPage() {
         <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
       </div>
 
-      <h2>Reviews</h2>
+      <h2 id="reviews">Reviews</h2>
 
       {!loggedUser && (
         <p>
