@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
+import { ToastContext } from "../context/toast.context";
 import service from "../services/index.services";
 import PlaceForm from "../components/PlaceForm";
 import Loader from "../components/Loader";
@@ -13,6 +14,7 @@ function EditPlacePage() {
   const { placeId } = useParams();
 
   const { loggedUser } = useContext(AuthContext);
+  const { showToast } = useContext(ToastContext);
 
   const [place, setPlace] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -45,6 +47,7 @@ function EditPlacePage() {
   const handleSave = async (body) => {
     try {
       await service.put(`/places/${placeId}`, body);
+      showToast("Changes saved");
       navigate(`/places/${placeId}`);
     } catch (error) {
       console.log(error);

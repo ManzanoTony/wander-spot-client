@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import service from "../services/index.services";
 import PlaceForm from "../components/PlaceForm";
+import { ToastContext } from "../context/toast.context";
 
 // form to add a new place, with the map to drop the pin
 function AddPlacePage() {
 
   const navigate = useNavigate();
+  const { showToast } = useContext(ToastContext);
 
   const [errorMessage, setErrorMessage] = useState(null);
   const emptyPlace = {
@@ -23,6 +25,7 @@ function AddPlacePage() {
   const handleSave = async (body) => {
     try {
       const response = await service.post("/places", body);
+      showToast("Place saved");
       navigate(`/places/${response.data._id}`);
     } catch (error) {
       console.log(error);

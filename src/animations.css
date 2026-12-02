@@ -1,0 +1,281 @@
+/* the animations of WanderSpot (from my style kit, adapted to the glass look).
+   They only move and fade things (transform, opacity, scale), which every phone does smoothly.
+   "Reduce motion" turns them all off (at the end of this file) */
+
+/* ---------- 1. Page entrance: each page gently fades in and rises ---------- */
+
+/* "backwards" only uses the start values before the animation, so after it ends nothing stays moved */
+.ws-page {
+  animation: ws-fade-up var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes ws-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 2. Cards appear one by one (home list, my places, reviews) ---------- */
+
+.home-list .place-card,
+.my-places .place-card,
+.review-list > * {
+  animation: ws-fade-up var(--dur) var(--ease-out) backwards;
+}
+
+/* each card waits a little longer than the one before, like dealing cards */
+.home-list .place-card:nth-child(2),
+.my-places .place-card:nth-child(1),
+.review-list > *:nth-child(1) { animation-delay: 40ms; }
+.home-list .place-card:nth-child(3),
+.my-places .place-card:nth-child(2),
+.review-list > *:nth-child(2) { animation-delay: 90ms; }
+.home-list .place-card:nth-child(4),
+.my-places .place-card:nth-child(3),
+.review-list > *:nth-child(3) { animation-delay: 140ms; }
+.home-list .place-card:nth-child(5),
+.my-places .place-card:nth-child(4),
+.review-list > *:nth-child(4) { animation-delay: 190ms; }
+.home-list .place-card:nth-child(6),
+.my-places .place-card:nth-child(5),
+.review-list > *:nth-child(5) { animation-delay: 240ms; }
+.home-list .place-card:nth-child(n + 7),
+.my-places .place-card:nth-child(n + 6),
+.review-list > *:nth-child(n + 6) { animation-delay: 290ms; }
+
+/* ---------- 3. Pins drop from the sky with a small bounce ---------- */
+
+/* the animation is on the drawing inside the marker, never on Leaflet's own marker box
+   (Leaflet moves the box with transform, animating it would break its place on the map) */
+.leaflet-marker-icon .map-pin,
+.leaflet-marker-icon .pin-blur {
+  animation: ws-pin-drop 650ms var(--ease-out) backwards;
+}
+
+@keyframes ws-pin-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-9px);
+  }
+  86% {
+    transform: translateY(0) scale(1.04, 0.94);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* the pins don't all fall at the same time */
+.leaflet-marker-icon:nth-child(3n + 2) .map-pin,
+.leaflet-marker-icon:nth-child(3n + 2) .pin-blur { animation-delay: 80ms; }
+.leaflet-marker-icon:nth-child(3n + 3) .map-pin,
+.leaflet-marker-icon:nth-child(3n + 3) .pin-blur { animation-delay: 160ms; }
+
+/* ---------- 4. Button press: a soft "squish" when I tap ---------- */
+
+/* "scale" is separate from "transform", so it never breaks buttons that are placed with transform */
+.ws-btn,
+.pill-link,
+.navbar-tab,
+.bottom-nav-tab,
+.navbar-brand,
+.footer-brand,
+.locate-button,
+.map-style-button,
+.home-fab,
+.place-card,
+.mosaic-photo,
+.viewer-button {
+  transition: scale var(--dur-fast) var(--ease-bounce), background var(--dur-fast) ease;
+}
+
+.ws-btn:active,
+.pill-link:active,
+.navbar-tab:active,
+.bottom-nav-tab:active,
+.navbar-brand:active,
+.footer-brand:active,
+.locate-button:active,
+.map-style-button:active,
+.home-fab:active,
+.place-card:active,
+.viewer-button:active {
+  scale: 0.95;
+}
+
+.mosaic-photo:active {
+  scale: 0.98;
+}
+
+/* disabled buttons don't squish */
+.ws-btn:disabled:active,
+.pill-link:disabled:active,
+.viewer-button:disabled:active {
+  scale: 1;
+}
+
+/* ---------- 5. "Saved!" toast: a glass pill slides up from the bottom ---------- */
+
+.ws-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottomnav-h) + 24px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 3500; /* over everything, also the dialogs */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 20px 10px 16px;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(15, 124, 130, 0.88);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 34px rgba(15, 92, 99, 0.3);
+  animation: ws-toast-in 420ms var(--ease-bounce) both;
+}
+
+/* big screens have no bottom menu, so the toast sits lower */
+@media (min-width: 900px) {
+  .ws-toast {
+    bottom: 32px;
+  }
+}
+
+.ws-toast--leaving {
+  animation: ws-toast-out 260ms ease-in both;
+}
+
+@keyframes ws-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ws-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+}
+
+/* ---------- 6. Star pop: the star I tap in the rating picker ---------- */
+
+.ws-star-pop {
+  animation: ws-star-pop 380ms var(--ease-bounce) both;
+}
+
+@keyframes ws-star-pop {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  45% {
+    transform: scale(1.45) rotate(-12deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* ---------- 7. Friendly shake: an error message gives a small "oops" ---------- */
+
+.ws-error-text {
+  animation: ws-shake 420ms ease-in-out both;
+}
+
+@keyframes ws-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---------- 8. Page transitions (View Transitions, App.jsx starts them) ---------- */
+
+/* the old page fades out and the new one fades in. The page part also rises a bit (number 1) */
+::view-transition-old(root) {
+  animation: 180ms ease both ws-vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out) both ws-vt-in;
+}
+
+@keyframes ws-vt-out {
+  to { opacity: 0; }
+}
+
+@keyframes ws-vt-in {
+  from { opacity: 0; }
+}
+
+/* the menus are the same on every page, so they stay still instead of fading */
+.navbar {
+  view-transition-name: top-menu;
+}
+
+.bottom-nav {
+  view-transition-name: bottom-menu;
+}
+
+::view-transition-old(top-menu),
+::view-transition-new(top-menu),
+::view-transition-old(bottom-menu),
+::view-transition-new(bottom-menu) {
+  animation: none;
+}
+
+/* ---------- "Reduce motion": no animations at all ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-page,
+  .home-list .place-card,
+  .my-places .place-card,
+  .review-list > *,
+  .leaflet-marker-icon .map-pin,
+  .leaflet-marker-icon .pin-blur,
+  .ws-toast,
+  .ws-toast--leaving,
+  .ws-star-pop,
+  .ws-error-text {
+    animation: none;
+  }
+
+  .ws-btn:active,
+  .pill-link:active,
+  .navbar-tab:active,
+  .bottom-nav-tab:active,
+  .navbar-brand:active,
+  .footer-brand:active,
+  .locate-button:active,
+  .map-style-button:active,
+  .home-fab:active,
+  .place-card:active,
+  .mosaic-photo:active,
+  .viewer-button:active {
+    scale: 1;
+  }
+}

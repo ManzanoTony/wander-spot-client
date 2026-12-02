@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
+import { ToastContext } from "../context/toast.context";
 import service from "../services/index.services";
 
 import PlaceMap from "../components/PlaceMap";
@@ -23,6 +24,7 @@ function PlaceDetailsPage() {
   const { placeId } = useParams();
 
   const { loggedUser } = useContext(AuthContext);
+  const { showToast } = useContext(ToastContext);
 
   const [place, setPlace] = useState(null);
   const [reviews, setReviews] = useState(null);
@@ -62,6 +64,7 @@ function PlaceDetailsPage() {
     try {
       // the backend also deletes the reviews of this place
       await service.delete(`/places/${placeId}`);
+      showToast("Place deleted");
       navigate("/");
     } catch (error) {
       console.log(error);
@@ -84,6 +87,7 @@ function PlaceDetailsPage() {
     try {
       await service.post(`/places/${placeId}/reviews`, body);
       setReviewErrorMessage(null);
+      showToast("Review posted");
       getData();
     } catch (error) {
       console.log(error);
@@ -100,6 +104,7 @@ function PlaceDetailsPage() {
       await service.put(`/reviews/${myReview._id}`, body);
       setReviewErrorMessage(null);
       setIsEditingReview(false);
+      showToast("Review saved");
       getData();
     } catch (error) {
       console.log(error);
@@ -115,6 +120,7 @@ function PlaceDetailsPage() {
     try {
       await service.delete(`/reviews/${myReview._id}`);
       setShowDeleteReviewDialog(false);
+      showToast("Review deleted");
       getData();
     } catch (error) {
       console.log(error);

@@ -1491,3 +1491,232 @@ body {
     backdrop-filter: none;
   }
 }
+
+/* ---------- choosing things: chips, switch and segmented control ---------- */
+
+/* the real inputs stay in the page (keyboard and screen readers use them) but are invisible */
+.chip-input,
+.toggle-input,
+.segment-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* features: glass chips that wrap to the next line */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* off: white glass with sand-brown text, like the feature chips on the cards */
+.chip-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--ws-brown);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 10px rgba(15, 92, 99, 0.12);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, scale var(--dur-fast) var(--ease-bounce);
+}
+
+.chip-option:active {
+  scale: 0.95;
+}
+
+/* the little check only shows when the chip is on */
+.chip-check {
+  display: none;
+}
+
+/* on: turquoise glass with white text and the check (:has = "the chip that has a ticked input") */
+.chip-option:has(.chip-input:checked) {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.85);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* off: a "+" (tap to add). On: the "+" hides and the check shows */
+.chip-input:checked ~ .chip-check {
+  display: block;
+}
+
+.chip-input:checked ~ .chip-plus {
+  display: none;
+}
+
+/* the keyboard ring shows on the chip */
+.chip-option:has(.chip-input:focus-visible),
+.segment:has(.segment-input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* "I've been there": a glass switch like in the iPhone settings */
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  margin-top: var(--space-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 92, 99, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 3px rgba(15, 92, 99, 0.15);
+  transition: background var(--dur) ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 92, 99, 0.3);
+  transition: translate var(--dur) var(--ease-bounce);
+}
+
+.toggle-input:checked + .toggle-track {
+  background: rgba(15, 124, 130, 0.85);
+}
+
+.toggle-input:checked + .toggle-track .toggle-thumb {
+  translate: 20px 0;
+}
+
+.toggle-input:focus-visible + .toggle-track {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* visited filter: one glass pill with 3 parts, the chosen one is turquoise (like Map / List) */
+.segmented {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 10px rgba(15, 92, 99, 0.12);
+}
+
+/* 38px pills inside a 48px pill: the corners follow each other, like the menus */
+.segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.segment:has(.segment-input:checked) {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.85);
+  box-shadow: 0 2px 8px rgba(15, 92, 99, 0.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chip-option,
+  .segmented {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .chip-option:has(.chip-input:checked),
+  .segment:has(.segment-input:checked),
+  .toggle-input:checked + .toggle-track {
+    background: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-thumb,
+  .chip-option {
+    transition: none;
+  }
+}
+
+/* the hidden inputs stay inside their chip, so the page doesn't jump when the keyboard reaches them */
+.chip-option,
+.segment,
+.toggle-switch {
+  position: relative;
+}
+
+/* the small grey line under a label that explains what to do, like "Tap all that apply" */
+.field-help {
+  margin: -4px 0 var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* "· 3 selected" next to Features */
+.chip-count {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ---------- the form map, the My places map and the photo thumbnails float too ---------- */
+
+/* a thin white glass edge and a soft shadow, like the photo mosaic on the details page */
+.place-form-map .leaflet-container,
+.leaflet-container.my-places-map {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 2px 6px rgba(15, 92, 99, 0.12),
+    0 16px 40px rgba(15, 92, 99, 0.18);
+}
+
+/* the small photos in the form: a white frame and a lighter shadow, because they are small */
+.photo-thumb img {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 1px 3px rgba(15, 92, 99, 0.15),
+    0 6px 16px rgba(15, 92, 99, 0.16);
+}
+
+/* the mini map inside the Location card floats too, with a lighter shadow because it's inside a card */
+.details-card .leaflet-container.mini-map {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 2px 6px rgba(15, 92, 99, 0.12),
+    0 10px 24px rgba(15, 92, 99, 0.16);
+}

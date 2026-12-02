@@ -290,8 +290,14 @@ function PlaceForm(props) {
           onChange={handleDescriptionChange}
         />
 
-        <label>Features:</label>
-        <div className="filter-features">
+        {/* the counter only shows when I picked something */}
+        <label>
+          Features{features.length > 0 && <span className="chip-count"> · {features.length} selected</span>}
+        </label>
+        <p className="field-help">Tap all that apply</p>
+        {/* each feature is a glass chip I can tap. Inside it's still a real checkbox (hidden),
+            so the keyboard and screen readers work like before */}
+        <div className="chip-list">
           {allFeatures.map((eachFeature) => {
             // no nudist checkbox for viewpoints
             if (eachFeature === "nudist" && type === "viewpoint") {
@@ -299,21 +305,34 @@ function PlaceForm(props) {
             }
 
             return (
-              <label key={eachFeature} className="filter-check">
+              <label key={eachFeature} className="chip-option">
                 <input
+                  className="chip-input"
                   type="checkbox"
                   value={eachFeature}
                   checked={features.includes(eachFeature)}
                   onChange={handleFeatureChange}
                 />
+<svg className="chip-plus" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                  strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                  <path d="M12 5 L12 19 M5 12 L19 12" />
+                </svg>
+                <svg className="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                  strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12.5 L10 17 L19 7" />
+                </svg>
                 {eachFeature}
               </label>
             );
           })}
         </div>
 
-        <label className="filter-check">
-          <input type="checkbox" name="visited" checked={visited} onChange={handleVisitedChange} />
+        {/* a switch like in the iPhone settings. Inside it's still a real checkbox (hidden) */}
+        <label className="toggle-switch">
+          <input className="toggle-input" type="checkbox" name="visited" checked={visited} onChange={handleVisitedChange} />
+          <span className="toggle-track" aria-hidden="true">
+            <span className="toggle-thumb"></span>
+          </span>
           I've been there
         </label>
 

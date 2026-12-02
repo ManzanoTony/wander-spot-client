@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { flushSync } from "react-dom";
+import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 
 // pages
 import HomePage from "./pages/HomePage";
@@ -22,6 +23,60 @@ import OnlyPrivate from "./components/OnlyPrivate";
 import NotLogged from "./components/NotLogged";
 
 function App() {
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // page transitions (View Transitions): when I click a link inside the app, the browser takes a
+  // picture of the old page and blends it into the new one. Browsers without this (or with
+  // "Reduce motion" on) just change the page like before
+  useEffect(() => {
+    const handleLinkClick = (e) => {
+      // only a normal left click, no Cmd / Ctrl / Shift (those open new tabs)
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link || link.target === "_blank") {
+        return;
+      }
+
+      // only links of my app (same site), not mailto: or Google Maps.
+      // Links to the same page (like "2 reviews", it only scrolls down) also stay normal
+      const url = new URL(link.href);
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) {
+        return;
+      }
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduceMotion) {
+        return;
+      }
+
+      // I do the navigation myself inside the transition. flushSync makes React draw the new page
+      // right away, so the browser can take the "after" picture
+      e.preventDefault();
+      const newPage = url.pathname + url.search + url.hash;
+      try {
+        document.startViewTransition(() => {
+          flushSync(() => {
+            navigate(newPage);
+          });
+        });
+      } catch (error) {
+        // if the browser can't do the transition, I just go to the page
+        console.log(error);
+        navigate(newPage);
+      }
+    };
+
+    // "true" listens before the links react, so I can take over the click
+    document.addEventListener("click", handleLinkClick, true);
+    return () => {
+      document.removeEventListener("click", handleLinkClick, true);
+    };
+  }, [navigate]);
 
   // drag and drop rules for the whole app, so nothing makes people leave the app by accident
   useEffect(() => {
@@ -73,7 +128,8 @@ function App() {
       <Navbar />
 
       {/* the page class gives some space around every page */}
-      <main className="page">
+      {/* the key makes React draw main again on every page, so the entrance animation plays each time */}
+      <main className="page ws-page" key={location.pathname}>
       <Routes>
         <Route path="/" element={<HomePage />} />
 

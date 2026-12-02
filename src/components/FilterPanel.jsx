@@ -59,17 +59,31 @@ function FilterPanel(props) {
         })}
       </select>
 
-      <label>Features:</label>
-      <div className="filter-features">
+      {/* the counter only shows when I picked something */}
+      <label>
+        Features{filterFeatures.length > 0 && <span className="chip-count"> · {filterFeatures.length} selected</span>}
+      </label>
+      <p className="field-help">Tap to show only places that have them</p>
+      {/* each feature is a glass chip I can tap. Inside it's still a real checkbox (hidden) */}
+      <div className="chip-list">
         {allFeatures.map((eachFeature) => {
           return (
-            <label key={eachFeature} className="filter-check">
+            <label key={eachFeature} className="chip-option">
               <input
+                className="chip-input"
                 type="checkbox"
                 value={eachFeature}
                 checked={filterFeatures.includes(eachFeature)}
                 onChange={handleFeatureChange}
               />
+<svg className="chip-plus" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                <path d="M12 5 L12 19 M5 12 L19 12" />
+              </svg>
+              <svg className="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12.5 L10 17 L19 7" />
+              </svg>
               {eachFeature}
             </label>
           );
@@ -77,18 +91,19 @@ function FilterPanel(props) {
       </div>
 
       <label>Visited:</label>
-      <div className="filter-visited">
-        <label className="filter-check">
-          <input type="radio" name="visited" value="" checked={filterVisited === ""} onChange={handleVisitedChange} />
-          all places
+      {/* one glass pill with 3 parts, like the Map / List toggle. Inside they are real radio buttons (hidden) */}
+      <div className="segmented" role="radiogroup" aria-label="Visited">
+        <label className="segment">
+          <input className="segment-input" type="radio" name="visited" value="" checked={filterVisited === ""} onChange={handleVisitedChange} />
+          All
         </label>
-        <label className="filter-check">
-          <input type="radio" name="visited" value="true" checked={filterVisited === "true"} onChange={handleVisitedChange} />
-          been there
+        <label className="segment">
+          <input className="segment-input" type="radio" name="visited" value="true" checked={filterVisited === "true"} onChange={handleVisitedChange} />
+          Been there
         </label>
-        <label className="filter-check">
-          <input type="radio" name="visited" value="false" checked={filterVisited === "false"} onChange={handleVisitedChange} />
-          want to go
+        <label className="segment">
+          <input className="segment-input" type="radio" name="visited" value="false" checked={filterVisited === "false"} onChange={handleVisitedChange} />
+          Want to go
         </label>
       </div>
 
