@@ -1729,11 +1729,22 @@ body {
   .home-list {
     width: 420px;
   }
+
+  /* the Filters panel opens next to the list, so it moves with it (list + 24px of space) */
+  .home-layout .filter-panel {
+    left: 444px;
+    width: min(560px, calc(100% - 456px));
+  }
 }
 
 @media (min-width: 1600px) {
   .home-list {
     width: 460px;
+  }
+
+  .home-layout .filter-panel {
+    left: 484px;
+    width: min(560px, calc(100% - 496px));
   }
 }
 
