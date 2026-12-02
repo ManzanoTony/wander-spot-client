@@ -780,11 +780,18 @@ form .photo-remove {
   height: 220px;
   object-fit: cover;
   border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow); /* a light shadow, big shadows are slow to move on phones */
   cursor: pointer;
-  transition: transform 0.5s var(--ease-out), opacity 0.5s ease;
-  /* the soft mirror image under each photo, like on the iPod (Safari and Chrome) */
-  -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, 0.25));
+  transition: transform 0.5s var(--ease-out), opacity 0.5s ease, visibility 0.5s;
+  will-change: transform, opacity; /* asks the graphics chip of the phone to move the photos */
+}
+
+/* the soft mirror image under each photo, like on the iPod. Only on computers (mouse or trackpad),
+   because drawing every photo twice makes phones slow */
+@media (hover: hover) and (pointer: fine) {
+  .coverflow-photo {
+    -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, 0.25));
+  }
 }
 
 @media (min-width: 768px) {
@@ -816,9 +823,8 @@ form .photo-remove {
   border-radius: 50%;
   color: var(--color-text);
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  /* almost white and no blur: a blur over moving photos has to be drawn again every frame, which makes phones slow */
+  background: rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     0 4px 14px rgba(15, 92, 99, 0.18);

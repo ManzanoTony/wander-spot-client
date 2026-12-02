@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
+import photoSize from "../utils/photoSize";
 
 // the photos of a place in a Cover Flow, like on the old iPods:
 // the photo in the middle faces me, the others are turned to the sides in 3D
@@ -27,7 +28,7 @@ function PhotoGallery(props) {
   if (images.length === 1) {
     return (
       <div className="gallery-single">
-        <img src={images[0]} alt={placeName} />
+        <img src={photoSize(images[0], 900)} alt={placeName} />
       </div>
     );
   }
@@ -86,13 +87,14 @@ function PhotoGallery(props) {
         zIndex: 1,
       };
     } else {
-      // the rest wait hidden behind
+      // the rest wait hidden behind. visibility hidden tells the phone it doesn't have to draw them at all
       const side = distance > 0 ? 1 : -1;
       return {
         transform: "translateX(calc(-50% + " + side * 120 + "%)) translateZ(-320px) rotateY(" + side * -60 + "deg)",
         opacity: 0,
         zIndex: 0,
         pointerEvents: "none",
+        visibility: "hidden",
       };
     }
   };
@@ -105,7 +107,7 @@ function PhotoGallery(props) {
             <img
               key={eachImage}
               className="coverflow-photo"
-              src={eachImage}
+              src={photoSize(eachImage, 900)}
               alt={placeName + ", photo " + (index + 1) + " of " + images.length}
               style={getPhotoStyle(index)}
               onClick={() => setCurrentIndex(index)}

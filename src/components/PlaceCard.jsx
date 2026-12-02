@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
+import photoSize from "../utils/photoSize";
 
 // one place in the list. The whole card is a link to its details
 function PlaceCard(props) {
@@ -9,7 +10,8 @@ function PlaceCard(props) {
   // the first photo is the cover. If the place has no photo yet, I show my badge placeholder
   let imageSrc = placeholderImg;
   if (place.images && place.images.length > 0) {
-    imageSrc = place.images[0];
+    // a small copy is enough for the small square on the card
+    imageSrc = photoSize(place.images[0], 300);
   }
 
   // small tag: coral for want to go, turquoise for been there
