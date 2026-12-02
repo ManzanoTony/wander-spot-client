@@ -22,6 +22,7 @@ function PlaceForm(props) {
   // the link of the photo in Cloudinary. When I edit, it starts with the photo the place already has
   const [imageUrl, setImageUrl] = useState(place.imageUrl || "");
   const [isUploading, setIsUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false); // true while I hold a photo over the box
 
   const allTypes = ["beach", "lake", "river", "campsite", "overnight parking", "nature spot", "viewpoint"];
   const allFeatures = [
@@ -86,9 +87,8 @@ function PlaceForm(props) {
     );
   };
 
-  // the photo goes to Cloudinary as soon as I choose it, and I keep the link it gives back
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
+  // the photo goes to Cloudinary as soon as I choose it or drop it, and I keep the link it gives back
+  const uploadPhoto = async (file) => {
     if (!file) {
       return;
     }
@@ -113,6 +113,38 @@ function PlaceForm(props) {
     }
 
     setIsUploading(false);
+  };
+
+  // when I choose a photo with the button (or tap the box on a phone)
+  const handleFileUpload = (e) => {
+    uploadPhoto(e.target.files[0]);
+  };
+
+  // drag and drop on big screens and iPad. preventDefault stops the browser from opening the photo in the tab
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    if (!isUploading) {
+      setIsDragging(true);
+    }
+  };
+
+  const handleDragLeave = () => setIsDragging(false);
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+
+    if (isUploading) {
+      return;
+    }
+
+    const file = e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith("image/")) {
+      setFormError("Please drop a photo");
+      return;
+    }
+
+    uploadPhoto(file);
   };
 
   const handleRemovePhoto = () => setImageUrl("");
@@ -254,16 +286,34 @@ function PlaceForm(props) {
           I've been there
         </label>
 
-        {/* on phones this lets me take a photo or choose one from the gallery */}
         <label>Photo (optional):</label>
-        <input
-          className="ws-input"
-          type="file"
-          name="image"
-          accept="image/*"
-          onChange={handleFileUpload}
-          disabled={isUploading}
-        />
+
+        {/* the whole box is a label, so clicking or tapping it opens the file picker.
+            On phones this lets me take a photo or choose one from the gallery */}
+        <label
+          className={"photo-drop" + (isDragging ? " is-dragging" : "") + (isUploading ? " is-uploading" : "")}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="M21 16 L15.5 11 L6 19" />
+          </svg>
+          {/* CSS shows the first text on iPad and computers (they can drag) and the second one on phones */}
+          <span className="photo-drop-text-big">Choose a photo or drag it here</span>
+          <span className="photo-drop-text-small">Choose a photo</span>
+          <input
+            className="photo-drop-input"
+            type="file"
+            name="image"
+            accept="image/*"
+            onChange={handleFileUpload}
+            disabled={isUploading}
+          />
+        </label>
 
         {isUploading && <p className="place-form-hint">Uploading photo...</p>}
 

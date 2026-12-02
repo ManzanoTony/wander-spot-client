@@ -644,3 +644,67 @@ a.ws-btn {
   object-fit: cover;
   border-radius: var(--radius);
 }
+
+/* the photo box in the add and edit form: drag a photo on it, or click / tap it to choose one */
+.photo-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-3);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.photo-drop:hover {
+  border-color: var(--color-brand);
+}
+
+/* while I hold a photo over the box */
+.photo-drop.is-dragging {
+  border-color: var(--color-brand);
+  background: var(--ws-aqua-soft);
+  color: var(--color-text);
+}
+
+/* while the photo uploads I can't choose another one */
+.photo-drop.is-uploading {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* the real file input is invisible but still there, so the keyboard can reach it */
+.photo-drop-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.photo-drop:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* phones only see "Choose a photo". iPads (768px and wider) and anything with a mouse or trackpad
+   (pointer: fine, even in a small window) see the drag text, because they can drag photos */
+.photo-drop-text-big {
+  display: none;
+}
+
+@media (min-width: 768px), (pointer: fine) {
+  .photo-drop-text-big {
+    display: inline;
+  }
+
+  .photo-drop-text-small {
+    display: none;
+  }
+}
