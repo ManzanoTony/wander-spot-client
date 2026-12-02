@@ -12,10 +12,12 @@ import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import ErrorPage from "./pages/ErrorPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import AboutPage from "./pages/AboutPage";
 
 // components
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
+import Footer from "./components/Footer";
 import OnlyPrivate from "./components/OnlyPrivate";
 import NotLogged from "./components/NotLogged";
 
@@ -85,11 +87,17 @@ function App() {
         <Route path="/signup" element={<NotLogged><Signup /></NotLogged>} />
         <Route path="/login" element={<NotLogged><Login /></NotLogged>} />
 
+        {/* about us, public */}
+        <Route path="/about" element={<AboutPage />} />
+
         {/* errors */}
         <Route path="/error" element={<ErrorPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </main>
+
+      {/* logo, About, Contact and map credits at the end of every page (not on the home map) */}
+      <Footer />
 
       {/* the menu at the bottom on phones and iPad portrait, CSS hides it on big screens */}
       <BottomNav />

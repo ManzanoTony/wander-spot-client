@@ -1,0 +1,43 @@
+import { Link, NavLink, useLocation } from "react-router-dom";
+import logoBadge from "../assets/logo-badge-glass.svg";
+import { InfoIcon, MailIcon } from "./NavIcons";
+
+// the end of every page: logo, About, Contact and the map credits.
+// The email is a test address for now (.example addresses never reach anybody)
+const contactEmail = "hello@wanderspot.example";
+
+function Footer() {
+
+  // on the home page the map fills the whole screen, so there is no footer there
+  // (the place list has its own small About and Contact links)
+  const location = useLocation();
+  if (location.pathname === "/") {
+    return null;
+  }
+
+  return (
+    <footer className="footer">
+      <Link to="/" className="footer-brand">
+        <img src={logoBadge} alt="" />
+        WanderSpot
+      </Link>
+
+      {/* the same glass pills as the menus. NavLink makes About turquoise when I'm on the About page */}
+      <nav className="footer-links" aria-label="More">
+        <NavLink to="/about" className="pill-link">
+          <InfoIcon />
+          About
+        </NavLink>
+        <a href={"mailto:" + contactEmail} className="pill-link">
+          <MailIcon />
+          Contact
+        </a>
+      </nav>
+
+      {/* OpenStreetMap and Esri ask to always show their credit */}
+      <p className="footer-credits">Maps © OpenStreetMap contributors · Satellite © Esri</p>
+    </footer>
+  );
+}
+
+export default Footer;

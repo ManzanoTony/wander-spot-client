@@ -11,6 +11,7 @@ import Loader from "../components/Loader";
 import MapSearchBar from "../components/MapSearchBar";
 import MessageDialog from "../components/MessageDialog";
 import MapStyleButton from "../components/MapStyleButton";
+import { InfoIcon, MailIcon } from "../components/NavIcons";
 
 // here go the map, the list, the search bar and the filters
 function HomePage() {
@@ -265,6 +266,18 @@ function HomePage() {
           {places.map((eachPlace) => {
             return <PlaceCard key={eachPlace._id} place={eachPlace} />;
           })}
+
+          {/* the home page has no footer (the map fills the screen), so About and Contact are here */}
+          <div className="home-list-links">
+            <Link to="/about" className="pill-link">
+              <InfoIcon />
+              About
+            </Link>
+            <a href="mailto:hello@wanderspot.example" className="pill-link">
+              <MailIcon />
+              Contact
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -809,7 +809,8 @@ body {
 
 /* the same glass pills as the BottomNav, but with the word next to the icon (there is room here).
    38px tall like the logo pill, so they have the same shape: 0.68 of the bar height */
-.navbar-tab {
+.navbar-tab,
+.pill-link {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -828,7 +829,8 @@ body {
   cursor: pointer;
 }
 
-.navbar-tab svg {
+.navbar-tab svg,
+.pill-link svg {
   width: 18px;
   height: 18px;
 }
@@ -839,13 +841,16 @@ body {
   filter: drop-shadow(0 1px 1px rgba(15, 92, 99, 0.3));
 }
 
-.navbar-tab:hover {
+.navbar-tab:hover,
+.pill-link:hover {
   background: rgba(255, 255, 255, 0.55);
 }
 
 /* the page I'm on: turquoise glass */
 .navbar-tab.active,
-.navbar-tab.active:hover {
+.navbar-tab.active:hover,
+.pill-link.active,
+.pill-link.active:hover {
   color: #FFFFFF;
   background: rgba(15, 124, 130, 0.8);
   border-color: rgba(255, 255, 255, 0.45);
@@ -887,7 +892,8 @@ body {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .navbar-tab {
+  .navbar-tab,
+  .pill-link {
     background: var(--color-surface);
   }
 
@@ -898,5 +904,155 @@ body {
   .navbar-tab-add,
   .navbar-tab-add.active {
     background: var(--color-accent);
+  }
+}
+
+/* ---------- Footer: logo, About, Contact and the map credits (not on the home map) ---------- */
+
+/* a glass card at the end of the page, with the same round corners as the top bar */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-5) 12px var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(15, 92, 99, 0.1);
+}
+
+/* the logo pill, the same as in the top bar */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 14px 2px 4px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-weight: 800;
+  text-decoration: none;
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+.footer-brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.footer-links,
+.home-list-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+
+.footer-credits {
+  width: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* the About and Contact pills at the end of the home list */
+.home-list-links {
+  justify-content: center;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+/* ---------- About page ---------- */
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* the photo is a circle with a glass ring, like a big version of the logo badge */
+.about-photo {
+  width: 240px;
+  height: 240px;
+  align-self: center;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 2px 6px rgba(15, 92, 99, 0.15),
+    0 20px 45px rgba(15, 92, 99, 0.28);
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* each part of the story in a glass card, like the place cards */
+.about-card {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(15, 92, 99, 0.1);
+}
+
+.about-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2);
+}
+
+.about-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.about-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* big screens: the round photo on the left (it stays while I scroll), the story on the right */
+@media (min-width: 900px) {
+  .about-page {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .about-photo {
+    position: sticky;
+    top: calc(var(--topbar-h) + var(--space-5));
+    width: 320px;
+    height: 320px;
+    align-self: flex-start;
+  }
+
+  .about-text {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .footer,
+  .footer-brand,
+  .about-card {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
