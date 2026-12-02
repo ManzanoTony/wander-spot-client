@@ -792,6 +792,12 @@ form .photo-remove {
   .coverflow-photo {
     -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, 0.25));
   }
+
+  /* the reflections fade into the page instead of stopping in a hard line */
+  .coverflow {
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 80px), transparent 100%);
+    mask-image: linear-gradient(to bottom, black calc(100% - 80px), transparent 100%);
+  }
 }
 
 @media (min-width: 768px) {
@@ -874,5 +880,128 @@ form .photo-remove {
 @media (prefers-reduced-motion: reduce) {
   .coverflow-photo {
     transition: none;
+  }
+}
+
+/* the photo in the middle can be opened big, the hand shows that */
+.gallery-open {
+  cursor: zoom-in;
+}
+
+/* ---------- a photo opened big (PhotoViewer) ---------- */
+
+/* a plain dark background, no blur, so it stays fast on old phones and computers */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* over the navbar and the maps */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 12px;
+  background: rgba(8, 40, 44, 0.88);
+  animation: viewer-fade-in 0.25s ease-out;
+}
+
+/* the whole photo fits on the screen, nothing is cut.
+   It always fills the same space, so it doesn't jump when the sharp copy replaces the small one */
+.viewer-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: viewer-grow 0.25s var(--ease-out);
+}
+
+/* closing plays the same animation backwards */
+.viewer.is-closing {
+  animation: viewer-fade-out 0.2s ease-in forwards;
+}
+
+.viewer.is-closing .viewer-photo {
+  animation: viewer-shrink 0.2s ease-in forwards;
+}
+
+/* only opacity and scale move: the graphics chip of any phone does this easily */
+@keyframes viewer-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes viewer-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes viewer-grow {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes viewer-shrink {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.92); opacity: 0; }
+}
+
+/* the round buttons, like the gallery arrows */
+.viewer-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.viewer-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* the x on the top right, inside the safe area of phones with a notch */
+.viewer-close {
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+}
+
+.viewer-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer-arrow--left {
+  left: 12px;
+}
+
+.viewer-arrow--right {
+  right: 12px;
+}
+
+/* 2 / 5 on the top left */
+.viewer-count {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 16px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* no animation for people who turned on "Reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .viewer,
+  .viewer-photo,
+  .viewer.is-closing,
+  .viewer.is-closing .viewer-photo {
+    animation: none;
   }
 }

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 import photoSize from "../utils/photoSize";
+import PhotoViewer from "./PhotoViewer";
 
 // the photos of a place in a Cover Flow, like on the old iPods:
 // the photo in the middle faces me, the others are turned to the sides in 3D
@@ -15,6 +16,9 @@ function PhotoGallery(props) {
   // useRef and not useState: it changes right away and doesn't need to redraw the page
   const touchStartX = useRef(null);
 
+  // true while the photo is open big
+  const [isViewerOpen, setIsViewerOpen] = useState(false);
+
   // no photos yet: my badge placeholder
   if (!images || images.length === 0) {
     return (
@@ -24,14 +28,43 @@ function PhotoGallery(props) {
     );
   }
 
-  // only one photo: no Cover Flow needed
+  // the viewer that opens when I tap the photo in the middle
+  let viewer = null;
+  if (isViewerOpen) {
+    viewer = (
+      <PhotoViewer
+        images={images}
+        currentIndex={currentIndex}
+        setCurrentIndex={setCurrentIndex}
+        placeName={placeName}
+        handleClose={() => setIsViewerOpen(false)}
+      />
+    );
+  }
+
+  // only one photo: no Cover Flow needed, tapping it opens it big
   if (images.length === 1) {
     return (
       <div className="gallery-single">
-        <img src={photoSize(images[0], 900)} alt={placeName} />
+        <img
+          className="gallery-open"
+          src={photoSize(images[0], 900)}
+          alt={placeName}
+          onClick={() => setIsViewerOpen(true)}
+        />
+        {viewer}
       </div>
     );
   }
+
+  // tapping the photo in the middle opens it big, tapping a side photo brings it to the middle
+  const handlePhotoClick = (index) => {
+    if (index === currentIndex) {
+      setIsViewerOpen(true);
+    } else {
+      setCurrentIndex(index);
+    }
+  };
 
   const handlePrevious = () => {
     if (currentIndex > 0) {
@@ -69,7 +102,8 @@ function PhotoGallery(props) {
 
     if (distance === 0) {
       // the middle photo: big, facing me, on top of the others
-      return { transform: "translateX(-50%) translateZ(0) rotateY(0deg)", opacity: 1, zIndex: 10 };
+      // zoom-in shows a magnifying glass on computers, because tapping it opens it big
+      return { transform: "translateX(-50%) translateZ(0) rotateY(0deg)", opacity: 1, zIndex: 10, cursor: "zoom-in" };
     } else if (distance === 1 || distance === -1) {
       // right next to the middle: to the side and turned
       const side = distance;
@@ -110,7 +144,7 @@ function PhotoGallery(props) {
               src={photoSize(eachImage, 900)}
               alt={placeName + ", photo " + (index + 1) + " of " + images.length}
               style={getPhotoStyle(index)}
-              onClick={() => setCurrentIndex(index)}
+              onClick={() => handlePhotoClick(index)}
             />
           );
         })}
@@ -156,6 +190,8 @@ function PhotoGallery(props) {
           );
         })}
       </div>
+
+      {viewer}
     </div>
   );
 }

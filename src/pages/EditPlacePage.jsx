@@ -75,6 +75,7 @@ function EditPlacePage() {
     visited: place.visited,
     latitude: place.latitude,
     longitude: place.longitude,
+    images: place.images, // the photos it already has, so I can keep them, remove some or add more
   };
 
   return (

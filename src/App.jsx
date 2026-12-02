@@ -1,4 +1,5 @@
 import "./App.css";
+import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
 // pages
@@ -18,6 +19,50 @@ import OnlyPrivate from "./components/OnlyPrivate";
 import NotLogged from "./components/NotLogged";
 
 function App() {
+
+  // drag and drop rules for the whole app, so nothing makes people leave the app by accident
+  useEffect(() => {
+    // isInside checks if the place where the drag is (e.target) is inside something.
+    // Dragged text is not an element and has no closest(), so then the answer is no
+    const isInside = (target, selector) => {
+      return target.closest !== undefined && target.closest(selector) !== null;
+    };
+
+    // 1. a photo dropped outside the photo box would open in the tab and leave the app.
+    //    Outside the box I cancel it and show the "not allowed" cursor
+    const handleDragOver = (e) => {
+      if (!isInside(e.target, ".photo-drop")) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "none";
+      }
+    };
+
+    const handleDrop = (e) => {
+      if (!isInside(e.target, ".photo-drop")) {
+        e.preventDefault();
+      }
+    };
+
+    // 2. photos, logos and cards can't be dragged around, so no ghost copy follows the mouse.
+    //    People can still save the photos (right click or long press), this is only so the app feels right
+    const handleDragStart = (e) => {
+      if (isInside(e.target, "img, a")) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("dragover", handleDragOver);
+    document.addEventListener("drop", handleDrop);
+    document.addEventListener("dragstart", handleDragStart);
+
+    // I take the listeners off again if App ever closes
+    return () => {
+      document.removeEventListener("dragover", handleDragOver);
+      document.removeEventListener("drop", handleDrop);
+      document.removeEventListener("dragstart", handleDragStart);
+    };
+  }, []);
+
   return (
     <div>
       {/* outside Routes, so it shows on every page */}
