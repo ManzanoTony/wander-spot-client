@@ -8,6 +8,7 @@ import Loader from "../components/Loader";
 import ConfirmDialog from "../components/ConfirmDialog";
 import ReviewForm from "../components/ReviewForm";
 import ReviewCard from "../components/ReviewCard";
+import ShareButton from "../components/ShareButton";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 
 // here go the photo, info, mini map and reviews of one place
@@ -142,6 +143,9 @@ function PlaceDetailsPage() {
       <img src={place.imageUrl || placeholderImg} alt={place.name} width="300" />
 
       <h1>{place.name}</h1>
+
+      {/* everyone can share a place, logged in or not */}
+      <ShareButton placeName={place.name} />
 
       <p>
         {place.type} · {place.visited ? "Been there" : "Want to go"}

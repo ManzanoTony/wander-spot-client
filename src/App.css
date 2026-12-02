@@ -615,3 +615,17 @@ a.ws-btn {
   border: 3px solid #FFFFFF;
   box-shadow: 0 0 0 2px rgba(15, 92, 99, 0.35);
 }
+
+/* Share button on the details page, with "Link copied" next to it */
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.share-copied {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
