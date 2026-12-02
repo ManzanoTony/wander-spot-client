@@ -120,7 +120,7 @@ body {
 
 /* zoom buttons on the map: one rounded glass pill with + and - inside.
    The blur goes on the pill, not on each button, if not Chrome shows square corners */
-.home-map .leaflet-bar {
+.leaflet-container .leaflet-bar {
   background: var(--glass-white);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -132,19 +132,19 @@ body {
     0 4px 14px rgba(15, 92, 99, 0.18);
 }
 
-/* the buttons are see-through, the pill gives the glass look */
-.home-map .leaflet-bar a {
+/* the buttons are see-through, the pill gives the glass look (on every map) */
+.leaflet-container .leaflet-bar a {
   background: transparent;
   border-radius: 0;
   color: var(--color-text);
 }
 
 /* soft white line between + and - instead of the grey one */
-.home-map .leaflet-bar a:first-child {
+.leaflet-container .leaflet-bar a:first-child {
   border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-.home-map .leaflet-bar a:hover {
+.leaflet-container .leaflet-bar a:hover {
   background: var(--glass-white);
 }
 
@@ -159,9 +159,11 @@ body {
     0 4px 14px rgba(15, 92, 99, 0.18);
 }
 
-/* the map credit: a small glass pill, a bit away from the round corner so it isn't cut */
-.home-map .leaflet-control-attribution {
+/* the map credit: a small glass pill, a bit away from the round corner so it isn't cut.
+   On every map (home, details, add and edit form, my places), and always on one line */
+.leaflet-container .leaflet-control-attribution {
   margin: 0 8px 8px 0;
+  white-space: nowrap;
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--glass-white);
@@ -224,7 +226,7 @@ body {
 @media (prefers-reduced-transparency: reduce) {
   .glass,
   .home-toolbar .ws-btn--outline,
-  .home-map .leaflet-bar,
+  .leaflet-container .leaflet-bar,
   .home-map .leaflet-popup-content-wrapper,
   .home-map .leaflet-popup-tip,
   .home-list .place-card,
@@ -670,7 +672,7 @@ body {
 .home-toolbar .ws-btn--outline,
 .home-list,
 .home-map .leaflet-bar,
-.home-map .leaflet-control-attribution,
+.leaflet-container .leaflet-control-attribution,
 .locate-button,
 .map-style-button {
   transition: background 0.3s ease;
@@ -909,16 +911,17 @@ body {
 
 /* ---------- Footer: logo, About, Contact and the map credits (not on the home map) ---------- */
 
-/* a glass card at the end of the page, with the same round corners as the top bar */
+/* a thin glass pill bar at the end of the page, the same shape as the top bar:
+   56px tall with round ends (28px), and the 38px pills inside it (0.68 of the bar, like the logo up there) */
 .footer {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--topbar-h);
   margin: var(--space-5) 12px var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-lg);
+  padding: 0 var(--space-3) 0 9px;
+  border-radius: 28px;
   background: rgba(255, 255, 255, 0.45);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -959,11 +962,47 @@ body {
 }
 
 
+/* the map credits, small and next to the logo. If the window is narrow they end with "..." */
 .footer-credits {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: 0.8rem;
   color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-links {
+  margin-left: auto;
+}
+
+/* phones and iPad portrait: one line with the logo and round icon buttons,
+   and the credits just under the bar, in the middle */
+@media (max-width: 899px) {
+  .footer {
+    margin-bottom: calc(var(--space-4) + 24px); /* room for the credits under the bar */
+  }
+
+  .footer .pill-text {
+    display: none;
+  }
+
+  .footer .pill-link {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .footer-credits {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 /* the About and Contact pills at the end of the home list */
@@ -1205,33 +1244,12 @@ body {
     grid-area: back;
   }
 
-  /* A: the photos go over both columns and are bigger */
+  /* A: the photos go over both columns */
   .details-hero {
     grid-area: hero;
     min-width: 0;
   }
 
-  .details-hero .coverflow {
-    height: 480px;
-  }
-
-  .details-hero .coverflow-photo {
-    width: 60%;
-    max-width: 680px;
-    height: 400px;
-  }
-
-  .details-hero .gallery-arrow {
-    top: calc(10px + 200px - 22px); /* the middle of the bigger photo */
-  }
-
-  .details-hero .gallery-single img {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: 420px;
-    margin: 0 auto;
-  }
 
   /* B: name, rating and tags on the left, Share on the right of the same row */
   .details-title-row {
@@ -1320,27 +1338,134 @@ body {
   }
 }
 
-/* big screens: the edges of the gallery fade into the page instead of cutting the turned photos in a hard line.
-   Left and right fade over 10% of the width, the top over 24px, the bottom over 80px (the reflections).
-   A spot only shows where both gradients say "visible" (intersect) */
-@media (min-width: 900px) {
-  .details-hero .coverflow {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, black 10%, black 90%, transparent),
-      linear-gradient(to bottom, transparent, black 24px, black calc(100% - 80px), transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent, black 10%, black 90%, transparent),
-      linear-gradient(to bottom, transparent, black 24px, black calc(100% - 80px), transparent);
-    mask-composite: intersect;
+
+/* ---------- more glass on the details page ---------- */
+
+/* Delete: the same glass pill, with red text and a faint red edge, so it looks careful but not heavy */
+.pill-link--danger {
+  color: var(--color-error);
+  border-color: rgba(192, 57, 43, 0.35);
+}
+
+.pill-link--danger:hover {
+  color: var(--color-error);
+  background: rgba(255, 235, 232, 0.7);
+}
+
+.owner-buttons,
+.review-card-buttons {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* the reviews float on glass like the other cards */
+.review-card {
+  border-radius: var(--radius);
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(15, 92, 99, 0.1);
+}
+
+/* a very soft white line under the big name, it looks pressed into the glass (only big titles, never small text) */
+.details-title h1 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* the stars are icons, so they can have a tiny soft shadow and look like small sand-colored gems */
+.details-page .star--on {
+  text-shadow: 0 1px 2px rgba(180, 120, 20, 0.35);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .review-card {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- text fields: "pressed into the glass" ---------- */
+
+/* the card around a form floats, the field itself looks a little pressed in:
+   almost white so typed text is easy to read, a soft border and a light shadow inside at the top.
+   The turquoise ring when I tap in it stays (index.css) */
+.ws-input,
+.ws-textarea,
+.ws-select {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 92, 99, 0.18);
+  box-shadow: inset 0 1px 3px rgba(15, 92, 99, 0.1);
+}
+
+/* ---------- every ws-btn button is glass ---------- */
+
+/* main buttons (Save, Log in, Sign up...): turquoise glass, like Search and the active tabs */
+.ws-btn {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.85);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+.ws-btn:hover {
+  background: rgba(14, 113, 119, 0.9);
+}
+
+/* outline buttons (Cancel, Back to the map...): white glass, like the logo pill */
+.ws-btn--outline {
+  color: var(--color-text);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+.ws-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* coral buttons (Email us...): coral glass, like Add */
+.ws-btn--accent,
+.ws-btn--accent:hover {
+  color: #FFFFFF;
+  background: rgba(229, 105, 74, 0.85);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* red buttons (Delete in the dialogs): glass with red text, like the Delete pills */
+.ws-btn--danger {
+  color: var(--color-error);
+  background: var(--glass-white);
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.12);
+}
+
+.ws-btn--danger:hover {
+  background: rgba(255, 235, 232, 0.7);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ws-btn {
+    background: var(--color-primary);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
-  /* the arrows are inside the gallery box, so they move in a bit to stay in the part that is fully visible */
-  .details-hero .gallery-arrow--left {
-    left: 10%;
+  .ws-btn--outline,
+  .ws-btn--danger {
+    background: var(--color-surface);
   }
 
-  .details-hero .gallery-arrow--right {
-    right: 10%;
+  .ws-btn--accent {
+    background: var(--color-accent);
   }
 }

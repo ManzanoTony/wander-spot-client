@@ -101,3 +101,24 @@ export function BackIcon() {
     </svg>
   );
 }
+
+export function EditIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 20 L4 16 L15 5 L19 9 L8 20 Z" />
+      <path d="M13 7 L17 11" />
+    </svg>
+  );
+}
+
+export function DeleteIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 7 L20 7 M9 7 L9 4 L15 4 L15 7" />
+      <path d="M6 7 L7 20 L17 20 L18 7" />
+      <path d="M10 11 L10 16 M14 11 L14 16" />
+    </svg>
+  );
+}

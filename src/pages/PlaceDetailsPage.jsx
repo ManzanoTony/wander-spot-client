@@ -12,7 +12,7 @@ import ShareButton from "../components/ShareButton";
 import RatingStars from "../components/RatingStars";
 import MapStyleButton from "../components/MapStyleButton";
 import PhotoGallery from "../components/PhotoGallery";
-import { BackIcon, DirectionsIcon } from "../components/NavIcons";
+import { BackIcon, DirectionsIcon, EditIcon, DeleteIcon } from "../components/NavIcons";
 
 // here go the photo, info, mini map and reviews of one place
 function PlaceDetailsPage() {
@@ -182,7 +182,7 @@ function PlaceDetailsPage() {
       {/* phones: one column. Big screens: main on the left, the location card on the right */}
       <div className="details-main">
         {/* big screens: the name, rating and tags on the left, Share on the right of the same row */}
-        <div className="details-title-row">
+        <div className="details-title-row details-card">
           <div className="details-title">
             <h1>{place.name}</h1>
 
@@ -273,8 +273,12 @@ function PlaceDetailsPage() {
           {/* only the person who added the place sees these */}
           {isMyPlace && (
             <div className="owner-buttons">
-              <Link to={`/places/${place._id}/edit`} className="ws-btn ws-btn--outline">Edit place</Link>
-              <button className="ws-btn ws-btn--danger" onClick={() => setShowDeleteDialog(true)}>
+              <Link to={`/places/${place._id}/edit`} className="pill-link">
+                <EditIcon />
+                Edit place
+              </Link>
+              <button className="pill-link pill-link--danger" type="button" onClick={() => setShowDeleteDialog(true)}>
+                <DeleteIcon />
                 Delete place
               </button>
             </div>
@@ -300,7 +304,7 @@ function PlaceDetailsPage() {
         )}
 
         {loggedUser && myReview === null && (
-          <div>
+          <div className="details-card">
             <h3>Write a review</h3>
             <ReviewForm
               startRating={0}
@@ -320,16 +324,18 @@ function PlaceDetailsPage() {
 
             // my review turns into the form while I edit it
             if (isMine && isEditingReview) {
+              // the form sits in a glass card, so it floats like the other reviews
               return (
-                <ReviewForm
-                  key={eachReview._id}
-                  startRating={eachReview.rating}
-                  startComment={eachReview.comment}
-                  handleSave={handleEditReview}
-                  handleCancel={() => setIsEditingReview(false)}
-                  errorMessage={reviewErrorMessage}
-                  buttonText="Save review"
-                />
+                <div key={eachReview._id} className="details-card">
+                  <ReviewForm
+                    startRating={eachReview.rating}
+                    startComment={eachReview.comment}
+                    handleSave={handleEditReview}
+                    handleCancel={() => setIsEditingReview(false)}
+                    errorMessage={reviewErrorMessage}
+                    buttonText="Save review"
+                  />
+                </div>
               );
             }
 

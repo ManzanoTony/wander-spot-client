@@ -1,4 +1,5 @@
 import RatingStars from "./RatingStars";
+import { EditIcon, DeleteIcon } from "./NavIcons";
 
 //  review. If it belongs to the user, edit and delete also show
 function ReviewCard(props) {
@@ -18,10 +19,13 @@ function ReviewCard(props) {
 
       {isMine && (
         <div className="review-card-buttons">
-          <button className="ws-btn ws-btn--outline" onClick={handleEdit}>
+          {/* glass pills, the same as the rest of the app. Delete is red */}
+          <button className="pill-link" type="button" onClick={handleEdit}>
+            <EditIcon />
             Edit
           </button>
-          <button className="ws-btn ws-btn--danger" onClick={handleDelete}>
+          <button className="pill-link pill-link--danger" type="button" onClick={handleDelete}>
+            <DeleteIcon />
             Delete
           </button>
         </div>

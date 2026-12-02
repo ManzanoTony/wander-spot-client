@@ -1,34 +1,50 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 import photoSize from "../utils/photoSize";
 import PhotoViewer from "./PhotoViewer";
 
-// the photos of a place in a Cover Flow, like on the old iPods:
-// the photo in the middle faces me, the others are turned to the sides in 3D
+// the photos of a place.
+// Big screens: a mosaic like on Airbnb (one big photo and up to 4 small ones) with "Show all photos".
+// Phones and iPad portrait: one photo at a time, I swipe to see the next one (the browser does the swipe).
+// Tapping any photo opens it big in the PhotoViewer
 function PhotoGallery(props) {
 
   const { images, placeName } = props;
 
-  // the photo that is in the middle
+  // the photo the viewer opens with (and the one the phone carousel shows)
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  // where my finger started, to know if I swiped left or right.
-  // useRef and not useState: it changes right away and doesn't need to redraw the page
-  const touchStartX = useRef(null);
-
-  // true while the photo is open big
   const [isViewerOpen, setIsViewerOpen] = useState(false);
+
+  // true on screens of 900px and wider. It changes when I rotate the iPad or resize the window
+  const [isBigScreen, setIsBigScreen] = useState(window.innerWidth >= 900);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsBigScreen(window.innerWidth >= 900);
+    };
+    window.addEventListener("resize", handleResize);
+
+    // when the page closes I stop listening
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   // no photos yet: my badge placeholder
   if (!images || images.length === 0) {
     return (
-      <div className="gallery-single">
+      <div className="gallery-empty">
         <img src={placeholderImg} alt={placeName} />
       </div>
     );
   }
 
-  // the viewer that opens when I tap the photo in the middle
+  const openViewer = (index) => {
+    setCurrentIndex(index);
+    setIsViewerOpen(true);
+  };
+
+  // the viewer that opens when I tap a photo
   let viewer = null;
   if (isViewerOpen) {
     viewer = (
@@ -42,154 +58,85 @@ function PhotoGallery(props) {
     );
   }
 
-  // only one photo: no Cover Flow needed, tapping it opens it big
-  if (images.length === 1) {
+  // ---------- big screens: the mosaic ----------
+  if (isBigScreen) {
+    // max 5 photos in the mosaic, the rest are in "Show all photos"
+    const mosaicPhotos = images.slice(0, 5);
+
+    // the class tells the CSS how to place them: 1 photo, 2 photos, 3 photos or 4 and more
+    let mosaicClass = "mosaic mosaic--" + mosaicPhotos.length;
+    if (mosaicPhotos.length === 5) {
+      mosaicClass = "mosaic mosaic--4";
+    }
+
     return (
-      <div className="gallery-single">
-        <img
-          className="gallery-open"
-          src={photoSize(images[0], 900)}
-          alt={placeName}
-          onClick={() => setIsViewerOpen(true)}
-        />
+      <div className="gallery-wrapper">
+        <div className={mosaicClass}>
+          {mosaicPhotos.map((eachImage, index) => {
+            // the first photo is the big one, so it needs a bigger copy
+            let width = 600;
+            if (index === 0) {
+              width = 1200;
+            }
+
+            return (
+              <button
+                key={eachImage}
+                type="button"
+                className="mosaic-photo"
+                onClick={() => openViewer(index)}
+                aria-label={"Open photo " + (index + 1) + " of " + images.length}
+              >
+                <img src={photoSize(eachImage, width)} alt={placeName + ", photo " + (index + 1)} />
+              </button>
+            );
+          })}
+        </div>
+
+        {images.length > 1 && (
+          <button type="button" className="pill-link gallery-show-all" onClick={() => openViewer(0)}>
+            Show all {images.length} photos
+          </button>
+        )}
+
         {viewer}
       </div>
     );
   }
 
-  // tapping the photo in the middle opens it big, tapping a side photo brings it to the middle
-  const handlePhotoClick = (index) => {
-    if (index === currentIndex) {
-      setIsViewerOpen(true);
-    } else {
-      setCurrentIndex(index);
-    }
-  };
+  // ---------- phones: swipe carousel ----------
 
-  const handlePrevious = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
-    }
-  };
-
-  const handleNext = () => {
-    if (currentIndex < images.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    }
-  };
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  // a swipe of 40px or more moves to the next or previous photo
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) {
-      return;
-    }
-    const distance = e.changedTouches[0].clientX - touchStartX.current;
-    if (distance < -40) {
-      handleNext();
-    } else if (distance > 40) {
-      handlePrevious();
-    }
-    touchStartX.current = null;
-  };
-
-  // where each photo goes depends on how far it is from the middle one
-  const getPhotoStyle = (index) => {
-    const distance = index - currentIndex;
-
-    if (distance === 0) {
-      // the middle photo: big, facing me, on top of the others
-      // zoom-in shows a magnifying glass on computers, because tapping it opens it big
-      return { transform: "translateX(-50%) translateZ(0) rotateY(0deg)", opacity: 1, zIndex: 10, cursor: "zoom-in" };
-    } else if (distance === 1 || distance === -1) {
-      // right next to the middle: to the side and turned
-      const side = distance;
-      return {
-        transform: "translateX(calc(-50% + " + side * 55 + "%)) translateZ(-120px) rotateY(" + side * -45 + "deg)",
-        opacity: 0.85,
-        zIndex: 5,
-      };
-    } else if (distance === 2 || distance === -2) {
-      // two away: further out, turned more and a bit see-through
-      const side = distance / 2;
-      return {
-        transform: "translateX(calc(-50% + " + side * 95 + "%)) translateZ(-240px) rotateY(" + side * -55 + "deg)",
-        opacity: 0.5,
-        zIndex: 1,
-      };
-    } else {
-      // the rest wait hidden behind. visibility hidden tells the phone it doesn't have to draw them at all
-      const side = distance > 0 ? 1 : -1;
-      return {
-        transform: "translateX(calc(-50% + " + side * 120 + "%)) translateZ(-320px) rotateY(" + side * -60 + "deg)",
-        opacity: 0,
-        zIndex: 0,
-        pointerEvents: "none",
-        visibility: "hidden",
-      };
-    }
+  // the browser scrolls the photos sideways and stops on each one (scroll-snap in the CSS).
+  // When it stops, I work out which photo is showing, for the "2 / 5" counter
+  const handleScroll = (e) => {
+    const carousel = e.target;
+    const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
+    setCurrentIndex(index);
   };
 
   return (
-    <div className="gallery">
-      <div className="coverflow" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        {images.map((eachImage, index) => {
-          return (
-            <img
-              key={eachImage}
-              className="coverflow-photo"
-              src={photoSize(eachImage, 900)}
-              alt={placeName + ", photo " + (index + 1) + " of " + images.length}
-              style={getPhotoStyle(index)}
-              onClick={() => handlePhotoClick(index)}
-            />
-          );
-        })}
-
-        <button
-          className="gallery-arrow gallery-arrow--left"
-          type="button"
-          onClick={handlePrevious}
-          disabled={currentIndex === 0}
-          aria-label="Previous photo"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 5 L8 12 L15 19" />
-          </svg>
-        </button>
-
-        <button
-          className="gallery-arrow gallery-arrow--right"
-          type="button"
-          onClick={handleNext}
-          disabled={currentIndex === images.length - 1}
-          aria-label="Next photo"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.6"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 5 L16 12 L9 19" />
-          </svg>
-        </button>
-      </div>
-
-      {/* one dot for each photo, the turquoise one is the photo in the middle */}
-      <div className="gallery-dots">
+    <div className="gallery-wrapper">
+      <div className="carousel" onScroll={handleScroll}>
         {images.map((eachImage, index) => {
           return (
             <button
               key={eachImage}
               type="button"
-              className={index === currentIndex ? "gallery-dot is-active" : "gallery-dot"}
-              onClick={() => setCurrentIndex(index)}
-              aria-label={"Show photo " + (index + 1)}
-            />
+              className="carousel-photo"
+              onClick={() => openViewer(index)}
+              aria-label={"Open photo " + (index + 1) + " of " + images.length}
+            >
+              <img src={photoSize(eachImage, 900)} alt={placeName + ", photo " + (index + 1)} />
+            </button>
           );
         })}
       </div>
+
+      {images.length > 1 && (
+        <span className="gallery-counter">
+          {currentIndex + 1} / {images.length}
+        </span>
+      )}
 
       {viewer}
     </div>

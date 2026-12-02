@@ -22,20 +22,22 @@ function Footer() {
         WanderSpot
       </Link>
 
-      {/* the same glass pills as the menus. NavLink makes About turquoise when I'm on the About page */}
+      {/* OpenStreetMap and Esri ask to always show their credit. Big screens: next to the logo.
+          Phones: CSS moves it just under the bar */}
+      <p className="footer-credits">Maps © OpenStreetMap contributors · Satellite © Esri</p>
+
+      {/* the same glass pills as the menus. NavLink makes About turquoise when I'm on the About page.
+          On phones only the icons show (the words are in pill-text), so everything fits in one line */}
       <nav className="footer-links" aria-label="More">
-        <NavLink to="/about" className="pill-link">
+        <NavLink to="/about" className="pill-link" aria-label="About">
           <InfoIcon />
-          About
+          <span className="pill-text">About</span>
         </NavLink>
-        <a href={"mailto:" + contactEmail} className="pill-link">
+        <a href={"mailto:" + contactEmail} className="pill-link" aria-label="Contact">
           <MailIcon />
-          Contact
+          <span className="pill-text">Contact</span>
         </a>
       </nav>
-
-      {/* OpenStreetMap and Esri ask to always show their credit */}
-      <p className="footer-credits">Maps © OpenStreetMap contributors · Satellite © Esri</p>
     </footer>
   );
 }
