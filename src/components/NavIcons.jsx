@@ -1,0 +1,63 @@
+// the small icons of my menus. The top bar (Navbar) and the bottom bar (BottomNav) both use them,
+// so I only draw each icon once. currentColor takes the color of the text of the button
+
+export function MapIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6 L9 4 L15 6 L21 4 L21 18 L15 20 L9 18 L3 20 Z" />
+      <path d="M9 4 L9 18 M15 6 L15 20" />
+    </svg>
+  );
+}
+
+export function AddIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6"
+      strokeLinecap="round" aria-hidden="true">
+      <path d="M12 5 L12 19 M5 12 L19 12" />
+    </svg>
+  );
+}
+
+// a small copy of my map pin (same shape as in PlaceMap.jsx): coral, white edge, white dot
+export function PinIcon() {
+  return (
+    <svg className="nav-pin" viewBox="415 64 74 100" aria-hidden="true">
+      <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
+        fill="#E5694A" stroke="#FFFFFF" strokeWidth="5" strokeLinejoin="round" />
+      <circle cx="452" cy="99" r="12" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function LoginIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M14 4 L19 4 L19 20 L14 20" />
+      <path d="M4 12 L14 12 M10 8 L14 12 L10 16" />
+    </svg>
+  );
+}
+
+export function SignupIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="10" cy="8" r="4" />
+      <path d="M3 20 C3 15 17 15 17 20" />
+      <path d="M19 8 L19 14 M16 11 L22 11" />
+    </svg>
+  );
+}
+
+export function LogoutIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 4 L5 4 L5 20 L10 20" />
+      <path d="M20 12 L10 12 M16 8 L20 12 L16 16" />
+    </svg>
+  );
+}

@@ -733,7 +733,7 @@ body {
 }
 
 /* the map pin is taller than wide, so it keeps the same height as the other icons but is narrower */
-.bottom-nav-tab .bottom-nav-pin {
+.bottom-nav-tab .nav-pin {
   width: 15px;
   height: 20px;
   filter: drop-shadow(0 1px 1px rgba(15, 92, 99, 0.3));
@@ -771,10 +771,6 @@ body {
 /* phones and iPad portrait: the buttons of the top bar are in the BottomNav now,
    so the top bar only has the logo (and the hello) and is always one line */
 @media (max-width: 899px) {
-  .navbar .ws-btn {
-    display: none;
-  }
-
   .navbar-hello {
     font-weight: 700;
     color: var(--color-text);
@@ -805,6 +801,102 @@ body {
 
   .bottom-nav-add,
   .bottom-nav-add.active {
+    background: var(--color-accent);
+  }
+}
+
+/* ---------- the top bar tabs on big screens (iPad landscape and computers) ---------- */
+
+/* the same glass pills as the BottomNav, but with the word next to the icon (there is room here).
+   38px tall like the logo pill, so they have the same shape: 0.68 of the bar height */
+.navbar-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.navbar-tab svg {
+  width: 18px;
+  height: 18px;
+}
+
+.navbar-tab .nav-pin {
+  width: 14px;
+  height: 18px;
+  filter: drop-shadow(0 1px 1px rgba(15, 92, 99, 0.3));
+}
+
+.navbar-tab:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* the page I'm on: turquoise glass */
+.navbar-tab.active,
+.navbar-tab.active:hover {
+  color: #FFFFFF;
+  background: rgba(15, 124, 130, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Add place is coral glass, and on its own page it gets the white ring */
+.navbar-tab-add,
+.navbar-tab-add:hover,
+.navbar-tab-add.active {
+  color: #FFFFFF;
+  background: rgba(229, 105, 74, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.navbar-tab-add.active {
+  box-shadow:
+    0 0 0 2px #FFFFFF,
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+/* phones and iPad portrait: the tabs are in the BottomNav, so the top bar only shows the logo and the hello.
+   This rule is after the pill style, so it wins */
+@media (max-width: 899px) {
+  .navbar-tab {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  /* the pills sit closer together, like in the BottomNav */
+  .navbar {
+    gap: var(--space-2);
+  }
+
+  .navbar-hello {
+    margin: 0 var(--space-2);
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar-tab {
+    background: var(--color-surface);
+  }
+
+  .navbar-tab.active {
+    background: var(--color-primary);
+  }
+
+  .navbar-tab-add,
+  .navbar-tab-add.active {
     background: var(--color-accent);
   }
 }
