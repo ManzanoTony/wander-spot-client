@@ -5,10 +5,19 @@
   isolation: isolate; /* everything inside the map (zoom buttons, credit, popups) stays inside its own layer, so it scrolls under the navbar */
 }
 
-/* Leaflet mixes the map squares (tiles) with a special blend mode, and in Chrome that shows thin
-   white lines between them. With the normal mode the lines are gone */
-.leaflet-container img.leaflet-tile {
+/* Leaflet mixes the map squares (tiles) with a special blend mode (plus-lighter) that adds the colors
+   where two tiles touch, and that shows thin light lines between them. With the normal mode the lines are gone.
+   The selector is longer than Leaflet's own one, so my rule wins even though leaflet.css loads after this file */
+.leaflet-container .leaflet-tile-pane img.leaflet-tile {
   mix-blend-mode: normal;
+}
+
+/* on phones the map squares can land between two screen pixels and leave thin lines between them
+   (very visible on the dark satellite photos). Half a pixel bigger, they overlap and the lines are gone.
+   !important is needed because Leaflet writes the size straight on each tile */
+.leaflet-tile-container img.leaflet-tile {
+  width: 256.5px !important;
+  height: 256.5px !important;
 }
 
 /*  small map in the place details page */
