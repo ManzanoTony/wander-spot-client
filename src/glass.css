@@ -1754,3 +1754,46 @@ body {
     max-width: 1800px;
   }
 }
+
+/* "Reviews" and the line under it start where the text inside the cards starts,
+   and the title is as big as the place name */
+.details-reviews > h2,
+.details-reviews > p {
+  padding-left: calc(var(--space-4) + 1px);
+}
+
+.details-reviews > h2 {
+  font-size: 2rem;
+}
+
+/* ---------- place cards: glass on My places too, and a soft lift when the mouse is over them ---------- */
+
+.my-places-list .place-card {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* instead of a colored frame, the shadow gets a bit deeper, so the card looks lifted */
+.place-card {
+  transition: box-shadow var(--dur) ease, scale var(--dur-fast) var(--ease-bounce);
+}
+
+.place-card:hover {
+  box-shadow:
+    0 2px 6px rgba(15, 92, 99, 0.12),
+    0 12px 28px rgba(15, 92, 99, 0.18);
+}
+
+.my-places-count {
+  margin: 0 0 var(--space-3);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .my-places-list .place-card {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

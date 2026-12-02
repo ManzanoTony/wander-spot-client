@@ -174,9 +174,6 @@
 }
 
 /* coral border on hover, like a chosen pin */
-.place-card:hover {
-  border-color: var(--ws-coral);
-}
 
 /* the been there / want to go tag on the cards */
 .place-tag {

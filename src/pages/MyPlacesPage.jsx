@@ -45,12 +45,14 @@ function MyPlacesPage() {
         </p>
       )}
 
+      {/* the count is above the two columns, so the first card and the map start at the same height */}
+      {places.length > 0 && <p className="my-places-count">{countText}</p>}
+
       {places.length > 0 && (
         <div className="my-places">
           <PlaceMap places={places} className="my-places-map" />
 
           <div className="my-places-list">
-            <p>{countText}</p>
             {places.map((eachPlace) => {
               return <PlaceCard key={eachPlace._id} place={eachPlace} />;
             })}
