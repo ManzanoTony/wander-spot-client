@@ -24,7 +24,7 @@ function Footer() {
 
       {/* OpenStreetMap and Esri ask to always show their credit. Big screens: next to the logo.
           Phones: CSS moves it just under the bar */}
-      <p className="footer-credits">Maps © OpenStreetMap contributors · Satellite © Esri</p>
+      <p className="footer-credits">Maps © MapTiler © OpenStreetMap contributors · Backup maps © Esri</p>
 
       {/* the same glass pills as the menus. NavLink makes About turquoise when I'm on the About page.
           On phones only the icons show (the words are in pill-text), so everything fits in one line */}

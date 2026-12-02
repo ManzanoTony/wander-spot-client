@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import { Link } from "react-router-dom";
 import L from "leaflet";
@@ -100,23 +100,57 @@ function PlaceMap(props) {
   const center = props.center || [40.0, -3.7];
   const zoom = props.zoom || 6;
 
+  // ---------- which map images (tiles) I use ----------
+
+  // MapTiler gives the modern map and the satellite photos, sharp on Retina screens.
+  // The key is in .env.local and on Vercel. It's public on purpose (map keys are),
+  // MapTiler only accepts it from my own sites
+  const mapTilerKey = import.meta.env.VITE_MAPTILER_KEY;
+
+  // if there is no key, or MapTiler fails 3 times (limit reached, key blocked...),
+  // I go back to the free OpenStreetMap and Esri maps, so the app always has a map
+  const [useMapTiler, setUseMapTiler] = useState(Boolean(mapTilerKey));
+  const tileErrors = useRef(0);
+
+  const handleTileError = () => {
+    tileErrors.current = tileErrors.current + 1;
+    if (tileErrors.current >= 3) {
+      setUseMapTiler(false);
+    }
+  };
+
+  // {r} becomes "@2x" on Retina screens, so MapTiler sends sharper images there
+  const mapTilerCredit =
+    '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> ' +
+    '<a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>';
+
+  let tileUrl;
+  let tileCredit;
+  if (useMapTiler && props.mapStyle === "satellite") {
+    tileUrl = "https://api.maptiler.com/maps/satellite/256/{z}/{x}/{y}{r}.jpg?key=" + mapTilerKey;
+    tileCredit = mapTilerCredit;
+  } else if (useMapTiler) {
+    tileUrl = "https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}{r}.png?key=" + mapTilerKey;
+    tileCredit = mapTilerCredit;
+  } else if (props.mapStyle === "satellite") {
+    tileUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+    tileCredit = "Tiles &copy; Esri";
+  } else {
+    tileUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    tileCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  }
+
   return (
     <MapContainer center={center} zoom={zoom} scrollWheelZoom={true} className={props.className}>
-      {/* "satellite" shows photos from Esri, anything else shows the normal OpenStreetMap map.
-          Both ask to always show their credit */}
-      {props.mapStyle === "satellite" ? (
-        <TileLayer
-          attribution="Tiles &copy; Esri"
-          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-          keepBuffer={4}
-        />
-      ) : (
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          keepBuffer={4}
-        />
-      )}
+      {/* key={tileUrl}: when the map style changes, React makes a new layer, so the credit changes too.
+          The map makers ask to always show their credit */}
+      <TileLayer
+        key={tileUrl}
+        url={tileUrl}
+        attribution={tileCredit}
+        keepBuffer={4}
+        eventHandlers={{ tileerror: handleTileError }}
+      />
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
       {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
