@@ -35,11 +35,12 @@ function FilterPanel(props) {
   // "" is all places, "true" is been there, "false" is want to go
   const handleVisitedChange = (e) => setFilterVisited(e.target.value);
 
-  // takes all the filters off
+  // takes all the filters off and closes the panel, like Apply
   const handleClear = () => {
     setFilterType("");
     setFilterFeatures([]);
     setFilterVisited("");
+    closePanel();
   };
 
   return (

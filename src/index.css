@@ -36,10 +36,11 @@
   --color-success: var(--ws-turquoise-deep);
   --color-backdrop: rgba(15, 92, 99, 0.45);
 
-  /* round corners, shadows and spaces */
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 22px;
+  /* round corners, shadows and spaces.
+     Outer corner = inner corner + the space between them, so the corners follow each other */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
   --shadow-sm: 0 1px 3px rgba(15, 92, 99, 0.12);
   --shadow: 0 6px 18px rgba(15, 92, 99, 0.14);

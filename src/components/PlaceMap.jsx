@@ -3,31 +3,46 @@ import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from "re
 import { Link } from "react-router-dom";
 import L from "leaflet";
 
-// my own pins instead of the blue Leaflet ones. 
+// my own pins instead of the blue Leaflet ones.
+// same glass as the + button: see-through coral, a thin white edge and a white shine on the top left
+const pinDefs = `
+  <defs>
+    <linearGradient id="wsPinCoral" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#EE7C5E"/>
+      <stop offset="1" stop-color="#DA5F41"/>
+    </linearGradient>
+  </defs>
+  <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
+    fill="url(#wsPinCoral)" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M428 94 A25 25 0 0 1 450 72" fill="none" stroke="#FFFFFF" stroke-opacity="0.75"
+    stroke-width="5" stroke-linecap="round"/>
+`;
+
 const wantToGoSvg = `
   <svg class="map-pin" viewBox="415 64 74 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
-      fill="#F07C5A" stroke="#0F5C63" stroke-width="5" stroke-linejoin="round"/>
-    <circle cx="452" cy="99" r="12" fill="#FFFFFF" stroke="#0F5C63" stroke-width="4"/>
+    ${pinDefs}
+    <circle cx="452" cy="99" r="12" fill="#FFFFFF" fill-opacity="0.95"/>
   </svg>
 `;
 
 // "been there" has a check mark inside the white dot
 const visitedSvg = `
   <svg class="map-pin" viewBox="415 64 74 100" xmlns="http://www.w3.org/2000/svg">
-    <path d="M452 160 C438 140 420 124 420 100 A32 32 0 1 1 484 100 C484 124 466 140 452 160 Z"
-      fill="#F07C5A" stroke="#0F5C63" stroke-width="5" stroke-linejoin="round"/>
-    <circle cx="452" cy="99" r="14" fill="#FFFFFF" stroke="#0F5C63" stroke-width="4"/>
+    ${pinDefs}
+    <circle cx="452" cy="99" r="14" fill="#FFFFFF" fill-opacity="0.95"/>
     <path d="M445 99 L450 105 L460 93" fill="none" stroke="#0F5C63" stroke-width="4"
       stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 `;
 
+// the pin-blur layer sits under the drawing and blurs the map behind the pin (style in glass.css)
+const pinBlur = '<div class="pin-blur"></div>';
+
 // iconAnchor is the point that touches the place
 // popupAnchor opens the little box just above the pin
 const wantToGoPin = L.divIcon({
   className: "",
-  html: wantToGoSvg,
+  html: pinBlur + wantToGoSvg,
   iconSize: [30, 40],
   iconAnchor: [15, 38],
   popupAnchor: [0, -38],
@@ -35,7 +50,7 @@ const wantToGoPin = L.divIcon({
 
 const visitedPin = L.divIcon({
   className: "",
-  html: visitedSvg,
+  html: pinBlur + visitedSvg,
   iconSize: [30, 40],
   iconAnchor: [15, 38],
   popupAnchor: [0, -38],

@@ -26,13 +26,13 @@ function Navbar() {
       </Link>
 
       {/* only when nobody is logged in */}
-      {!loggedUser && <Link to="/login">Log in</Link>}
-      {!loggedUser && <Link to="/signup">Sign up</Link>}
+      {!loggedUser && <Link to="/login" className="ws-btn ws-btn--outline">Log in</Link>}
+      {!loggedUser && <Link to="/signup" className="ws-btn">Sign up</Link>}
 
       {/* only when I'm logged in */}
       {/* the main action of the app, so it gets the coral button */}
       {loggedUser && <Link to="/places/new" className="ws-btn ws-btn--accent navbar-add">Add place</Link>}
-      {loggedUser && <Link to="/my-places">My places</Link>}
+      {loggedUser && <Link to="/my-places" className="ws-btn ws-btn--outline">My places</Link>}
       {loggedUser && <span>Hi, {loggedUser.username}</span>}
       {loggedUser && <button className="ws-btn ws-btn--outline" onClick={handleLogout}>Log out</button>}
     </nav>

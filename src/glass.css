@@ -1,5 +1,5 @@
 /* glass style, like the new Apple style: see-through, blurry and a bit shiny.
-   It only looks good with the map behind it, so I only use it on the home page.
+   The top bar is glass on every page, the rest of the glass is on the home page.
    Everything about the glass is in this file, so it's easy to remove */
 
 /* ---------- the glass look ---------- */
@@ -9,6 +9,92 @@
   --glass-white: rgba(255, 255, 255, 0.22); /* the list panel and the white buttons */
   --glass-card: rgba(255, 255, 255, 0.45); /* cards and the pin box, stronger so the text reads well */
   --glass-blur: blur(8px) saturate(180%); /* less blur, so I can still see the map */
+}
+
+/* soft color clouds behind every page, so the glass has something to show through */
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(40% 35% at 8% 8%, rgba(31, 162, 166, 0.18), transparent 70%),
+    radial-gradient(35% 30% at 92% 15%, rgba(246, 198, 103, 0.28), transparent 70%),
+    radial-gradient(40% 35% at 85% 90%, rgba(240, 124, 90, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 12% 88%, rgba(31, 162, 166, 0.14), transparent 70%);
+  background-attachment: fixed;
+  padding-top: 8px; /* the space above the floating top bar */
+}
+
+/* ---------- the top bar ---------- */
+
+/* a glass bar floating at the top, it stays there when I scroll */
+.navbar {
+  position: sticky;
+  top: 8px;
+  z-index: 1000; /* above the map */
+  margin: 0 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(15, 92, 99, 0.14);
+}
+
+/* the buttons in the bar are a bit smaller, like Add place */
+.navbar .ws-btn {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+}
+
+/* phones: less space between things, so Log in and Sign up fit next to the logo */
+@media (max-width: 899px) {
+  .navbar {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .navbar .ws-btn {
+    padding: 0 var(--space-3);
+  }
+
+  .navbar .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .navbar-brand img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* white glass: Log in, My places and Log out */
+.navbar .ws-btn--outline {
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+/* turquoise glass: Sign up, like the Search button */
+.navbar .ws-btn:not(.ws-btn--outline):not(.ws-btn--accent) {
+  background: rgba(15, 124, 130, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+/* coral glass: Add place, like the + on the map */
+.navbar .ws-btn--accent {
+  background: rgba(229, 105, 74, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 14px rgba(15, 92, 99, 0.18);
 }
 
 .glass {
@@ -73,6 +159,18 @@
     0 4px 14px rgba(15, 92, 99, 0.18);
 }
 
+/* the map credit: a small glass pill, a bit away from the round corner so it isn't cut */
+.home-map .leaflet-control-attribution {
+  margin: 0 8px 8px 0;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--color-text);
+}
+
 /* the small box that opens when I tap a pin */
 .home-map .leaflet-popup-content-wrapper,
 .home-map .leaflet-popup-tip {
@@ -90,22 +188,27 @@
 
 /* the scroll bar of the list: no white lane behind it, and a thin round sand bar
    that only shows while I scroll (HomePage adds is-scrolling for 1 second) */
-.home-list {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent; /* hidden when I'm not scrolling */
+/* only Firefox uses these two, the other browsers use the rules below */
+@supports not selector(::-webkit-scrollbar) {
+  .home-list {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent; /* hidden when I'm not scrolling */
+  }
+
+  .home-list.is-scrolling {
+    scrollbar-color: #E9C98A transparent; /* sand bar, no lane */
+  }
 }
 
-.home-list.is-scrolling {
-  scrollbar-color: #E9C98A transparent; /* sand bar, no lane */
-}
-
-/* the same for Safari, which uses its own way */
+/* Chrome, Safari and Samsung Internet */
 .home-list::-webkit-scrollbar {
   width: 6px;
 }
 
+/* the margin keeps the bar away from the round corners at the top and the bottom */
 .home-list::-webkit-scrollbar-track {
   background: transparent;
+  margin: 24px 0;
 }
 
 .home-list::-webkit-scrollbar-thumb {
@@ -126,7 +229,9 @@
   .home-map .leaflet-popup-tip,
   .home-list .place-card,
   .map-search input,
-  .locate-button {
+  .locate-button,
+  .navbar,
+  .navbar .ws-btn--outline {
     background: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -146,7 +251,7 @@
 .home-layout {
   position: relative;
   display: block;
-  height: calc(100dvh - var(--topbar-h) - 32px);
+  height: calc(100dvh - var(--topbar-h) - 40px); /* 40px: the space around it and the 8px above the top bar */
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -365,4 +470,158 @@
 /* the Use my location button in the add and edit form */
 .place-form-locate {
   margin-top: var(--space-2);
+}
+
+/* ---------- one size for all the map buttons ---------- */
+
+/* 44px on phones (big enough for a finger), a bit bigger on big screens */
+:root {
+  --map-btn: 44px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --map-btn: 48px;
+  }
+}
+
+.home-toolbar .ws-btn,
+.map-search input {
+  min-height: var(--map-btn);
+  height: var(--map-btn);
+}
+
+.home-map .leaflet-bar a {
+  width: var(--map-btn);
+  height: var(--map-btn);
+  line-height: var(--map-btn);
+  font-size: 22px;
+}
+
+/* the zoom pill, the locate button and the + share the same right edge.
+   The +2px is the border of the zoom pill, so all three are the same width */
+.home-map .leaflet-left .leaflet-control {
+  margin-right: 12px;
+}
+
+.locate-button,
+.home-fab {
+  right: 12px;
+  width: calc(var(--map-btn) + 2px);
+  height: calc(var(--map-btn) + 2px);
+}
+
+/* the locate button goes just under the zoom pill (2 buttons high) */
+.locate-button {
+  top: calc(116px + 10px + 2 * var(--map-btn) + 15px);
+}
+
+@media (min-width: 900px) {
+  .locate-button {
+    top: calc(60px + 10px + 2 * var(--map-btn) + 15px);
+  }
+}
+
+/* ---------- the cards in the middle of the list ---------- */
+
+/* the scroll bar takes space on the right, so I leave the same space on the left too */
+.home-list {
+  scrollbar-gutter: stable both-edges;
+}
+
+/* ---------- the logo as a button ---------- */
+
+/* the logo and the name are a glass pill, so it's clear they take me home */
+.navbar .navbar-brand {
+  padding: 2px 14px 2px 4px; /* 38px high, like the other buttons in the bar */
+  border-radius: var(--radius-pill);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+.navbar .navbar-brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.navbar .navbar-brand:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* phones: a bit smaller, so Log in and Sign up still fit next to it */
+@media (max-width: 899px) {
+  .navbar a.navbar-brand {
+    padding: 2px 10px 2px 4px;
+    font-size: 1.05rem;
+  }
+
+  .navbar .ws-btn {
+    padding: 0 10px;
+  }
+}
+
+/* ---------- glass map pins ---------- */
+
+/* a layer cut to the shape of the pin, under the drawing. It blurs the map behind the pin,
+   because an SVG can't blur what is behind it. The shape is the pin path scaled to 30 x 40 */
+.pin-blur {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  clip-path: path("M15 38.4 C9.4 30.4 2.2 24 2.2 14.4 A12.8 12.8 0 1 1 27.8 14.4 C27.8 24 20.6 30.4 15 38.4 Z");
+}
+
+/* the drawing goes on top of the blur */
+.map-pin {
+  position: relative;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pin-blur {
+    display: none;
+  }
+
+  .map-pin > path:first-of-type {
+    fill-opacity: 1;
+  }
+}
+
+/* ---------- the buttons in the filter panel ---------- */
+
+/* Clear: white glass, like Filters */
+.filter-panel .ws-btn--outline {
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+/* Apply: turquoise glass, like Search */
+.filter-panel .ws-btn:not(.ws-btn--outline) {
+  background: rgba(15, 124, 130, 0.7);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 14px rgba(15, 92, 99, 0.18);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .filter-panel .ws-btn--outline {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .filter-panel .ws-btn:not(.ws-btn--outline) {
+    background: var(--color-primary);
+  }
 }
