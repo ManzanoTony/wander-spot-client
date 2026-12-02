@@ -27,7 +27,20 @@ function PlaceCard(props) {
 
   return (
     <Link to={`/places/${place._id}`} className="place-card" title={place.name}>
-      <img src={imageSrc} alt={place.name} />
+      {/* the rating sits on the corner of the photo, so the text lines keep their space */}
+      <div className="place-card-photo">
+        <img src={imageSrc} alt={place.name} />
+
+        {/* the backend sends the average and how many reviews. No reviews: I show nothing */}
+        {place.reviewCount > 0 && (
+          <span
+            className="place-card-rating"
+            title={place.averageRating.toFixed(1) + " out of 5, " + place.reviewCount + " reviews"}
+          >
+            <span className="ws-star" aria-hidden="true">★</span> {place.averageRating.toFixed(1)}
+          </span>
+        )}
+      </div>
 
       <div className="place-card-info">
         <h3>{place.name}</h3>

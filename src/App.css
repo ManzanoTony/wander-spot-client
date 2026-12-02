@@ -258,6 +258,28 @@
   flex-shrink: 0;
 }
 
+/* the photo of the card, with the rating floating on its bottom left corner */
+.place-card-photo {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* the average rating, like "★ 4.3", as a small glass pill. No blur, so the list scrolls smoothly on phones */
+.place-card-rating {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(15, 92, 99, 0.2);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
 /* only one row of chips. The ones that don't fit go to a second row that is hidden */
 .place-card-chips {
   display: flex;
