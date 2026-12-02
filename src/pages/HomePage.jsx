@@ -10,6 +10,7 @@ import FilterPanel from "../components/FilterPanel";
 import Loader from "../components/Loader";
 import MapSearchBar from "../components/MapSearchBar";
 import MessageDialog from "../components/MessageDialog";
+import MapStyleButton from "../components/MapStyleButton";
 
 // here go the map, the list, the search bar and the filters
 function HomePage() {
@@ -90,6 +91,9 @@ function HomePage() {
   // where I am, after I tap the locate button
   const [userPosition, setUserPosition] = useState(null);
   const [locationMessage, setLocationMessage] = useState(null);
+
+  // "map" or "satellite", the map starts as the normal map
+  const [mapStyle, setMapStyle] = useState("map");
 
   const handleLocate = () => {
     setSearchMessage(null);
@@ -189,14 +193,20 @@ function HomePage() {
     listClass = "home-list glass is-scrolling";
   }
 
+  // the satellite photos are dark, so the glass gets whiter to keep the text easy to read
+  let layoutClass = "home-layout show-" + view;
+  if (mapStyle === "satellite") {
+    layoutClass = layoutClass + " satellite-on";
+  }
+
   return (
     // home-page lets the map use the full width, even on big screens
     <div className="home-page">
       {/* show-map or show-list tells the CSS what to show on phones. On big screens both show */}
-      <div className={"home-layout show-" + view}>
+      <div className={layoutClass}>
         {/* the map is the background, everything else floats on top of it */}
         <div className="home-map">
-          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} />
+          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} />
         </div>
 
         {/* if I'm not logged in, OnlyPrivate sends me to the login page first */}
@@ -207,6 +217,9 @@ function HomePage() {
             <path d="M12 2 L12 5 M12 19 L12 22 M2 12 L5 12 M19 12 L22 12" />
           </svg>
         </button>
+
+        {/* Map / Satellite, just under the locate button */}
+        <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
 
         {/* the + is drawn, not typed, so it stays in the exact middle with any font */}
         <Link to="/places/new" className="ws-fab home-fab" aria-label="Add place">

@@ -230,6 +230,7 @@ body {
   .home-list .place-card,
   .map-search input,
   .locate-button,
+  .map-style-button,
   .navbar,
   .navbar .ws-btn--outline {
     background: var(--color-surface);
@@ -438,8 +439,10 @@ body {
 }
 
 /* ---------- locate me button, under the zoom buttons ---------- */
+/* the Map / Satellite button uses the same round glass look */
 
-.locate-button {
+.locate-button,
+.map-style-button {
   position: absolute;
   right: 7px;
   top: 198px;
@@ -505,6 +508,7 @@ body {
 }
 
 .locate-button,
+.map-style-button,
 .home-fab {
   right: 12px;
   width: calc(var(--map-btn) + 2px);
@@ -520,6 +524,28 @@ body {
   .locate-button {
     top: calc(60px + 10px + 2 * var(--map-btn) + 15px);
   }
+}
+
+/* Map / Satellite goes 10px under the locate button (the +2px is its border) */
+.map-style-button {
+  top: calc(116px + 10px + 3 * var(--map-btn) + 15px + 2px + 10px);
+}
+
+@media (min-width: 900px) {
+  .map-style-button {
+    top: calc(60px + 10px + 3 * var(--map-btn) + 15px + 2px + 10px);
+  }
+}
+
+/* in the add and edit form and on the details page the button floats in the top right corner of the map */
+.map-box {
+  position: relative;
+}
+
+.map-box .map-style-button {
+  top: 12px;
+  right: 12px;
+  z-index: 500;
 }
 
 /* ---------- the cards in the middle of the list ---------- */
@@ -624,4 +650,28 @@ body {
   .filter-panel .ws-btn:not(.ws-btn--outline) {
     background: var(--color-primary);
   }
+}
+
+/* ---------- satellite view: whiter glass ---------- */
+
+/* the satellite photos are dark, so the white glass gets less see-through to keep the text easy to read.
+   The turquoise Search button, the coral + and the pins already read well, so they stay the same */
+.satellite-on .map-search input,
+.satellite-on .home-toolbar .ws-btn--outline,
+.satellite-on .home-list,
+.satellite-on .leaflet-bar,
+.satellite-on .leaflet-control-attribution,
+.satellite-on .locate-button,
+.satellite-on .map-style-button {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.map-search input,
+.home-toolbar .ws-btn--outline,
+.home-list,
+.home-map .leaflet-bar,
+.home-map .leaflet-control-attribution,
+.locate-button,
+.map-style-button {
+  transition: background 0.3s ease;
 }

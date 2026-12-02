@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PlaceMap from "./PlaceMap";
 import MessageDialog from "./MessageDialog";
+import MapStyleButton from "./MapStyleButton";
 
 // the same form for adding and editing a place.
 // The page gives me the starting values and what to do when I save
@@ -44,6 +45,9 @@ function PlaceForm(props) {
 
   const [flyTarget, setFlyTarget] = useState(null);
   const [locateMessage, setLocateMessage] = useState(null);
+
+  // satellite helps me put the pin on the exact spot
+  const [mapStyle, setMapStyle] = useState("map");
   const [formError, setFormError] = useState(null);
 
   // drops the pin where I'm standing, handy when I'm already at the spot
@@ -122,14 +126,19 @@ function PlaceForm(props) {
   return (
     <div className="place-form-page">
       <div className="place-form-map">
-        <PlaceMap
-          places={[]}
-          center={mapCenter}
-          zoom={mapZoom}
-          onMapClick={handleMapClick}
-          droppedPin={droppedPin}
-          flyTarget={flyTarget}
-        />
+        {/* this box lets the Map / Satellite button float in the corner of the map */}
+        <div className={mapStyle === "satellite" ? "map-box satellite-on" : "map-box"}>
+          <PlaceMap
+            places={[]}
+            center={mapCenter}
+            zoom={mapZoom}
+            onMapClick={handleMapClick}
+            droppedPin={droppedPin}
+            flyTarget={flyTarget}
+            mapStyle={mapStyle}
+          />
+          <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
+        </div>
         {latitude === null && <p className="place-form-hint">Tap the map to drop the pin</p>}
         {latitude !== null && (
           <p className="place-form-hint">

@@ -9,6 +9,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import ReviewForm from "../components/ReviewForm";
 import ReviewCard from "../components/ReviewCard";
 import ShareButton from "../components/ShareButton";
+import MapStyleButton from "../components/MapStyleButton";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 
 // here go the photo, info, mini map and reviews of one place
@@ -27,6 +28,9 @@ function PlaceDetailsPage() {
   const [isEditingReview, setIsEditingReview] = useState(false);
   const [showDeleteReviewDialog, setShowDeleteReviewDialog] = useState(false);
   const [reviewErrorMessage, setReviewErrorMessage] = useState(null);
+
+  // "map" or "satellite" for the mini map, so I can see what the spot really looks like
+  const [mapStyle, setMapStyle] = useState("map");
 
   useEffect(() => {
     getData();
@@ -190,12 +194,16 @@ function PlaceDetailsPage() {
       )}
 
       {/* the same map component as the home page, but small and zoomed in on this place */}
-      <PlaceMap
-        places={[place]}
-        center={[place.latitude, place.longitude]}
-        zoom={13}
-        className="mini-map"
-      />
+      <div className={mapStyle === "satellite" ? "map-box satellite-on" : "map-box"}>
+        <PlaceMap
+          places={[place]}
+          center={[place.latitude, place.longitude]}
+          zoom={13}
+          className="mini-map"
+          mapStyle={mapStyle}
+        />
+        <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
+      </div>
 
       <h2>Reviews</h2>
 

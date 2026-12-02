@@ -102,12 +102,21 @@ function PlaceMap(props) {
 
   return (
     <MapContainer center={center} zoom={zoom} scrollWheelZoom={true} className={props.className}>
-      {/* the map images come from OpenStreetMap. They ask to always show this credit */}
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        keepBuffer={4}
-      />
+      {/* "satellite" shows photos from Esri, anything else shows the normal OpenStreetMap map.
+          Both ask to always show their credit */}
+      {props.mapStyle === "satellite" ? (
+        <TileLayer
+          attribution="Tiles &copy; Esri"
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          keepBuffer={4}
+        />
+      ) : (
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          keepBuffer={4}
+        />
+      )}
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
       {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
