@@ -629,3 +629,18 @@ a.ws-btn {
   font-weight: 700;
   font-size: 0.9rem;
 }
+
+/* the photo I chose in the add and edit form, with the Remove photo button under it */
+.photo-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}

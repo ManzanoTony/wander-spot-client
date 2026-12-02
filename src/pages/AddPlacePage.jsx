@@ -17,6 +17,7 @@ function AddPlacePage() {
     visited: false,
     latitude: null,
     longitude: null,
+    imageUrl: "",
   };
 
   const handleSave = async (body) => {

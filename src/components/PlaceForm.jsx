@@ -2,6 +2,8 @@ import { useState } from "react";
 import PlaceMap from "./PlaceMap";
 import MessageDialog from "./MessageDialog";
 import MapStyleButton from "./MapStyleButton";
+import service from "../services/index.services";
+import shrinkImage from "../utils/shrinkImage";
 
 // the same form for adding and editing a place.
 // The page gives me the starting values and what to do when I save
@@ -16,6 +18,10 @@ function PlaceForm(props) {
   const [visited, setVisited] = useState(place.visited);
   const [latitude, setLatitude] = useState(place.latitude);
   const [longitude, setLongitude] = useState(place.longitude);
+
+  // the link of the photo in Cloudinary. When I edit, it starts with the photo the place already has
+  const [imageUrl, setImageUrl] = useState(place.imageUrl || "");
+  const [isUploading, setIsUploading] = useState(false);
 
   const allTypes = ["beach", "lake", "river", "campsite", "overnight parking", "nature spot", "viewpoint"];
   const allFeatures = [
@@ -80,6 +86,37 @@ function PlaceForm(props) {
     );
   };
 
+  // the photo goes to Cloudinary as soon as I choose it, and I keep the link it gives back
+  const handleFileUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) {
+      return;
+    }
+
+    setFormError(null);
+    setIsUploading(true);
+
+    try {
+      // phone photos are big, so I make them smaller first
+      const smallImage = await shrinkImage(file);
+
+      // "image" must be the same name as uploader.single("image") in the backend
+      const uploadData = new FormData();
+      uploadData.append("image", smallImage, "photo.jpg");
+
+      const response = await service.post("/upload", uploadData);
+      setImageUrl(response.data.imageUrl);
+    } catch (error) {
+      console.log(error);
+      // I stay on the form, so I don't lose what I already typed
+      setFormError("We couldn't upload the photo, please try another one");
+    }
+
+    setIsUploading(false);
+  };
+
+  const handleRemovePhoto = () => setImageUrl("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setFormError(null);
@@ -104,6 +141,7 @@ function PlaceForm(props) {
       visited,
       latitude,
       longitude,
+      imageUrl,
     };
 
     handleSave(body);
@@ -216,7 +254,30 @@ function PlaceForm(props) {
           I've been there
         </label>
 
-        <button className="ws-btn ws-btn--accent" type="submit">{buttonText}</button>
+        {/* on phones this lets me take a photo or choose one from the gallery */}
+        <label>Photo (optional):</label>
+        <input
+          className="ws-input"
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleFileUpload}
+          disabled={isUploading}
+        />
+
+        {isUploading && <p className="place-form-hint">Uploading photo...</p>}
+
+        {imageUrl && (
+          <div className="photo-preview">
+            <img src={imageUrl} alt="Photo of the place" />
+            <button className="ws-btn ws-btn--outline" type="button" onClick={handleRemovePhoto}>
+              Remove photo
+            </button>
+          </div>
+        )}
+
+        {/* I can't save while the photo is uploading, or the place would be saved without it */}
+        <button className="ws-btn ws-btn--accent" type="submit" disabled={isUploading}>{buttonText}</button>
 
         {formError && <p className="ws-error-text">{formError}</p>}
         {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
