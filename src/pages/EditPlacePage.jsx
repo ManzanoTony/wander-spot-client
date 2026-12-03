@@ -19,10 +19,6 @@ function EditPlacePage() {
   const [place, setPlace] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
 
-  useEffect(() => {
-    getData();
-  }, [placeId]);
-
   const getData = async () => {
     try {
       const response = await service.get(`/places/${placeId}`);
@@ -43,6 +39,10 @@ function EditPlacePage() {
       }
     }
   };
+
+  useEffect(() => {
+    getData();
+  }, [placeId]);
 
   const handleSave = async (body) => {
     try {

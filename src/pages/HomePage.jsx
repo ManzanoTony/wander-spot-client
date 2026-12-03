@@ -128,13 +128,7 @@ function HomePage() {
     );
   };
 
-  // I ask the backend again every time a filter changes
-  useEffect(() => {
-    getData();
-  }, [filterType, filterFeatures, filterVisited]);
-
   const getData = async () => {
-
     const params = {};
     if (filterType !== "") {
       params.type = filterType;
@@ -155,6 +149,11 @@ function HomePage() {
       navigate("/error");
     }
   };
+
+  // I ask the backend again every time a filter changes
+  useEffect(() => {
+    getData();
+  }, [filterType, filterFeatures, filterVisited]);
 
   // while I wait for the backend the first time I show the loader
   if (places === null) {

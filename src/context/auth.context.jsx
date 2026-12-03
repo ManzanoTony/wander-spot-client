@@ -24,13 +24,10 @@ function AuthWrapper(props) {
       // the service adds the token to the request by itself
       const response = await service.get("/auth/verify");
 
-      console.log("token valid", response.data);
-
       setLoggedUser(response.data);
       setIsAuthenticating(false);
-    } catch (error) {
+    } catch {
       // the token is wrong or expired (after 7 days), so nobody is logged in
-      console.log("token not valid", error);
       setLoggedUser(null);
       setIsAuthenticating(false);
     }

@@ -37,10 +37,6 @@ function PlaceDetailsPage() {
   // "map" or "satellite" for the mini map, so I can see what the spot really looks like
   const [mapStyle, setMapStyle] = useState("map");
 
-  useEffect(() => {
-    getData();
-  }, [placeId]); // if the id in the URL changes, the new place loads
-
   const getData = async () => {
     try {
       // both routes are public, so this page works without login
@@ -59,6 +55,10 @@ function PlaceDetailsPage() {
       }
     }
   };
+
+  useEffect(() => {
+    getData();
+  }, [placeId]); // if the id in the URL changes, the new place loads
 
   const handleDelete = async () => {
     try {

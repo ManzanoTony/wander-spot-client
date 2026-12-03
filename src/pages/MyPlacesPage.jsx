@@ -12,10 +12,6 @@ function MyPlacesPage() {
 
   const [places, setPlaces] = useState(null);
 
-  useEffect(() => {
-    getData();
-  }, []);
-
   const getData = async () => {
     try {
       const response = await service.get("/places/mine");
@@ -25,6 +21,10 @@ function MyPlacesPage() {
       navigate("/error");
     }
   };
+
+  useEffect(() => {
+    getData();
+  }, []);
 
   if (places === null) {
     return <Loader />;
