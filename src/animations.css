@@ -276,7 +276,8 @@
   .ws-toast--leaving,
   .ws-star-pop,
   .ws-error-text,
-  .filter-panel {
+  .filter-panel,
+  .loader-slow {
     animation: none;
   }
 

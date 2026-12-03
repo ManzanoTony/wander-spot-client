@@ -27,7 +27,7 @@ function MyPlacesPage() {
   }, []);
 
   if (places === null) {
-    return <Loader />;
+    return <Loader text="Unfolding your map..." />;
   }
 
   let countText = places.length + " places";

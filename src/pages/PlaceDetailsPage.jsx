@@ -135,7 +135,7 @@ function PlaceDetailsPage() {
   };
 
   if (place === null || reviews === null) {
-    return <Loader />;
+    return <Loader text="Parking at this spot..." />;
   }
 
   // the average is not saved in the database, I calculate it from the reviews

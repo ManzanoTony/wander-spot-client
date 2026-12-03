@@ -25,10 +25,54 @@
   height: 280px;
 }
 
-.loader {
+/* the loader sits in the middle of the free space between the top bar and the footer */
+main:has(> .loader) {
   display: flex;
+  flex-direction: column;
+}
+
+.loader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 40px;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+/* when the whole app is starting there is no top bar yet, so it uses the whole screen */
+.loader--full {
+  min-height: 100dvh;
+}
+
+.loader img {
+  width: 160px;
+  height: auto;
+}
+
+/* the fun line under the camper, like "Driving to your happy places..." */
+.loader-text {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* the second line after 4 seconds, softer, and it fades in */
+.loader-slow {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  animation: ws-fade-up var(--dur-slow) var(--ease-out) backwards;
+}
+
+/* big screens: a bigger camper */
+@media (min-width: 900px) {
+  .loader img {
+    width: 200px;
+  }
 }
 
 /* home page: the small row on top with the Filters button and the Map / List buttons */

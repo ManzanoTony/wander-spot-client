@@ -210,7 +210,7 @@ function HomePage() {
 
   // while I wait for the backend the first time I show the loader
   if (places === null) {
-    return <Loader />;
+    return <Loader text="Driving to your happy places..." />;
   }
 
   // how many filters are on, to show it on the button: "Filters (2)"

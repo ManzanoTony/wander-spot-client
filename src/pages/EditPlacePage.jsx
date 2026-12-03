@@ -62,7 +62,7 @@ function EditPlacePage() {
 
   // the form takes its starting values only once, so it waits until the place is here
   if (place === null) {
-    return <Loader />;
+    return <Loader text="Parking at this spot..." />;
   }
 
   // a place can be saved without a description, but the textarea needs at least ""

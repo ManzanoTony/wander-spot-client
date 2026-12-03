@@ -45,7 +45,7 @@ function AuthWrapper(props) {
   }, []);
 
   if (isAuthenticating) {
-    return <Loader />;
+    return <Loader text="Starting the engine..." fullScreen={true} />;
   }
 
   return (
