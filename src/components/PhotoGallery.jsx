@@ -126,7 +126,13 @@ function PhotoGallery(props) {
               onClick={() => openViewer(index)}
               aria-label={"Open photo " + (index + 1) + " of " + images.length}
             >
-              <img src={photoSize(eachImage, 900)} alt={placeName + ", photo " + (index + 1)} />
+              {/* the first photo loads right away, the others only when I swipe close to them */}
+              <img
+                src={photoSize(eachImage, 900)}
+                alt={placeName + ", photo " + (index + 1)}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
             </button>
           );
         })}

@@ -40,7 +40,14 @@ function PlaceCard(props) {
     <Link to={`/places/${place._id}`} className="place-card" title={place.name}>
       {/* a square photo on the left. Nothing covers it, the rating and my pin are next to the name */}
       <div className="place-card-photo">
-        <img src={imageSrc} alt={place.name} className={hasPhoto ? "" : "place-card-placeholder"} />
+        {/* loading lazy: the browser only downloads the photo when the card is about to show on the screen */}
+        <img
+          src={imageSrc}
+          alt={place.name}
+          className={hasPhoto ? "" : "place-card-placeholder"}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div className="place-card-info">

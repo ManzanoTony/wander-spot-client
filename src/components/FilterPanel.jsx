@@ -74,8 +74,8 @@ function FilterPanel(props) {
       </div>
 
       <div className="filter-body">
-        <label>Type:</label>
-        <select className="ws-select" value={filterType} onChange={handleTypeChange}>
+        <label htmlFor="filter-type">Type:</label>
+        <select id="filter-type" className="ws-select" value={filterType} onChange={handleTypeChange}>
           <option value="">All types</option>
           {allTypes.map((eachType) => {
             return (

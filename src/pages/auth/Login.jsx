@@ -57,8 +57,10 @@ function Login() {
         <h1>Log in</h1>
 
         <form onSubmit={handleLogin}>
-          <label>Email:</label>
+          <label htmlFor="login-email">Email:</label>
           <input
+            id="login-email"
+            autoComplete="email"
             className="ws-input"
             type="email"
             name="email"
@@ -67,8 +69,10 @@ function Login() {
             onChange={handleEmailChange}
           />
 
-          <label>Password:</label>
+          <label htmlFor="login-password">Password:</label>
           <input
+            id="login-password"
+            autoComplete="current-password"
             className="ws-input"
             type="password"
             name="password"

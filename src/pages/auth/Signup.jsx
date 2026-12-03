@@ -52,8 +52,10 @@ function Signup() {
         <h1>Sign up</h1>
 
         <form onSubmit={handleSignup}>
-          <label>Email:</label>
+          <label htmlFor="signup-email">Email:</label>
           <input
+            id="signup-email"
+            autoComplete="email"
             className="ws-input"
             type="email"
             name="email"
@@ -62,8 +64,10 @@ function Signup() {
             onChange={handleEmailChange}
           />
 
-          <label>Username:</label>
+          <label htmlFor="signup-username">Username:</label>
           <input
+            id="signup-username"
+            autoComplete="username"
             className="ws-input"
             type="text"
             name="username"
@@ -74,8 +78,10 @@ function Signup() {
             onChange={handleUsernameChange}
           />
 
-          <label>Password:</label>
+          <label htmlFor="signup-password">Password:</label>
           <input
+            id="signup-password"
+            autoComplete="new-password"
             className="ws-input"
             type="password"
             name="password"

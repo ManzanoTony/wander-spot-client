@@ -17,6 +17,12 @@ function ThemeWrapper(props) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("themeChoice", theme);
+
+    // the phone's browser bar takes the color of the page (meta theme-color in index.html)
+    const themeColorTag = document.querySelector('meta[name="theme-color"]');
+    if (themeColorTag) {
+      themeColorTag.setAttribute("content", theme === "dark" ? "#0E2226" : "#FBF6EC");
+    }
   }, [theme]);
 
   const passedContext = {

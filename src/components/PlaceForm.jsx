@@ -320,8 +320,9 @@ function PlaceForm(props) {
         {/* the form is in 3 glass cards, like the details page: what it is, its features, description and photos */}
         <section className="place-form-card">
           <h2>What is it?</h2>
-          <label>Name:</label>
+          <label htmlFor="place-name">Name:</label>
           <input
+            id="place-name"
             className="ws-input"
             type="text"
             name="name"
@@ -332,8 +333,8 @@ function PlaceForm(props) {
             onChange={handleNameChange}
           />
 
-          <label>Type:</label>
-          <select className="ws-select" name="type" required value={type} onChange={handleTypeChange}>
+          <label htmlFor="place-type">Type:</label>
+          <select id="place-type" className="ws-select" name="type" required value={type} onChange={handleTypeChange}>
             <option value="">Choose a type</option>
             {allTypes.map((eachType) => {
               return (
@@ -395,8 +396,9 @@ function PlaceForm(props) {
 
         <section className="place-form-card">
           <h2>Description and photos</h2>
-          <label>Description (optional):</label>
+          <label htmlFor="place-description">Description (optional):</label>
           <textarea
+            id="place-description"
             className="ws-input"
             name="description"
             rows="4"

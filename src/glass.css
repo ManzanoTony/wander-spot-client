@@ -670,6 +670,18 @@ body::before {
   position: relative;
 }
 
+/* phones and tablets: no blur behind the pins. Every pin blurred separately while dragging or zooming
+   the map is heavy for older phones and the battery. The coral gets a bit stronger instead */
+@media (max-width: 1023px) {
+  .pin-blur {
+    display: none;
+  }
+
+  .map-pin > path:first-of-type {
+    fill-opacity: 0.92;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .pin-blur {
     display: none;
@@ -2036,10 +2048,10 @@ body::before {
 
 /* ---------- place cards: glass on My places too, and a soft lift when the mouse is over them ---------- */
 
+/* the cards are see-through glass without their own blur, like the cards in the home list:
+   18 blurred cards while scrolling are heavy for phones, and the soft clouds behind them are already blurry */
 .my-places-list .place-card {
   background: var(--glass-card);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   border-color: rgba(255, 255, 255, 0.8);
 }
 

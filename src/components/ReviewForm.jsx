@@ -35,8 +35,9 @@ function ReviewForm(props) {
       <label>Rating:</label>
       <RatingStars rating={rating} setRating={setRating} />
 
-      <label>Comment:</label>
+      <label htmlFor="review-comment">Comment:</label>
       <textarea
+        id="review-comment"
         className="ws-input"
         name="comment"
         rows="3"
