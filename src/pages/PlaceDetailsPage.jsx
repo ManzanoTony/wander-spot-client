@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
 import { ToastContext } from "../context/toast.context";
 import service from "../services/index.services";
@@ -14,13 +14,13 @@ import ShareButton from "../components/ShareButton";
 import RatingStars from "../components/RatingStars";
 import MapStyleButton from "../components/MapStyleButton";
 import PhotoGallery from "../components/PhotoGallery";
-import { BackIcon, DirectionsIcon, EditIcon, DeleteIcon } from "../components/NavIcons";
+import BackButton from "../components/BackButton";
+import { DirectionsIcon, EditIcon, DeleteIcon } from "../components/NavIcons";
 
 // here go the photo, info, mini map and reviews of one place
 function PlaceDetailsPage() {
 
   const navigate = useNavigate();
-  const location = useLocation();
 
   const { placeId } = useParams();
 
@@ -151,16 +151,6 @@ function PlaceDetailsPage() {
   // createdBy comes with the username (populate in the backend), so I compare its _id with mine
   const isMyPlace = loggedUser && loggedUser._id === place.createdBy._id;
 
-  // Back goes to the page I came from. If I opened this page from a shared link there is no page before,
-  // React Router calls that first page "default", so then I go to the map
-  const handleBack = () => {
-    if (location.key === "default") {
-      navigate("/");
-    } else {
-      navigate(-1);
-    }
-  };
-
   // Google Maps with the route to this place. On phones it opens the Google Maps app if it's installed
   const directionsUrl =
     "https://www.google.com/maps/dir/?api=1&destination=" + place.latitude + "," + place.longitude;
@@ -175,10 +165,7 @@ function PlaceDetailsPage() {
 
   return (
     <div className="details-page">
-      <button className="pill-link details-back" type="button" onClick={handleBack}>
-        <BackIcon />
-        Back
-      </button>
+      <BackButton className="details-back" />
 
       {/* the photos: a mosaic on big screens, a swipe carousel on phones (or the placeholder if there are none).
           On big screens it goes over both columns and is bigger, like on Airbnb */}

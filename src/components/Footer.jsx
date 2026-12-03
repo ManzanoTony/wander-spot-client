@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logoBadge from "../assets/logo-badge-glass.svg";
 import { InfoIcon, MailIcon } from "./NavIcons";
 
@@ -26,14 +26,15 @@ function Footer() {
           Phones: CSS moves it just under the bar */}
       <p className="footer-credits">Maps © MapTiler © OpenStreetMap contributors · Backup maps © Esri</p>
 
-      {/* the same glass pills as the menus. NavLink makes About turquoise when I'm on the About page.
-          On phones only the icons show (the words are in pill-text), so everything fits in one line */}
+      {/* the same glass pills as the menus. On the About page there is no About button (I'm already there) */}
       <nav className="footer-links" aria-label="More">
-        <NavLink to="/about" className="pill-link" aria-label="About">
-          <InfoIcon />
-          <span className="pill-text">About</span>
-        </NavLink>
-        <a href={"mailto:" + contactEmail} className="pill-link" aria-label="Contact">
+        {location.pathname !== "/about" && (
+          <Link to="/about" className="pill-link">
+            <InfoIcon />
+            <span className="pill-text">About</span>
+          </Link>
+        )}
+        <a href={"mailto:" + contactEmail} className="pill-link">
           <MailIcon />
           <span className="pill-text">Contact</span>
         </a>

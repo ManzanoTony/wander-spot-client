@@ -1027,6 +1027,13 @@ body {
 
 /* ---------- About page ---------- */
 
+/* the Back pill on top, then the photo and the story */
+.about-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .about-page {
   display: flex;
   flex-direction: column;
@@ -1073,12 +1080,6 @@ body {
   line-height: 1.6;
 }
 
-.about-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
 
 /* big screens: the round photo on the left (it stays while I scroll), the story on the right */
 @media (min-width: 900px) {
@@ -1119,7 +1120,9 @@ body {
   gap: var(--space-4);
 }
 
-.details-back {
+/* the Back pill (BackButton) is only as wide as its word, in a column (About) and in the grid (details) */
+.back-pill {
+  align-self: flex-start;
   justify-self: start;
 }
 
