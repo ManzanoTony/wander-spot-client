@@ -11,16 +11,45 @@
   --glass-blur: blur(8px) saturate(180%); /* less blur, so I can still see the map */
 }
 
-/* soft color clouds behind every page, so the glass has something to show through */
 body {
   background-color: var(--color-bg);
-  background-image:
-    radial-gradient(40% 35% at 8% 8%, rgba(31, 162, 166, 0.18), transparent 70%),
-    radial-gradient(35% 30% at 92% 15%, rgba(246, 198, 103, 0.28), transparent 70%),
-    radial-gradient(40% 35% at 85% 90%, rgba(240, 124, 90, 0.12), transparent 70%),
-    radial-gradient(45% 40% at 12% 88%, rgba(31, 162, 166, 0.14), transparent 70%);
-  background-attachment: fixed;
   padding-top: 8px; /* the space above the floating top bar */
+}
+
+/* soft color clouds behind every page, so the glass has something to show through (like Apple's glass wallpapers).
+   They are one layer fixed to the screen, a bit bigger than the screen, so it can drift slowly
+   on big screens without showing its edges. Turquoise, sand and coral from the logo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(38% 34% at 12% 14%, rgba(31, 162, 166, 0.32), transparent 70%),
+    radial-gradient(34% 30% at 88% 12%, rgba(246, 198, 103, 0.48), transparent 70%),
+    radial-gradient(36% 32% at 82% 86%, rgba(240, 124, 90, 0.26), transparent 70%),
+    radial-gradient(42% 38% at 14% 86%, rgba(31, 162, 166, 0.26), transparent 70%),
+    radial-gradient(30% 26% at 50% 52%, rgba(246, 198, 103, 0.16), transparent 70%);
+}
+
+/* big screens: the clouds drift and turn very slowly (one way in 30 seconds, then back).
+   Only transform moves, the graphics chip does it without redrawing the page.
+   Not on phones (battery and older phones), and never with "Reduce motion" */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: ws-clouds-drift 30s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes ws-clouds-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate(3%, -2%) rotate(5deg) scale(1.06);
+  }
 }
 
 /* ---------- the top bar ---------- */
@@ -2106,12 +2135,13 @@ body {
 }
 
 /* the color clouds behind the pages, softer at night */
-[data-theme="dark"] body {
+[data-theme="dark"] body::before {
   background-image:
-    radial-gradient(40% 35% at 8% 8%, rgba(31, 162, 166, 0.22), transparent 70%),
-    radial-gradient(35% 30% at 92% 15%, rgba(246, 198, 103, 0.08), transparent 70%),
-    radial-gradient(40% 35% at 85% 90%, rgba(240, 124, 90, 0.10), transparent 70%),
-    radial-gradient(45% 40% at 12% 88%, rgba(31, 162, 166, 0.16), transparent 70%);
+    radial-gradient(38% 34% at 12% 14%, rgba(31, 162, 166, 0.30), transparent 70%),
+    radial-gradient(34% 30% at 88% 12%, rgba(246, 198, 103, 0.10), transparent 70%),
+    radial-gradient(36% 32% at 82% 86%, rgba(240, 124, 90, 0.16), transparent 70%),
+    radial-gradient(42% 38% at 14% 86%, rgba(31, 162, 166, 0.22), transparent 70%),
+    radial-gradient(30% 26% at 50% 52%, rgba(79, 195, 199, 0.08), transparent 70%);
 }
 
 /* the floating bars and the big glass boxes: dark glass, a thin light edge, a dark shadow */
