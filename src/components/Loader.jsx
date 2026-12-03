@@ -34,7 +34,10 @@ function Loader(props) {
   return (
     // role="status": screen readers read the text out loud
     <div className={loaderClass} role="status">
-      <img src={loaderImg} alt="" />
+      {/* the camper sits on a round glass disc, like a big glass button, so it floats over the background */}
+      <div className="loader-disc">
+        <img src={loaderImg} alt="" />
+      </div>
       <p className="loader-text">{text}</p>
       {isSlow && <p className="loader-slow">The server is waking up, we're almost there</p>}
     </div>
