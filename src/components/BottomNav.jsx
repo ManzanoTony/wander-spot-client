@@ -1,22 +1,26 @@
 import { useContext } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
-import { MapIcon, AddIcon, PinIcon, LoginIcon, SignupIcon, LogoutIcon } from "./NavIcons";
+import { MapIcon, AddIcon, PinIcon, LoginIcon, SignupIcon } from "./NavIcons";
 
 // the menu at the bottom on phones and iPad portrait (CSS hides it on big screens).
-// NavLink knows which page I'm on and gives that tab the class "active"
+// NavLink knows which page I'm on and gives that tab the class "active".
+// Log out is not here, it's in the top bar next to "Hi, user" (I use it rarely)
+// On the details page of a place it hides, that page has its own bar with Directions and Share
 function BottomNav() {
 
-  const navigate = useNavigate();
+  const { loggedUser } = useContext(AuthContext);
+  const location = useLocation();
 
-  const { loggedUser, setLoggedUser } = useContext(AuthContext);
+  // a details page is /places/ + an id. /places/new and /places/:placeId/edit are forms, they keep the menu
+  const isDetailsPage =
+    location.pathname.startsWith("/places/") &&
+    location.pathname !== "/places/new" &&
+    !location.pathname.endsWith("/edit");
 
-  // the same log out as in the Navbar
-  const handleLogout = () => {
-    setLoggedUser(null);
-    localStorage.removeItem("authToken");
-    navigate("/login");
-  };
+  if (isDetailsPage) {
+    return null;
+  }
 
   return (
     <nav className="bottom-nav" aria-label="Main menu">
@@ -54,13 +58,6 @@ function BottomNav() {
           <PinIcon />
           My places
         </NavLink>
-      )}
-
-      {loggedUser && (
-        <button className="bottom-nav-tab" type="button" onClick={handleLogout}>
-          <LogoutIcon />
-          Log out
-        </button>
       )}
     </nav>
   );

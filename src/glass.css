@@ -88,7 +88,7 @@ body {
     0 4px 14px rgba(15, 92, 99, 0.18);
 }
 
-/* coral glass: Add place, like the + on the map */
+/* coral glass: Add place, the main action of the app */
 .navbar .ws-btn--accent {
   background: rgba(229, 105, 74, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -243,10 +243,6 @@ body {
   .home-toolbar .ws-btn:not(.ws-btn--outline) {
     background: var(--color-primary);
   }
-
-  .home-fab {
-    background: var(--color-accent);
-  }
 }
 
 /* ---------- home: the map in the background, everything else on top ---------- */
@@ -341,26 +337,6 @@ body {
     backdrop-filter: blur(16px) saturate(170%);
     border: 1px solid rgba(255, 255, 255, 0.6);
   }
-}
-
-/* the coral + button floats on the bottom right of the map, above the map credits */
-.home-fab {
-  position: absolute;
-  right: 16px;
-  bottom: 44px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  /* coral glass: see-through coral, but strong enough for the white cross */
-  background: rgba(229, 105, 74, 0.72);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 8px 24px rgba(15, 92, 99, 0.25);
 }
 
 .home-count {
@@ -503,15 +479,14 @@ body {
   font-size: 22px;
 }
 
-/* the zoom pill, the locate button and the + share the same right edge.
+/* the zoom pill, the locate button and Map / Satellite share the same right edge.
    The +2px is the border of the zoom pill, so all three are the same width */
 .home-map .leaflet-left .leaflet-control {
   margin-right: 12px;
 }
 
 .locate-button,
-.map-style-button,
-.home-fab {
+.map-style-button {
   right: 12px;
   width: calc(var(--map-btn) + 2px);
   height: calc(var(--map-btn) + 2px);
@@ -657,7 +632,7 @@ body {
 /* ---------- satellite view: whiter glass ---------- */
 
 /* the satellite photos are dark, so the white glass gets less see-through to keep the text easy to read.
-   The turquoise Search button, the coral + and the pins already read well, so they stay the same */
+   The turquoise Search button and the pins already read well, so they stay the same */
 .satellite-on .map-search input,
 .satellite-on .home-toolbar .ws-btn--outline,
 .satellite-on .home-list,
@@ -748,7 +723,7 @@ body {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* Add is coral glass, the main action of the app, like the + button */
+/* Add is coral glass, the main action of the app */
 .bottom-nav-add,
 .bottom-nav-add.active {
   color: #FFFFFF;
@@ -783,7 +758,7 @@ body {
     padding-bottom: calc(var(--bottomnav-h) + 8px + env(safe-area-inset-bottom));
   }
 
-  /* the home map ends above the BottomNav, so the list, the + and the map credits move up with it */
+  /* the home map ends above the BottomNav, so the list and the map credits move up with it */
   .home-layout {
     height: calc(100dvh - var(--topbar-h) - 40px - var(--bottomnav-h) - 8px - env(safe-area-inset-bottom));
   }
@@ -791,7 +766,8 @@ body {
 
 @media (prefers-reduced-transparency: reduce) {
   .bottom-nav,
-  .bottom-nav-tab {
+  .bottom-nav-tab,
+  .details-action-bar {
     background: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -878,6 +854,29 @@ body {
 @media (max-width: 899px) {
   .navbar-tab {
     display: none;
+  }
+
+  /* Log out is not in the BottomNav, so it stays here as a smaller pill next to "Hi, user" */
+  .navbar-tab.navbar-logout {
+    display: flex;
+    height: 34px;
+    padding: 0 12px 0 10px;
+    font-size: 0.85rem;
+  }
+
+  .navbar-tab.navbar-logout svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* very narrow phones (Flip 7 folded is about 360px wide): only the icon, so the bar stays one line */
+@media (max-width: 379px) {
+  .navbar-tab.navbar-logout {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
   }
 }
 
@@ -1166,9 +1165,71 @@ body {
   gap: var(--space-2);
 }
 
-/* Share has a small row around it for "Link copied", here it sits next to Directions */
+/* Share has a small row around it for "Link copied" */
 .details-actions .share-row {
   margin: 0;
+}
+
+/* phones: Share is in the bar at the bottom, so it hides here */
+@media (max-width: 899px) {
+  .details-actions {
+    display: none;
+  }
+}
+
+/* phones: the bar at the bottom of a place, instead of the BottomNav. Same glass and size as the BottomNav,
+   so the page looks the same, only the buttons change */
+.details-action-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  z-index: 1000; /* above the maps, under the dialogs and the photo viewer */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--bottomnav-h);
+  padding: 10px;
+  border-radius: 32px; /* 10px space + 22px of the pills inside */
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(15, 92, 99, 0.14);
+}
+
+/* Directions and Share share the bar half and half */
+.details-action-bar > a,
+.details-action-bar .share-row {
+  flex: 1;
+  margin: 0;
+}
+
+.details-action-bar .pill-link {
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  justify-content: center;
+}
+
+/* "Link copied" floats just above the bar, as a small glass pill */
+.details-action-bar .share-copied {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 8px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
+/* big screens: Directions is the big button in the card on the right and Share is next to the name */
+@media (min-width: 900px) {
+  .details-action-bar {
+    display: none;
+  }
 }
 
 /* a turquoise glass pill for the main action, like the active tab of the menus */
@@ -1256,11 +1317,6 @@ body {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-  }
-
-  /* on big screens Directions is the big button in the card on the right */
-  .details-directions-small {
-    display: none;
   }
 
   /* C: the card on the right is the "action card": map, the big Directions button, who added it, Edit and Delete */

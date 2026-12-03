@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import L from "leaflet";
 
 // my own pins instead of the blue Leaflet ones.
-// same glass as the + button: see-through coral, a thin white edge and a white shine on the top left
+// coral glass like the Add buttons: see-through coral, a thin white edge and a white shine on the top left
 const pinDefs = `
   <defs>
     <linearGradient id="wsPinCoral" x1="0.2" y1="0" x2="0.8" y2="1">

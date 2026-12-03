@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
 import { ToastContext } from "../context/toast.context";
@@ -214,13 +215,9 @@ function PlaceDetailsPage() {
             </div>
           </div>
 
-          {/* Directions opens Google Maps in a new tab (on big screens it's the big button in the card on the right).
+          {/* big screens: Share on the right of the name. On phones it's in the bar at the bottom.
               Everyone can share a place, logged in or not */}
           <div className="details-actions">
-            <a className="pill-link pill-link--primary details-directions-small" href={directionsUrl} target="_blank" rel="noreferrer">
-              <DirectionsIcon />
-              Directions
-            </a>
             <ShareButton placeName={place.name} />
           </div>
         </div>
@@ -291,6 +288,19 @@ function PlaceDetailsPage() {
           )}
         </section>
       </aside>
+
+      {/* phones: there is no BottomNav on this page, Directions and Share stick to the bottom instead, like on Airbnb.
+          createPortal puts the bar straight in the body: inside the glass cards "position: fixed" doesn't work */}
+      {createPortal(
+        <div className="details-action-bar">
+          <a className="pill-link pill-link--primary" href={directionsUrl} target="_blank" rel="noreferrer">
+            <DirectionsIcon />
+            Directions
+          </a>
+          <ShareButton placeName={place.name} />
+        </div>,
+        document.body
+      )}
 
       {showDeleteDialog && (
         <ConfirmDialog

@@ -40,10 +40,15 @@
   margin-bottom: var(--space-3);
 }
 
-/* the two Map / List buttons */
+/* the Show list button (only on phones) */
 .map-list-toggle {
   display: flex;
   gap: var(--space-2);
+}
+
+.map-list-toggle svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* the filter panel. On phones it covers the whole screen, so it's easy to tap.

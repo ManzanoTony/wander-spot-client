@@ -94,7 +94,6 @@
 .footer-brand,
 .locate-button,
 .map-style-button,
-.home-fab,
 .place-card,
 .mosaic-photo,
 .viewer-button {
@@ -109,7 +108,6 @@
 .footer-brand:active,
 .locate-button:active,
 .map-style-button:active,
-.home-fab:active,
 .place-card:active,
 .viewer-button:active {
   scale: 0.95;
@@ -272,7 +270,6 @@
   .footer-brand:active,
   .locate-button:active,
   .map-style-button:active,
-  .home-fab:active,
   .place-card:active,
   .mosaic-photo:active,
   .viewer-button:active {

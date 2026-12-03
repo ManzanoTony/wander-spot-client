@@ -6,7 +6,8 @@ import { MapIcon, AddIcon, PinIcon, LoginIcon, SignupIcon, LogoutIcon } from "./
 
 // menu on top of every page. The links change if I'm logged in or not.
 // On big screens the tabs are glass pills, the same as in the BottomNav.
-// On phones and iPad portrait CSS hides the tabs, they are in the BottomNav there
+// On phones and iPad portrait CSS hides the tabs, they are in the BottomNav there.
+// Only Log out stays up here, as a small pill next to the hello
 function Navbar() {
 
   const navigate = useNavigate();
@@ -66,7 +67,7 @@ function Navbar() {
       {loggedUser && <span className="navbar-hello">Hi, {loggedUser.username}</span>}
 
       {loggedUser && (
-        <button className="navbar-tab" type="button" onClick={handleLogout}>
+        <button className="navbar-tab navbar-logout" type="button" onClick={handleLogout}>
           <LogoutIcon />
           Log out
         </button>

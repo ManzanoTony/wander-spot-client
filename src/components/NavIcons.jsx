@@ -122,3 +122,16 @@ export function DeleteIcon() {
     </svg>
   );
 }
+
+// 3 dots with 3 lines, for the Show list button on the home page
+export function ListIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" aria-hidden="true">
+      <path d="M9 6 L20 6 M9 12 L20 12 M9 18 L20 18" />
+      <circle cx="4.5" cy="6" r="1" fill="currentColor" />
+      <circle cx="4.5" cy="12" r="1" fill="currentColor" />
+      <circle cx="4.5" cy="18" r="1" fill="currentColor" />
+    </svg>
+  );
+}

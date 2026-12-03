@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import service from "../services/index.services";
 
@@ -17,12 +17,19 @@ import { InfoIcon, MailIcon } from "../components/NavIcons";
 function HomePage() {
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [places, setPlaces] = useState(null);
 
   // on phones I see the map or the list, "map" is what shows first
   // it lives here in the page, so the choice stays when the phone rotates 
   const [view, setView] = useState("map");
+
+  // the Map tab in the BottomNav links to this same page, so the page doesn't change.
+  // But every tap gives a new location.key, so then I show the map again
+  useEffect(() => {
+    setView("map");
+  }, [location.key]);
 
   // the filters. Empty means "no filter", so I get all the places
   const [filterType, setFilterType] = useState("");
@@ -216,7 +223,7 @@ function HomePage() {
           <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} />
         </div>
 
-        {/* if I'm not logged in, OnlyPrivate sends me to the login page first */}
+        {/* shows where I am on the map */}
         <button className="locate-button" onClick={handleLocate} aria-label="Show where I am">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <circle cx="12" cy="12" r="6" />
@@ -228,14 +235,7 @@ function HomePage() {
         {/* Map / Satellite, just under the locate button */}
         <MapStyleButton mapStyle={mapStyle} setMapStyle={setMapStyle} className="map-style-button" />
 
-        {/* the + is drawn, not typed, so it stays in the exact middle with any font */}
-        <Link to="/places/new" className="ws-fab home-fab" aria-label="Add place">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-            <path d="M12 4 L12 20 M4 12 L20 12" />
-          </svg>
-        </Link>
-
-        {/* one small row on top of the map: the Filters button and, on phones, the Map / List buttons */}
+        {/* one small row on top of the map: the search, the Filters button and, on phones, the Show list button */}
         <div className="home-toolbar">
           <MapSearchBar handleSearch={handleSearch} message={searchMessage} />
 
