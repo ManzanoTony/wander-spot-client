@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import service from "../services/index.services";
+import { AuthContext } from "../context/auth.context";
 
 import PlaceMap from "../components/PlaceMap";
 import PlaceCard from "../components/PlaceCard";
@@ -18,6 +19,8 @@ function HomePage() {
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { loggedUser } = useContext(AuthContext);
 
   const [places, setPlaces] = useState(null);
 
@@ -150,7 +153,16 @@ function HomePage() {
     try {
       // public route, so it works even if nobody is logged in
       const response = await service.get("/places", { params: params });
-      setPlaces(response.data);
+
+      // been there / want to go is only for my own places, so with that filter on I only keep mine
+      if (filterVisited !== "" && loggedUser) {
+        const myPlaces = response.data.filter((eachPlace) => {
+          return eachPlace.createdBy === loggedUser._id;
+        });
+        setPlaces(myPlaces);
+      } else {
+        setPlaces(response.data);
+      }
     } catch (error) {
       console.log(error);
       navigate("/error");

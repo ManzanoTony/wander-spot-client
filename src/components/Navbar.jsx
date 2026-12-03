@@ -29,6 +29,9 @@ function Navbar() {
         WanderSpot
       </Link>
 
+      {/* the hello sits right next to the logo, the buttons are on the right */}
+      {loggedUser && <span className="navbar-hello">Hi, {loggedUser.username}</span>}
+
       {/* "end" makes Map only active on the home page, not on every page that starts with "/" */}
       <NavLink to="/" end className="navbar-tab">
         <MapIcon />
@@ -62,9 +65,6 @@ function Navbar() {
           My places
         </NavLink>
       )}
-
-      {/* on phones this hello is the only thing next to the logo, the buttons are in the BottomNav */}
-      {loggedUser && <span className="navbar-hello">Hi, {loggedUser.username}</span>}
 
       {loggedUser && (
         <button className="navbar-tab navbar-logout" type="button" onClick={handleLogout}>

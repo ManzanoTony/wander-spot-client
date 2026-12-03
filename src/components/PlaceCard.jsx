@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../context/auth.context";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 import photoSize from "../utils/photoSize";
 
@@ -6,6 +8,12 @@ import photoSize from "../utils/photoSize";
 function PlaceCard(props) {
 
   const { place } = props;
+
+  const { loggedUser } = useContext(AuthContext);
+
+  // "been there" or "want to go" is only for the person who added the place, the others don't see it.
+  // In the list createdBy is only the id of the user
+  const isMyPlace = loggedUser && place.createdBy === loggedUser._id;
 
   // the first photo is the cover. If the place has no photo yet, I show my badge placeholder
   let imageSrc = placeholderImg;
@@ -46,7 +54,7 @@ function PlaceCard(props) {
         <h3>{place.name}</h3>
         <p>
           <span className="place-card-type">{place.type}</span>
-          <span className={tagClass}>{visitedText}</span>
+          {isMyPlace && <span className={tagClass}>{visitedText}</span>}
         </p>
 
         <div className="place-card-chips">

@@ -283,10 +283,20 @@
   text-decoration: none;
 }
 
-/* the first link is the logo and the app name, a bit bigger */
+/* the first link is the logo and the app name, a bit bigger.
+   margin-right auto pushes the buttons to the right */
 .navbar a:first-child {
   font-size: 1.2rem;
   font-weight: 800;
+  margin-right: auto;
+}
+
+/* when I'm logged in the hello comes right after the logo, so it pushes the buttons to the right instead */
+.navbar a:first-child:has(+ .navbar-hello) {
+  margin-right: 0;
+}
+
+.navbar-hello {
   margin-right: auto;
 }
 

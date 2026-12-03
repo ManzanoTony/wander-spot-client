@@ -1,3 +1,6 @@
+import { useContext } from "react";
+import { AuthContext } from "../context/auth.context";
+
 // the panel that opens when I tap "Filters" on the home page
 // HomePage keeps the filters, this component only shows them and changes them
 function FilterPanel(props) {
@@ -11,6 +14,8 @@ function FilterPanel(props) {
     setFilterVisited,
     closePanel,
   } = props;
+
+  const { loggedUser } = useContext(AuthContext);
 
   // the same types and features as in my Place model
   const allTypes = ["beach", "lake", "river", "campsite", "overnight parking", "nature spot", "viewpoint"];
@@ -90,22 +95,26 @@ function FilterPanel(props) {
         })}
       </div>
 
-      <label>Visited:</label>
-      {/* one glass pill with 3 parts, like the Map / List toggle. Inside they are real radio buttons (hidden) */}
-      <div className="segmented" role="radiogroup" aria-label="Visited">
-        <label className="segment">
-          <input className="segment-input" type="radio" name="visited" value="" checked={filterVisited === ""} onChange={handleVisitedChange} />
-          All
-        </label>
-        <label className="segment">
-          <input className="segment-input" type="radio" name="visited" value="true" checked={filterVisited === "true"} onChange={handleVisitedChange} />
-          Been there
-        </label>
-        <label className="segment">
-          <input className="segment-input" type="radio" name="visited" value="false" checked={filterVisited === "false"} onChange={handleVisitedChange} />
-          Want to go
-        </label>
-      </div>
+      {/* been there / want to go is only for my own places, so this filter only shows when I'm logged in
+          and it only keeps my places (HomePage).
+          One glass pill with 3 parts. Inside they are real radio buttons (hidden) */}
+      {loggedUser && <label>Visited:</label>}
+      {loggedUser && (
+        <div className="segmented" role="radiogroup" aria-label="Visited">
+          <label className="segment">
+            <input className="segment-input" type="radio" name="visited" value="" checked={filterVisited === ""} onChange={handleVisitedChange} />
+            All
+          </label>
+          <label className="segment">
+            <input className="segment-input" type="radio" name="visited" value="true" checked={filterVisited === "true"} onChange={handleVisitedChange} />
+            Been there
+          </label>
+          <label className="segment">
+            <input className="segment-input" type="radio" name="visited" value="false" checked={filterVisited === "false"} onChange={handleVisitedChange} />
+            Want to go
+          </label>
+        </div>
+      )}
 
       <div className="filter-buttons">
         <button className="ws-btn ws-btn--outline" onClick={handleClear}>

@@ -211,7 +211,8 @@ function PlaceDetailsPage() {
 
             <div className="details-tags">
               <span className="details-type">{place.type}</span>
-              <span className={tagClass}>{visitedText}</span>
+              {/* only the person who added the place sees if they have been there */}
+              {isMyPlace && <span className={tagClass}>{visitedText}</span>}
             </div>
           </div>
 

@@ -748,7 +748,21 @@ body {
 /* phones and iPad portrait: the buttons of the top bar are in the BottomNav now,
    so the top bar only has the logo (and the hello) and is always one line */
 @media (max-width: 899px) {
+  /* the bar is always one line. A long username gets "..." instead of pushing Log out down */
+  .navbar {
+    flex-wrap: nowrap;
+  }
+
+  .navbar-brand,
+  .navbar-logout {
+    flex-shrink: 0;
+  }
+
   .navbar-hello {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-weight: 700;
     color: var(--color-text);
   }
@@ -870,8 +884,9 @@ body {
   }
 }
 
-/* very narrow phones (Flip 7 folded is about 360px wide): only the icon, so the bar stays one line */
-@media (max-width: 379px) {
+/* phones up to 430px wide (Flip 7, most phones): only the icon, so the bar stays one line.
+   The iPhone Pro Max (440px) has room for the word */
+@media (max-width: 429px) {
   .navbar-tab.navbar-logout {
     width: 34px;
     padding: 0;
@@ -887,7 +902,7 @@ body {
   }
 
   .navbar-hello {
-    margin: 0 var(--space-2);
+    margin-left: var(--space-2);
     font-weight: 700;
   }
 }

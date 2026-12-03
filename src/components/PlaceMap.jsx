@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import { Link } from "react-router-dom";
 import L from "leaflet";
+import { AuthContext } from "../context/auth.context";
 
 // my own pins instead of the blue Leaflet ones.
 // coral glass like the Add buttons: see-through coral, a thin white edge and a white shine on the top left
@@ -119,6 +120,8 @@ function PlaceMap(props) {
 
   const { places } = props;
 
+  const { loggedUser } = useContext(AuthContext);
+
   // if the page doesn't send a center and zoom, I show all of Spain
   const center = props.center || [40.0, -3.7];
   const zoom = props.zoom || 6;
@@ -185,8 +188,16 @@ function PlaceMap(props) {
 
       {/* one pin for each place. Tapping the pin opens a small box with a link to the details */}
       {places.map((eachPlace) => {
+        // the check mark only shows to the person who added the place, the others see the normal pin.
+        // In the list createdBy is the id, on the details page it's the user with the username
+        let ownerId = eachPlace.createdBy;
+        if (eachPlace.createdBy._id) {
+          ownerId = eachPlace.createdBy._id;
+        }
+        const isMyPlace = loggedUser && ownerId === loggedUser._id;
+
         let pinIcon = wantToGoPin;
-        if (eachPlace.visited === true) {
+        if (isMyPlace && eachPlace.visited === true) {
           pinIcon = visitedPin;
         }
 
