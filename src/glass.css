@@ -1302,6 +1302,14 @@ body {
   border-radius: var(--radius-sm);
 }
 
+/* big screens: the map is almost square, so I see more around the pin.
+   40vh keeps it smaller on short screens (iPad landscape), so the whole card still fits while it follows me */
+@media (min-width: 900px) {
+  .details-card .leaflet-container.mini-map {
+    height: min(340px, 40vh);
+  }
+}
+
 /* big screens: main on the left, the location card on the right (it stays while I scroll),
    and the reviews under the main part */
 @media (min-width: 900px) {
@@ -1365,6 +1373,13 @@ body {
 
   .details-reviews {
     grid-area: reviews;
+  }
+}
+
+/* wider screens: the location card gets a bit wider too, for a bigger map */
+@media (min-width: 1200px) {
+  .details-page {
+    grid-template-columns: minmax(0, 1fr) 400px;
   }
 }
 

@@ -20,9 +20,9 @@
   height: 256.5px !important;
 }
 
-/*  small map in the place details page */
+/* the map in the place details page. On big screens it gets taller (glass.css) */
 .leaflet-container.mini-map {
-  height: 250px;
+  height: 280px;
 }
 
 .loader {
@@ -757,13 +757,20 @@ form .photo-remove {
   position: relative;
 }
 
-/* no photos yet: the badge placeholder on a soft aqua box */
+/* no photos yet: the badge placeholder on a low aqua band, so the empty space doesn't push the info down.
+   The band has the same aqua as the placeholder drawing, so it looks like one box (not a box in a box) */
 .gallery-empty img {
   width: 100%;
-  height: 220px;
+  height: 180px;
   object-fit: contain;
   border-radius: var(--radius-lg);
-  background: var(--ws-aqua-soft);
+  background: var(--ws-aqua);
+}
+
+@media (min-width: 900px) {
+  .gallery-empty img {
+    height: 200px;
+  }
 }
 
 /* each photo is a button, so it can be tapped to open the viewer. No button look */
