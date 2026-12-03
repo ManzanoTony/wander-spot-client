@@ -399,8 +399,9 @@ body {
   margin-top: 0;
 }
 
+/* 24px under Back: the title belongs to the form under it, so it gets more space above than below */
 .place-form-wrapper .back-pill {
-  margin-bottom: var(--space-2);
+  margin-bottom: 24px;
 }
 
 /* the search bar above the map in the add and edit form: a bit of space under it,
