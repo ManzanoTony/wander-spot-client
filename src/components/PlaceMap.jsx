@@ -93,24 +93,84 @@ function FlyTo(props) {
   return null;
 }
 
+// Leaflet only notices when the browser window changes size, not when the map box itself does
+// (on the iPhone Safari's bars can make the box bigger without telling the window).
+// Then Leaflet still uses the old size and the pins end up in a corner.
+// ResizeObserver tells me every time the box changes, and invalidateSize makes Leaflet measure it again
+function KeepMapSize() {
+  const map = useMap();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
+    observer.observe(map.getContainer());
+
+    // when the map closes I stop watching
+    return () => {
+      observer.disconnect();
+    };
+  }, [map]);
+
+  return null;
+}
+
 // zooms the map so all the places fit, instead of showing all of Spain with the pins in a corner.
 // paddingLeft keeps them out from under the list on big screens. maxZoom 12, so one place doesn't zoom in too much.
-// It runs again when the places change (after a filter)
+// It runs again when the places change (after a filter), and when the map box changes size,
+// but only as long as I haven't moved the map myself or searched a town (then I keep that view)
 function FitToPlaces(props) {
   const { places, paddingLeft } = props;
   const map = useMap();
+
+  // true after I drag, pinch or zoom the map myself
+  const userMoved = useRef(false);
+
+  // true after a search flew the map to a town. A ref, so the size watcher always reads the newest value
+  const searched = useRef(false);
+  useEffect(() => {
+    searched.current = props.searched;
+  }, [props.searched]);
 
   useEffect(() => {
     if (places.length === 0) {
       return;
     }
 
-    const points = places.map((eachPlace) => [eachPlace.latitude, eachPlace.longitude]);
-    map.fitBounds(points, {
-      paddingTopLeft: [paddingLeft + 40, 80], // 80: the search bar and buttons on top
-      paddingBottomRight: [80, 60], // 80: the round buttons on the right
-      maxZoom: 12,
+    const fitPlaces = () => {
+      const points = places.map((eachPlace) => [eachPlace.latitude, eachPlace.longitude]);
+      map.fitBounds(points, {
+        paddingTopLeft: [paddingLeft + 40, 80], // 80: the search bar and buttons on top
+        paddingBottomRight: [80, 60], // 80: the round buttons on the right
+        maxZoom: 12,
+      });
+    };
+
+    fitPlaces();
+
+    // touching the map (drag, pinch, zoom buttons) or the mouse wheel means I chose my own view
+    const container = map.getContainer();
+    const handleUserTouch = () => {
+      userMoved.current = true;
+    };
+    container.addEventListener("pointerdown", handleUserTouch);
+    container.addEventListener("wheel", handleUserTouch);
+
+    // if the box changes size, Leaflet measures it again and the places fit again
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+      if (userMoved.current === false && searched.current === false) {
+        fitPlaces();
+      }
     });
+    observer.observe(container);
+
+    // when the places change or the map closes, I take the listeners off
+    return () => {
+      container.removeEventListener("pointerdown", handleUserTouch);
+      container.removeEventListener("wheel", handleUserTouch);
+      observer.disconnect();
+    };
   }, [map, places, paddingLeft]);
 
   return null;
@@ -180,7 +240,11 @@ function PlaceMap(props) {
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
       {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
-      {props.fitToPlaces && <FitToPlaces places={places} paddingLeft={props.fitPaddingLeft || 0} />}
+      {/* every map measures its box again when it changes size */}
+      <KeepMapSize />
+      {props.fitToPlaces && (
+        <FitToPlaces places={places} paddingLeft={props.fitPaddingLeft || 0} searched={Boolean(props.flyTarget)} />
+      )}
       {props.flyTarget && <FlyTo target={props.flyTarget} offsetX={props.flyOffsetX || 0} />}
 
       {/* "you are here": a turquoise dot with a white border */}

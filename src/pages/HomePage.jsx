@@ -272,7 +272,12 @@ function HomePage() {
         <div className="home-toolbar">
           <MapSearchBar handleSearch={handleSearch} message={searchMessage} />
 
-          <button className="ws-btn ws-btn--outline" onClick={() => setShowFilters(true)}>
+          {/* the same button opens and closes the filters. While they are open it's turquoise, like Hide list */}
+          <button
+            className={showFilters ? "ws-btn" : "ws-btn ws-btn--outline"}
+            onClick={() => setShowFilters(!showFilters)}
+            aria-expanded={showFilters}
+          >
             Filters
             {/* coral circle with the number of filters that are on */}
             {filterCount > 0 && <span className="filter-count">{filterCount}</span>}

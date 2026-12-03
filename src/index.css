@@ -210,6 +210,13 @@ img {
   border-color: var(--color-brand);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 25%, transparent);
 }
+/* the hint text inside empty fields ("Town or place name"). The browsers make it light grey,
+   too pale on the glass, so it uses my muted teal (opacity 1: Firefox makes it lighter by itself) */
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .ws-error-text {
   color: var(--color-error);
   font-weight: 600;
