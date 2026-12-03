@@ -194,9 +194,10 @@
   }
 }
 
-/* one place in the list: photo on the left, text on the right */
+/* one place in the list: a square photo on the left and the text on the right, like on Booking */
 .place-card {
   display: flex;
+  align-items: center;
   gap: var(--space-3);
   padding: var(--space-2);
   background: var(--color-surface);
@@ -205,7 +206,6 @@
   box-shadow: var(--shadow-sm);
   color: var(--color-text);
   text-decoration: none;
-  height: 102px; /* every card the same size: the photo, the padding and the border */
 }
 
 /* coral border on hover, like a chosen pin */
@@ -245,16 +245,36 @@
   font-size: 0.85rem;
 }
 
+/* a square photo, the same size on every card. Nothing covers it */
 .place-card img {
-  width: 110px;
-  height: 84px;
+  display: block;
+  width: 120px;
+  height: 120px;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  flex-shrink: 0;
+}
+
+/* no photo yet: the whole badge drawing shows on its aqua background */
+.place-card img.place-card-placeholder {
+  object-fit: contain;
+  background: var(--ws-aqua);
 }
 
 /* min-width 0 lets the text get shorter than its content, if not the "..." doesn't work */
 .place-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* the pin, the name and the rating on one line. The name gets the "..." if it's too long */
+.place-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-1);
+}
+
+.place-card-title h3 {
   flex: 1;
   min-width: 0;
 }
@@ -268,8 +288,8 @@
 }
 
 .place-card h3 {
-  font-size: 1.05rem;
-  margin: 0 0 var(--space-1);
+  font-size: 1.1rem;
+  margin: 0;
 }
 
 .place-card p {
@@ -290,26 +310,48 @@
   flex-shrink: 0;
 }
 
-/* the photo of the card, with the rating floating on its bottom left corner */
 .place-card-photo {
-  position: relative;
   flex-shrink: 0;
 }
 
-/* the average rating, like "★ 4.3", as a small glass pill. No blur, so the list scrolls smoothly on phones */
-.place-card-rating {
+/* the coral pin in front of the name on my own places (the icon of the My places tab).
+   Only on the home list, on My places they are all mine */
+.place-card-mine {
+  display: none;
+}
+
+.home-list .place-card-mine {
+  display: flex;
+  flex: none;
+}
+
+.place-card-mine .nav-pin {
+  width: 14px;
+  height: 19px;
+}
+
+/* text only for screen readers: hidden on screen, but still read out */
+.visually-hidden {
   position: absolute;
-  left: 4px;
-  bottom: 4px;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 2px 6px rgba(15, 92, 99, 0.2);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the average rating on the right of the name, like "★ 4.3 (2)" on Airbnb */
+.place-card-rating {
+  flex: none;
   color: var(--color-text);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  line-height: 1.4;
+}
+
+/* how many reviews, lighter than the number */
+.place-card-reviews {
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 
 /* only one row of chips. The ones that don't fit go to a second row that is hidden */

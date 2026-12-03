@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
 import placeholderImg from "../assets/place-placeholder-glass.svg";
 import photoSize from "../utils/photoSize";
+import { PinIcon } from "./NavIcons";
 
 // one place in the list. The whole card is a link to its details
 function PlaceCard(props) {
@@ -17,9 +18,11 @@ function PlaceCard(props) {
 
   // the first photo is the cover. If the place has no photo yet, I show my badge placeholder
   let imageSrc = placeholderImg;
+  let hasPhoto = false;
   if (place.images && place.images.length > 0) {
-    // a small copy is enough for the small square on the card
+    // the photo is a 120px square, so a 300px copy stays sharp on Retina screens
     imageSrc = photoSize(place.images[0], 300);
+    hasPhoto = true;
   }
 
   // small tag: coral for want to go, turquoise for been there
@@ -35,23 +38,37 @@ function PlaceCard(props) {
 
   return (
     <Link to={`/places/${place._id}`} className="place-card" title={place.name}>
-      {/* the rating sits on the corner of the photo, so the text lines keep their space */}
+      {/* a square photo on the left. Nothing covers it, the rating and my pin are next to the name */}
       <div className="place-card-photo">
-        <img src={imageSrc} alt={place.name} />
-
-        {/* the backend sends the average and how many reviews. No reviews: I show nothing */}
-        {place.reviewCount > 0 && (
-          <span
-            className="place-card-rating"
-            title={place.averageRating.toFixed(1) + " out of 5, " + place.reviewCount + " reviews"}
-          >
-            <span className="ws-star" aria-hidden="true">★</span> {place.averageRating.toFixed(1)}
-          </span>
-        )}
+        <img src={imageSrc} alt={place.name} className={hasPhoto ? "" : "place-card-placeholder"} />
       </div>
 
       <div className="place-card-info">
-        <h3>{place.name}</h3>
+        {/* the name with the rating on the right of the same line */}
+        <div className="place-card-title">
+          {/* my own places get the coral pin of the My places tab in front of the name.
+              CSS only shows it on the home list (on My places they are all mine) */}
+          {isMyPlace && (
+            <span className="place-card-mine" title="Added by you">
+              <PinIcon />
+              <span className="visually-hidden">Added by you</span>
+            </span>
+          )}
+
+          <h3>{place.name}</h3>
+
+          {/* the backend sends the average and how many reviews. No reviews: I show nothing */}
+          {place.reviewCount > 0 && (
+            <span
+              className="place-card-rating"
+              title={place.averageRating.toFixed(1) + " out of 5, " + place.reviewCount + " reviews"}
+            >
+              <span className="ws-star" aria-hidden="true">★</span> {place.averageRating.toFixed(1)}
+              <span className="place-card-reviews"> ({place.reviewCount})</span>
+            </span>
+          )}
+        </div>
+
         <p>
           <span className="place-card-type">{place.type}</span>
           {isMyPlace && <span className={tagClass}>{visitedText}</span>}
