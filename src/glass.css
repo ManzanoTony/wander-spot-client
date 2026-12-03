@@ -1112,6 +1112,13 @@ body {
   gap: var(--space-3);
 }
 
+/* phones and iPad portrait: the title is in the middle, under the round photo that is also in the middle */
+@media (max-width: 899px) {
+  .about-text h1 {
+    text-align: center;
+  }
+}
+
 /* each part of the story in a glass card, like the place cards */
 .about-card {
   padding: var(--space-4);
@@ -1134,19 +1141,34 @@ body {
 }
 
 
-/* big screens: the round photo on the left (it stays while I scroll), the story on the right */
+/* big screens: the round photo on the left, the story on the right.
+   The photo is in the middle of the text from top to bottom, so both sides look balanced */
 @media (min-width: 900px) {
+  /* the photo and the story sit in the middle of the free space between the top bar and the footer,
+     so there is no big empty space under them. The Back pill stays on top */
+  main:has(> .about-wrapper) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-wrapper {
+    flex: 1;
+    width: 100%;
+  }
+
+  .about-wrapper .about-page {
+    flex: 1;
+  }
+
   .about-page {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .about-photo {
-    position: sticky;
-    top: calc(var(--topbar-h) + var(--space-5));
     width: 320px;
     height: 320px;
-    align-self: flex-start;
+    align-self: center;
   }
 
   .about-text {
