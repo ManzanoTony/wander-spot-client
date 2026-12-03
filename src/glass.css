@@ -642,6 +642,17 @@ body::before {
   }
 }
 
+/* narrow phones (many Samsung phones are 360px wide) when I'm logged in: only the round logo, without the word,
+   so "Hi, username", the light/dark button and Log out all fit. font-size 0 hides the word on screen,
+   screen readers still read it. The name is still in the footer */
+@media (max-width: 399px) {
+  .navbar:has(.navbar-hello) a.navbar-brand {
+    gap: 0;
+    padding: 2px;
+    font-size: 0;
+  }
+}
+
 /* ---------- glass map pins ---------- */
 
 /* a layer cut to the shape of the pin, under the drawing. It blurs the map behind the pin,
