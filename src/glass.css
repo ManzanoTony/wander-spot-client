@@ -378,6 +378,31 @@ body {
   margin-top: 0;
 }
 
+/* the 3 parts of the add and edit form, glass cards like on the details page */
+.place-form-card {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--glass-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 14px rgba(15, 92, 99, 0.1);
+}
+
+.place-form-card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 var(--space-2);
+}
+
+/* the first label of a card sits right under the heading */
+.place-form-card h2 + label {
+  margin-top: 0;
+}
+
+.place-form-wrapper .back-pill {
+  margin-bottom: var(--space-2);
+}
+
 /* the search bar above the map in the add and edit form: a bit of space under it,
    and the Search button as tall as the field */
 .place-form-map .map-search {
@@ -1490,7 +1515,8 @@ body {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .details-card {
+  .details-card,
+  .place-form-card {
     background: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

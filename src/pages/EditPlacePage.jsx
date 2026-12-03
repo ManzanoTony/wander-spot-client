@@ -4,6 +4,7 @@ import { AuthContext } from "../context/auth.context";
 import { ToastContext } from "../context/toast.context";
 import service from "../services/index.services";
 import PlaceForm from "../components/PlaceForm";
+import BackButton from "../components/BackButton";
 import Loader from "../components/Loader";
 
 //  same form as add place, filled with the place data
@@ -82,7 +83,8 @@ function EditPlacePage() {
   };
 
   return (
-    <div>
+    <div className="place-form-wrapper">
+      <BackButton />
       <h1>Edit place</h1>
       <PlaceForm
         place={startPlace}

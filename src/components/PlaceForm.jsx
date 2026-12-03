@@ -292,151 +292,161 @@ function PlaceForm(props) {
       </div>
 
       <form className="place-form" onSubmit={handleSubmit}>
-        <label>Name:</label>
-        <input
-          className="ws-input"
-          type="text"
-          name="name"
-          required
-          minLength={3}
-          maxLength={60}
-          value={name}
-          onChange={handleNameChange}
-        />
-
-        <label>Type:</label>
-        <select className="ws-select" name="type" required value={type} onChange={handleTypeChange}>
-          <option value="">Choose a type</option>
-          {allTypes.map((eachType) => {
-            return (
-              <option key={eachType} value={eachType}>
-                {eachType}
-              </option>
-            );
-          })}
-        </select>
-
-        <label>Description:</label>
-        <textarea
-          className="ws-input"
-          name="description"
-          rows="4"
-          maxLength={1000}
-          value={description}
-          onChange={handleDescriptionChange}
-        />
-
-        {/* the counter only shows when I picked something */}
-        <label>
-          Features{features.length > 0 && <span className="chip-count"> · {features.length} selected</span>}
-        </label>
-        <p className="field-help">Tap all that apply</p>
-        {/* each feature is a glass chip I can tap. Inside it's still a real checkbox (hidden),
-            so the keyboard and screen readers work like before */}
-        <div className="chip-list">
-          {allFeatures.map((eachFeature) => {
-            // no nudist checkbox for viewpoints
-            if (eachFeature === "nudist" && type === "viewpoint") {
-              return null;
-            }
-
-            return (
-              <label key={eachFeature} className="chip-option">
-                <input
-                  className="chip-input"
-                  type="checkbox"
-                  value={eachFeature}
-                  checked={features.includes(eachFeature)}
-                  onChange={handleFeatureChange}
-                />
-<svg className="chip-plus" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                  strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-                  <path d="M12 5 L12 19 M5 12 L19 12" />
-                </svg>
-                <svg className="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                  strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12.5 L10 17 L19 7" />
-                </svg>
-                {eachFeature}
-              </label>
-            );
-          })}
-        </div>
-
-        {/* a switch like in the iPhone settings. Inside it's still a real checkbox (hidden) */}
-        <label className="toggle-switch">
-          <input className="toggle-input" type="checkbox" name="visited" checked={visited} onChange={handleVisitedChange} />
-          <span className="toggle-track" aria-hidden="true">
-            <span className="toggle-thumb"></span>
-          </span>
-          I've been there
-        </label>
-
-        <label>
-          Photos (optional): <span className="photo-count">{images.length} / {maxPhotos}</span>
-        </label>
-
-        {/* the whole box is a label, so clicking or tapping it opens the file picker.
-            On phones this lets me take photos or choose them from the gallery */}
-        <label
-          className={"photo-drop" + (isDragging ? " is-dragging" : "") + (isUploading || isFull ? " is-uploading" : "")}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="3" />
-            <circle cx="9" cy="10" r="1.6" />
-            <path d="M21 16 L15.5 11 L6 19" />
-          </svg>
-          {isFull ? (
-            <span>Maximum {maxPhotos} photos</span>
-          ) : (
-            <>
-              {/* CSS shows the first text on iPad and computers (they can drag) and the second one on phones */}
-              <span className="photo-drop-text-big">Choose photos or drag them here</span>
-              <span className="photo-drop-text-small">Choose photos</span>
-            </>
-          )}
+        {/* the form is in 3 glass cards, like the details page: what it is, its features, description and photos */}
+        <section className="place-form-card">
+          <h2>What is it?</h2>
+          <label>Name:</label>
           <input
-            className="photo-drop-input"
-            type="file"
-            name="image"
-            accept="image/*"
-            multiple
-            onChange={handleFileUpload}
-            disabled={isUploading || isFull}
+            className="ws-input"
+            type="text"
+            name="name"
+            required
+            minLength={3}
+            maxLength={60}
+            value={name}
+            onChange={handleNameChange}
           />
-        </label>
 
-        {isUploading && <p className="place-form-hint">{uploadProgress}</p>}
-
-        {/* small squares of my photos, each one with an x to take it out */}
-        {images.length > 0 && (
-          <div className="photo-grid">
-            {images.map((eachImage, index) => {
+          <label>Type:</label>
+          <select className="ws-select" name="type" required value={type} onChange={handleTypeChange}>
+            <option value="">Choose a type</option>
+            {allTypes.map((eachType) => {
               return (
-                <div className="photo-thumb" key={eachImage}>
-                  <img src={eachImage} alt={"Photo " + (index + 1) + " of the place"} />
-                  <button
-                    className="photo-remove"
-                    type="button"
-                    onClick={() => handleRemovePhoto(index)}
-                    aria-label={"Remove photo " + (index + 1)}
-                  >
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                      strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-                      <path d="M6 6 L18 18 M18 6 L6 18" />
-                    </svg>
-                  </button>
-                </div>
+                <option key={eachType} value={eachType}>
+                  {eachType}
+                </option>
+              );
+            })}
+          </select>
+        </section>
+
+        <section className="place-form-card">
+          {/* the counter only shows when I picked something */}
+          <h2>
+            Features{features.length > 0 && <span className="chip-count"> · {features.length} selected</span>}
+          </h2>
+          <p className="field-help">Tap all that apply</p>
+          {/* each feature is a glass chip I can tap. Inside it's still a real checkbox (hidden),
+              so the keyboard and screen readers work like before */}
+          <div className="chip-list">
+            {allFeatures.map((eachFeature) => {
+              // no nudist checkbox for viewpoints
+              if (eachFeature === "nudist" && type === "viewpoint") {
+                return null;
+              }
+
+              return (
+                <label key={eachFeature} className="chip-option">
+                  <input
+                    className="chip-input"
+                    type="checkbox"
+                    value={eachFeature}
+                    checked={features.includes(eachFeature)}
+                    onChange={handleFeatureChange}
+                  />
+  <svg className="chip-plus" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5 L12 19 M5 12 L19 12" />
+                  </svg>
+                  <svg className="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.5 L10 17 L19 7" />
+                  </svg>
+                  {eachFeature}
+                </label>
               );
             })}
           </div>
-        )}
 
-        {/* the messages go right above Save, so I see them next to the button I just pressed */}
+          {/* a switch like in the iPhone settings. Inside it's still a real checkbox (hidden) */}
+          <label className="toggle-switch">
+            <input className="toggle-input" type="checkbox" name="visited" checked={visited} onChange={handleVisitedChange} />
+            <span className="toggle-track" aria-hidden="true">
+              <span className="toggle-thumb"></span>
+            </span>
+            I've been there
+          </label>
+        </section>
+
+        <section className="place-form-card">
+          <h2>Description and photos</h2>
+          <label>Description (optional):</label>
+          <textarea
+            className="ws-input"
+            name="description"
+            rows="4"
+            maxLength={1000}
+            value={description}
+            onChange={handleDescriptionChange}
+          />
+
+          <label>
+            Photos (optional): <span className="photo-count">{images.length} / {maxPhotos}</span>
+          </label>
+
+          {/* the whole box is a label, so clicking or tapping it opens the file picker.
+              On phones this lets me take photos or choose them from the gallery */}
+          <label
+            className={"photo-drop" + (isDragging ? " is-dragging" : "") + (isUploading || isFull ? " is-uploading" : "")}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M21 16 L15.5 11 L6 19" />
+            </svg>
+            {isFull ? (
+              <span>Maximum {maxPhotos} photos</span>
+            ) : (
+              <>
+                {/* CSS shows the first text on iPad and computers (they can drag) and the second one on phones */}
+                <span className="photo-drop-text-big">Choose photos or drag them here</span>
+                <span className="photo-drop-text-small">Choose photos</span>
+              </>
+            )}
+            <input
+              className="photo-drop-input"
+              type="file"
+              name="image"
+              accept="image/*"
+              multiple
+              onChange={handleFileUpload}
+              disabled={isUploading || isFull}
+            />
+          </label>
+
+          {isUploading && <p className="place-form-hint">{uploadProgress}</p>}
+
+          {/* small squares of my photos, each one with an x to take it out */}
+          {images.length > 0 && (
+            <div className="photo-grid">
+              {images.map((eachImage, index) => {
+                return (
+                  <div className="photo-thumb" key={eachImage}>
+                    <img src={eachImage} alt={"Photo " + (index + 1) + " of the place"} />
+                    <button
+                      className="photo-remove"
+                      type="button"
+                      onClick={() => handleRemovePhoto(index)}
+                      aria-label={"Remove photo " + (index + 1)}
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+                        <path d="M6 6 L18 18 M18 6 L6 18" />
+                      </svg>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* the messages go right above Save, so I see them next to the button I just pressed.
+            Save is at the end of the form, where my eyes are when I finish */}
         {formError && <p className="ws-error-text place-form-error">{formError}</p>}
         {errorMessage && <p className="ws-error-text place-form-error">{errorMessage}</p>}
 

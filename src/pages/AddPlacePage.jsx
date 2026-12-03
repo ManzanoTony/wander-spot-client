@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import service from "../services/index.services";
 import PlaceForm from "../components/PlaceForm";
+import BackButton from "../components/BackButton";
 import { ToastContext } from "../context/toast.context";
 
 // form to add a new place, with the map to drop the pin
@@ -38,7 +39,8 @@ function AddPlacePage() {
   };
 
   return (
-    <div>
+    <div className="place-form-wrapper">
+      <BackButton />
       <h1>Add a place</h1>
       <PlaceForm
         place={emptyPlace}

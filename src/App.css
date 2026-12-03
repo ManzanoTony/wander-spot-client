@@ -482,67 +482,40 @@ form button {
   color: var(--color-text-muted);
 }
 
-/* big screens: the form on the left and a big map on the right that stays while I scroll */
+/* the page: Back on top, the title, then the map and the form */
+.place-form-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the form is 3 glass cards (style in glass.css) with Save at the end, all in the normal page scroll */
+.place-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* big screens: the form on the left and the map on the right that stays while I scroll */
 @media (min-width: 900px) {
   .place-form-page {
     flex-direction: row-reverse;
     align-items: flex-start;
   }
 
-  /* the form and the map column end on the same line, so the whole page fits on the screen, footer included.
-     If the fields don't fit (laptops), only they scroll and Save stays visible at the bottom.
-     The small padding and the same negative margin keep room for the shadows and the focus ring */
   .place-form {
     flex: 0 0 440px;
-    height: calc(100dvh - var(--topbar-h) - 190px);
-    overflow-y: auto;
-    padding: 4px 8px 8px;
-    margin: -4px -8px 0;
-  }
-
-  /* a lower description box and a bit less space above the labels on big screens,
-     so the whole form fits on big monitors. The box can still be made taller with the corner */
-  .place-form textarea {
-    height: 60px;
-    min-height: 60px;
-  }
-
-  .place-form > label {
-    margin-top: 4px;
-  }
-
-  /* the error message stays visible right above Save, even if the fields are scrolled up */
-  .place-form > .place-form-error {
-    position: sticky;
-    bottom: 52px; /* Save is 44px tall, plus a little space */
-    z-index: 1;
-    margin: 0 0 var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.92);
-  }
-
-  /* Save stays at the bottom of the form while the fields scroll under it */
-  .place-form > button[type="submit"] {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
-    box-shadow: 0 -10px 18px rgba(255, 255, 255, 0.85);
   }
 
   /* the map column always fits on the screen and follows me while I scroll the form:
-     the search bar, the hint and the button keep their size, the map takes the rest */
+     the search bar and the hint keep their size, the map takes the rest.
+     128px: room for the footer at the end of the page, so the column never goes under the top bar */
   .place-form-map {
     flex: 1;
     position: sticky;
     top: calc(var(--topbar-h) + var(--space-4));
     display: flex;
     flex-direction: column;
-    /* 190px: the title above and the footer under it, so the whole page fits on the screen without scrolling.
-       36px lower than the form, so the search bar is on the same line as the Name field
-       (the "Name:" label is above it), and the same bottom as the form */
-    height: calc(100dvh - var(--topbar-h) - 190px - 36px);
-    margin-top: 36px;
+    height: calc(100dvh - var(--topbar-h) - 128px);
   }
 
   .place-form-map > * {
@@ -558,11 +531,6 @@ form button {
 
   .place-form-map .leaflet-container {
     height: 100%;
-  }
-
-  /* in the column the button would stretch over the whole width, it keeps the size of its words */
-  .place-form-map .place-form-locate {
-    align-self: flex-start;
   }
 }
 
