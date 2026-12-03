@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import service from "../services/index.services";
+import searchTown from "../utils/searchTown";
 import { AuthContext } from "../context/auth.context";
 
 import PlaceMap from "../components/PlaceMap";
@@ -94,17 +94,14 @@ function HomePage() {
 
     // if it's not one of my places, Nominatim (OpenStreetMap) tells me where the town is
     try {
-      const response = await axios.get("https://nominatim.openstreetmap.org/search", {
-        params: { q: text, format: "json", limit: 1 },
-      });
+      const center = await searchTown(text);
 
-      if (response.data.length === 0) {
+      if (center === null) {
         setSearchMessage("We couldn't find that place");
         return;
       }
 
-      const result = response.data[0];
-      setFlyTarget({ center: [Number(result.lat), Number(result.lon)], zoom: 15 });
+      setFlyTarget({ center: center, zoom: 15 });
       setView("map");
     } catch (error) {
       console.log(error);

@@ -2,8 +2,10 @@ import { useState } from "react";
 import PlaceMap from "./PlaceMap";
 import MessageDialog from "./MessageDialog";
 import MapStyleButton from "./MapStyleButton";
+import MapSearchBar from "./MapSearchBar";
 import service from "../services/index.services";
 import shrinkImage from "../utils/shrinkImage";
+import searchTown from "../utils/searchTown";
 
 // the same form for adding and editing a place.
 // The page gives me the starting values and what to do when I save
@@ -59,6 +61,28 @@ function PlaceForm(props) {
   // satellite helps me put the pin on the exact spot
   const [mapStyle, setMapStyle] = useState("map");
   const [formError, setFormError] = useState(null);
+
+  // the message under the search bar if the town is not found
+  const [searchMessage, setSearchMessage] = useState(null);
+
+  // I search a town and the map flies there. It doesn't drop the pin, I tap the exact spot myself
+  const handleSearch = async (text) => {
+    setSearchMessage(null);
+
+    try {
+      const center = await searchTown(text);
+
+      if (center === null) {
+        setSearchMessage("We couldn't find that place");
+        return;
+      }
+
+      setFlyTarget({ center: center, zoom: 14 });
+    } catch (error) {
+      console.log(error);
+      setSearchMessage("The search is not working right now, please try again later");
+    }
+  };
 
   // drops the pin where I'm standing, handy when I'm already at the spot
   const handleUseMyLocation = () => {
@@ -227,6 +251,21 @@ function PlaceForm(props) {
   return (
     <div className="place-form-page">
       <div className="place-form-map">
+        {/* search a town to move the map there, then tap the spot. It's outside the place form
+            (a form can't be inside another form) */}
+        <MapSearchBar handleSearch={handleSearch} message={searchMessage}>
+          {/* type="button", so it doesn't start the search. On phones only the icon shows (CSS) */}
+          <button className="ws-btn ws-btn--outline place-form-locate" type="button" onClick={handleUseMyLocation} aria-label="Use my location">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2"
+              strokeLinecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="6" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+              <path d="M12 2 L12 5 M12 19 L12 22 M2 12 L5 12 M19 12 L22 12" />
+            </svg>
+            <span className="locate-text">My location</span>
+          </button>
+        </MapSearchBar>
+
         {/* this box lets the Map / Satellite button float in the corner of the map */}
         <div className={mapStyle === "satellite" ? "map-box satellite-on" : "map-box"}>
           <PlaceMap
@@ -247,9 +286,6 @@ function PlaceForm(props) {
           </p>
         )}
 
-        <button className="ws-btn ws-btn--outline place-form-locate" type="button" onClick={handleUseMyLocation}>
-          Use my location
-        </button>
         {locateMessage && (
           <MessageDialog message={locateMessage} handleClose={() => setLocateMessage(null)} />
         )}
@@ -400,11 +436,12 @@ function PlaceForm(props) {
           </div>
         )}
 
+        {/* the messages go right above Save, so I see them next to the button I just pressed */}
+        {formError && <p className="ws-error-text place-form-error">{formError}</p>}
+        {errorMessage && <p className="ws-error-text place-form-error">{errorMessage}</p>}
+
         {/* I can't save while the photo is uploading, or the place would be saved without it */}
         <button className="ws-btn ws-btn--accent" type="submit" disabled={isUploading}>{buttonText}</button>
-
-        {formError && <p className="ws-error-text">{formError}</p>}
-        {errorMessage && <p className="ws-error-text">{errorMessage}</p>}
       </form>
     </div>
   );
