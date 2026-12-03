@@ -33,8 +33,6 @@
   --color-border: #E9DCC3;                   /* soft sand lines around cards, inputs and the navbar */
   --color-focus: var(--ws-coral);
   --color-error: #C0392B;
-  --color-success: var(--ws-turquoise-deep);
-  --color-backdrop: rgba(15, 92, 99, 0.45);
 
   /* round corners, shadows and spaces.
      Outer corner = inner corner + the space between them, so the corners follow each other */
@@ -44,7 +42,6 @@
   --radius-pill: 999px;
   --shadow-sm: 0 1px 3px rgba(15, 92, 99, 0.12);
   --shadow: 0 6px 18px rgba(15, 92, 99, 0.14);
-  --shadow-lg: 0 14px 34px rgba(15, 92, 99, 0.2);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -70,7 +67,7 @@
   color-scheme: light;
 }
 
-/* dark mode colors, for later when I add the ThemeContext */
+/* dark mode colors: the ThemeContext puts data-theme="dark" on the html element (the dark glass is in glass.css) */
 :root[data-theme="dark"] {
   --color-bg: #0B2B2F;
   --color-surface: #123A3F;
@@ -86,11 +83,8 @@
   --color-border: #24555B;
   --color-focus: #F58A6A;
   --color-error: #FF8A7A;
-  --color-success: #2BB8BC;
-  --color-backdrop: rgba(0, 0, 0, 0.55);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 

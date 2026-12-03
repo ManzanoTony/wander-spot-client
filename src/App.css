@@ -96,7 +96,7 @@ main:has(> .loader) {
   }
 }
 
-/* home page: the small row on top with the Filters button and the Map / List buttons */
+/* home page: the small row on top with the search, the Filters button and the Show list button */
 .home-toolbar {
   display: flex;
   justify-content: space-between;
@@ -520,7 +520,7 @@ main:has(> .loader) {
     0 20px 45px rgba(15, 92, 99, 0.28);
 }
 
-/* the white box around the form */
+/* the box around the login and signup form (glass.css makes it a glass card) */
 .auth-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
