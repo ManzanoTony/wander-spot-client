@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- tells the browser the app has its own light and dark look,
+         so Samsung Internet and Chrome don't invert the colors in their forced dark mode -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- picks light or dark before the app draws, so people in dark mode don't see a white flash.
+         The same choice the ThemeContext uses ("auto", "light" or "dark") -->
+    <script>
+      (function () {
+        var choice = localStorage.getItem("themeChoice") || "auto";
+        var theme = choice;
+        if (choice === "auto") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>WanderSpot</title>
     <!-- Nunito font from Google Fonts, used in index.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
 import logoBadge from "../assets/logo-badge-glass.svg";
+import ThemeToggle from "./ThemeToggle";
 import { MapIcon, AddIcon, PinIcon, LoginIcon, SignupIcon, LogoutIcon } from "./NavIcons";
 
 // menu on top of every page. The links change if I'm logged in or not.
@@ -31,6 +32,9 @@ function Navbar() {
 
       {/* the hello sits right next to the logo, the buttons are on the right */}
       {loggedUser && <span className="navbar-hello">Hi, {loggedUser.username}</span>}
+
+      {/* the light / dark / automatic button, on every screen size */}
+      <ThemeToggle />
 
       {/* "end" makes Map only active on the home page, not on every page that starts with "/" */}
       <NavLink to="/" end className="navbar-tab">

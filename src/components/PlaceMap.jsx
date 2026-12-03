@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from "re
 import { Link } from "react-router-dom";
 import L from "leaflet";
 import { AuthContext } from "../context/auth.context";
+import { ThemeContext } from "../context/theme.context";
 
 // my own pins instead of the blue Leaflet ones.
 // coral glass like the Add buttons: see-through coral, a thin white edge and a white shine on the top left
@@ -195,6 +196,9 @@ function PlaceMap(props) {
 
   const { loggedUser } = useContext(AuthContext);
 
+  // in dark mode the street map is MapTiler's dark version (the satellite photos stay the same)
+  const { theme } = useContext(ThemeContext);
+
   // if the page doesn't send a center and zoom, I show all of Spain
   const center = props.center || [40.0, -3.7];
   const zoom = props.zoom || 6;
@@ -227,6 +231,9 @@ function PlaceMap(props) {
   let tileCredit;
   if (useMapTiler && props.mapStyle === "satellite") {
     tileUrl = "https://api.maptiler.com/maps/satellite/256/{z}/{x}/{y}{r}.jpg?key=" + mapTilerKey;
+    tileCredit = mapTilerCredit;
+  } else if (useMapTiler && theme === "dark") {
+    tileUrl = "https://api.maptiler.com/maps/streets-v2-dark/256/{z}/{x}/{y}{r}.png?key=" + mapTilerKey;
     tileCredit = mapTilerCredit;
   } else if (useMapTiler) {
     tileUrl = "https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}{r}.png?key=" + mapTilerKey;

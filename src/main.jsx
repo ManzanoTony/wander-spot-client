@@ -14,17 +14,21 @@ import "./animations.css";
 import { BrowserRouter } from "react-router-dom";
 import { AuthWrapper } from "./context/auth.context.jsx";
 import { ToastWrapper } from "./context/toast.context.jsx";
+import { ThemeWrapper } from "./context/theme.context.jsx";
 
+// ThemeWrapper keeps the light or dark look of the whole app.
 // AuthWrapper goes outside, so every page can know who is logged in.
 // ToastWrapper lets every page show a small "Saved!" message
 createRoot(document.getElementById("root")).render(
-  <AuthWrapper>
-    <ToastWrapper>
-      {/* useTransitions false: the new page is drawn right away, so the page transitions in App.jsx
-          can take the "after" picture (it's how React Router 6 worked) */}
-      <BrowserRouter useTransitions={false}>
-        <App />
-      </BrowserRouter>
-    </ToastWrapper>
-  </AuthWrapper>
+  <ThemeWrapper>
+    <AuthWrapper>
+      <ToastWrapper>
+        {/* useTransitions false: the new page is drawn right away, so the page transitions in App.jsx
+            can take the "after" picture (it's how React Router 6 worked) */}
+        <BrowserRouter useTransitions={false}>
+          <App />
+        </BrowserRouter>
+      </ToastWrapper>
+    </AuthWrapper>
+  </ThemeWrapper>
 );

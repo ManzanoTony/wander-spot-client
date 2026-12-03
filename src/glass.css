@@ -2037,3 +2037,212 @@ body {
     backdrop-filter: none;
   }
 }
+
+/* ---------- the light / dark button in the top bar ---------- */
+
+/* a round glass button, the same glass as the other buttons in the bar */
+.theme-toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* phones: a bit smaller, like the Log out pill next to it */
+@media (max-width: 899px) {
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =====================================================================
+   DARK MODE
+   The same glass design at night: a deep night teal instead of cream,
+   dark see-through glass with a thin light edge (like Apple's dark glass),
+   and softer, lighter brand colors. Nothing is inverted, photos stay the same.
+   ThemeContext puts data-theme="dark" on the html element.
+   ===================================================================== */
+
+/* the glass numbers: dark teal glass instead of white glass */
+:root[data-theme="dark"] {
+  --glass-white: rgba(16, 48, 53, 0.55);
+  --glass-card: rgba(20, 56, 61, 0.68);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 20px rgba(0, 0, 0, 0.35);
+  --color-bg: #0E2226;
+}
+
+/* the color clouds behind the pages, softer at night */
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(40% 35% at 8% 8%, rgba(31, 162, 166, 0.22), transparent 70%),
+    radial-gradient(35% 30% at 92% 15%, rgba(246, 198, 103, 0.08), transparent 70%),
+    radial-gradient(40% 35% at 85% 90%, rgba(240, 124, 90, 0.10), transparent 70%),
+    radial-gradient(45% 40% at 12% 88%, rgba(31, 162, 166, 0.16), transparent 70%);
+}
+
+/* the floating bars and the big glass boxes: dark glass, a thin light edge, a dark shadow */
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .bottom-nav,
+[data-theme="dark"] .footer,
+[data-theme="dark"] .details-action-bar {
+  background: rgba(14, 40, 44, 0.62);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+/* every glass pill, button, card and field gets the thin light edge instead of the white one */
+[data-theme="dark"] .glass,
+[data-theme="dark"] .navbar-tab,
+[data-theme="dark"] .pill-link,
+[data-theme="dark"] .navbar .navbar-brand,
+[data-theme="dark"] .footer-brand,
+[data-theme="dark"] .bottom-nav-tab,
+[data-theme="dark"] .theme-toggle,
+[data-theme="dark"] .place-card,
+[data-theme="dark"] .home-list .place-card,
+[data-theme="dark"] .my-places-list .place-card,
+[data-theme="dark"] .details-card,
+[data-theme="dark"] .place-form-card,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .filter-panel,
+[data-theme="dark"] .filter-close,
+[data-theme="dark"] .chip-option,
+[data-theme="dark"] .segmented,
+[data-theme="dark"] .ws-btn--outline,
+[data-theme="dark"] .home-toolbar .ws-btn--outline,
+[data-theme="dark"] .leaflet-container .leaflet-bar,
+[data-theme="dark"] .locate-button,
+[data-theme="dark"] .map-style-button,
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution,
+[data-theme="dark"] .map-search input,
+[data-theme="dark"] .confirm-box,
+[data-theme="dark"] .ws-toast {
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+/* the cards and boxes that had white glass written in: dark glass */
+[data-theme="dark"] .place-card,
+[data-theme="dark"] .details-card,
+[data-theme="dark"] .place-form-card,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .confirm-box,
+[data-theme="dark"] .ws-toast {
+  background: var(--glass-card);
+  color: var(--color-text);
+}
+
+/* the pills and buttons that light up when the mouse is over them */
+[data-theme="dark"] .navbar-tab:hover,
+[data-theme="dark"] .pill-link:hover,
+[data-theme="dark"] .navbar .navbar-brand:hover,
+[data-theme="dark"] .ws-btn--outline:hover,
+[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* text fields: a darker pressed-in glass, light text */
+[data-theme="dark"] .ws-input,
+[data-theme="dark"] .ws-select,
+[data-theme="dark"] .map-search input {
+  background: rgba(6, 24, 27, 0.55);
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* the options list of the Type box */
+[data-theme="dark"] .ws-select option {
+  background: #123A3F;
+  color: var(--color-text);
+}
+
+/* the outline buttons (Clear, Cancel, Filters...) keep light text on the dark glass */
+[data-theme="dark"] .ws-btn--outline {
+  color: var(--color-text);
+}
+
+/* sand chips: soft sand glass with light sand text */
+[data-theme="dark"] .ws-chip {
+  background: rgba(246, 198, 103, 0.16);
+  color: #F6D58E;
+}
+
+/* the feature chips in the filters and the form that are not chosen */
+[data-theme="dark"] .chip-option {
+  color: #F6D58E;
+}
+
+/* want to go and been there tags */
+[data-theme="dark"] .place-tag--want {
+  background: rgba(240, 124, 90, 0.2);
+  color: #FFB39C;
+}
+
+[data-theme="dark"] .place-tag--been {
+  background: rgba(79, 195, 199, 0.2);
+  color: #8FE0E2;
+}
+
+/* the switch when it's off */
+[data-theme="dark"] .toggle-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--glass-edge);
+}
+
+/* small boxes on photos and maps that were almost white */
+[data-theme="dark"] .map-search-message,
+[data-theme="dark"] .details-action-bar .share-copied,
+[data-theme="dark"] .gallery-counter,
+[data-theme="dark"] .gallery-wrapper .gallery-show-all,
+[data-theme="dark"] .place-form > .place-form-error {
+  background: rgba(14, 40, 44, 0.88);
+  color: var(--color-text);
+}
+
+/* on the satellite map the glass gets darker instead of whiter, so light text stays easy to read */
+[data-theme="dark"] .satellite-on .map-search input,
+[data-theme="dark"] .satellite-on .home-toolbar .ws-btn--outline,
+[data-theme="dark"] .satellite-on .home-list,
+[data-theme="dark"] .satellite-on .filter-panel,
+[data-theme="dark"] .satellite-on .leaflet-bar,
+[data-theme="dark"] .satellite-on .leaflet-control-attribution,
+[data-theme="dark"] .satellite-on .locate-button,
+[data-theme="dark"] .satellite-on .map-style-button {
+  background: rgba(10, 32, 36, 0.78);
+}
+
+/* links on the map credits */
+[data-theme="dark"] .leaflet-container .leaflet-control-attribution a {
+  color: #8FE0E2;
+}
+
+/* my drawings (the placeholder badge, the camper scene) a little softer at night, never inverted */
+[data-theme="dark"] .place-card-placeholder,
+[data-theme="dark"] .gallery-empty img,
+[data-theme="dark"] .auth-art {
+  filter: brightness(0.88);
+}
