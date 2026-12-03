@@ -50,7 +50,8 @@ function MyPlacesPage() {
 
       {places.length > 0 && (
         <div className="my-places">
-          <PlaceMap places={places} className="my-places-map" />
+          {/* fitToPlaces: the map zooms to my pins instead of showing all of Spain */}
+          <PlaceMap places={places} className="my-places-map" fitToPlaces={true} />
 
           <div className="my-places-list">
             {places.map((eachPlace) => {
