@@ -38,13 +38,19 @@ function HomePage() {
   const [filterVisited, setFilterVisited] = useState(sessionStorage.getItem("homeVisited") || "");
 
   // every page in the history has its own location.key. Back brings me to the same one, so I keep what I had.
-  // A new key means I came with the Map tab (or another link): then I show the map from the top
+  // A new key means I came with the Map tab (or another link): then I show the map from the top.
+  // After deleting a place I also come back to where I was (the details page leaves "restoreListScroll")
   useEffect(() => {
-    if (location.key !== sessionStorage.getItem("homeKey")) {
+    const backAfterDelete = sessionStorage.getItem("restoreListScroll") === "yes";
+    if (location.key !== sessionStorage.getItem("homeKey") && backAfterDelete === false) {
       setView("map");
       sessionStorage.removeItem("homeScroll");
     }
     sessionStorage.setItem("homeKey", location.key);
+    sessionStorage.removeItem("restoreListScroll");
+
+    // the list page I'm on, so deleting a place brings me back here
+    sessionStorage.setItem("lastListPage", "/");
   }, [location.key]);
 
   // every time the choice or a filter changes I save it

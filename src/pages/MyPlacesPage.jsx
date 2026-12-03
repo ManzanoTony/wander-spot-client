@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import service from "../services/index.services";
 import PlaceMap from "../components/PlaceMap";
 import PlaceCard from "../components/PlaceCard";
@@ -9,8 +9,34 @@ import Loader from "../components/Loader";
 function MyPlacesPage() {
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [places, setPlaces] = useState(null);
+
+  // I remember how far down the page I am, so Back from a place (or deleting one) brings me to the same card.
+  // Same idea as the home list: Back keeps the same location.key, a new key (the menu tab) starts at the top
+  const scrollRestored = useRef(false);
+
+  useEffect(() => {
+    const backAfterDelete = sessionStorage.getItem("restoreListScroll") === "yes";
+    if (location.key !== sessionStorage.getItem("myPlacesKey") && backAfterDelete === false) {
+      sessionStorage.removeItem("myPlacesScroll");
+    }
+    sessionStorage.setItem("myPlacesKey", location.key);
+    sessionStorage.removeItem("restoreListScroll");
+
+    // the list page I'm on, so deleting a place brings me back here
+    sessionStorage.setItem("lastListPage", "/my-places");
+
+    const saveScroll = () => {
+      sessionStorage.setItem("myPlacesScroll", window.scrollY);
+    };
+    window.addEventListener("scroll", saveScroll);
+
+    return () => {
+      window.removeEventListener("scroll", saveScroll);
+    };
+  }, [location.key]);
 
   const getData = async () => {
     try {
@@ -25,6 +51,19 @@ function MyPlacesPage() {
   useEffect(() => {
     getData();
   }, []);
+
+  // when my places are on the screen, the page goes back to where I was (only once)
+  useEffect(() => {
+    if (places === null || scrollRestored.current === true) {
+      return;
+    }
+    scrollRestored.current = true;
+
+    const savedScroll = sessionStorage.getItem("myPlacesScroll");
+    if (savedScroll) {
+      window.scrollTo({ top: Number(savedScroll), behavior: "instant" });
+    }
+  }, [places]);
 
   if (places === null) {
     return <Loader text="Unfolding your map..." />;

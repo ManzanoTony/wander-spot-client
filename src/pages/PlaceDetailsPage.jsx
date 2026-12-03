@@ -66,7 +66,11 @@ function PlaceDetailsPage() {
       // the backend also deletes the reviews of this place
       await service.delete(`/places/${placeId}`);
       showToast("Place deleted");
-      navigate("/");
+
+      // back to the list I came from (home or My places), at the same spot in the list.
+      // replace: the deleted place leaves the history, so Back doesn't open a place that is gone
+      sessionStorage.setItem("restoreListScroll", "yes");
+      navigate(sessionStorage.getItem("lastListPage") || "/", { replace: true });
     } catch (error) {
       console.log(error);
       navigate("/error");
