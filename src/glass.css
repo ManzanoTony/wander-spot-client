@@ -992,21 +992,11 @@ body {
   margin-left: auto;
 }
 
-/* phones and iPad portrait: one line with the logo and round icon buttons,
+/* phones and iPad portrait: one line with the logo and the About and Contact pills (with their words),
    and the credits just under the bar, in the middle */
 @media (max-width: 899px) {
   .footer {
     margin-bottom: calc(var(--space-4) + 24px); /* room for the credits under the bar */
-  }
-
-  .footer .pill-text {
-    display: none;
-  }
-
-  .footer .pill-link {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
   }
 
   .footer-credits {
@@ -1016,6 +1006,16 @@ body {
     top: calc(100% + 6px);
     text-align: center;
     white-space: normal;
+  }
+}
+
+/* phones up to 430px wide: the words About and Contact need the room, so the footer logo shows only the badge
+   (the name WanderSpot is already in the top bar). font-size 0 hides the word next to the picture */
+@media (max-width: 429px) {
+  .footer-brand {
+    padding: 2px;
+    font-size: 0;
+    gap: 0;
   }
 }
 
