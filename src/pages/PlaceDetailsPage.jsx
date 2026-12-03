@@ -179,7 +179,7 @@ function PlaceDetailsPage() {
         Back
       </button>
 
-      {/* the photos in a Cover Flow (or the placeholder if there are none).
+      {/* the photos: a mosaic on big screens, a swipe carousel on phones (or the placeholder if there are none).
           On big screens it goes over both columns and is bigger, like on Airbnb */}
       <div className="details-hero">
         <PhotoGallery images={place.images} placeName={place.name} />

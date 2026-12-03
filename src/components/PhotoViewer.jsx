@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import photoSize from "../utils/photoSize";
 
 // a photo opened big over a dark background, to see more details.
-// The gallery keeps currentIndex, so when I close this the Cover Flow is on the last photo I saw
+// The gallery keeps currentIndex, so it knows which photo to open first
 function PhotoViewer(props) {
 
   const { images, currentIndex, setCurrentIndex, placeName, handleClose } = props;

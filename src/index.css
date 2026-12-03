@@ -190,15 +190,6 @@ img {
   cursor: pointer;
 }
 
-/* cards for places and panels */
-.ws-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-4);
-}
-
 /* small labels for the features, like dog friendly */
 .ws-chip {
   display: inline-flex;
@@ -214,8 +205,7 @@ img {
 
 /* inputs. The text must be 16px or the iPhone zooms in when I tap them */
 .ws-input,
-.ws-select,
-.ws-textarea {
+.ws-select {
   width: 100%;
   min-height: var(--tap);
   padding: 10px 14px;
@@ -228,8 +218,7 @@ img {
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 .ws-input:focus,
-.ws-select:focus,
-.ws-textarea:focus {
+.ws-select:focus {
   outline: none;
   border-color: var(--color-brand);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 25%, transparent);
@@ -242,4 +231,3 @@ img {
 
 /* rating stars */
 .ws-star { color: var(--color-star); }
-.ws-star--empty { color: var(--color-border); }

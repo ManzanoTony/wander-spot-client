@@ -1392,7 +1392,6 @@ body {
    almost white so typed text is easy to read, a soft border and a light shadow inside at the top.
    The turquoise ring when I tap in it stays (index.css) */
 .ws-input,
-.ws-textarea,
 .ws-select {
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(15, 92, 99, 0.18);

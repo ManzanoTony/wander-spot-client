@@ -65,32 +65,13 @@
   margin-top: var(--space-3);
 }
 
-/* one checkbox or radio with its text */
-.filter-check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap);
-}
-
-.filter-check input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--color-primary);
-}
-
-.filter-features {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
 .filter-buttons {
   display: flex;
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
 
-/* on big screens the panel is a white box above the list and the map, with the features in 3 columns */
+/* on big screens the panel is a white box above the list and the map */
 @media (min-width: 900px) {
   .filter-panel {
     position: static;
@@ -98,10 +79,6 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
-  }
-
-  .filter-features {
-    grid-template-columns: 1fr 1fr 1fr;
   }
 
   .filter-buttons {
@@ -320,13 +297,6 @@
   height: 36px;
 }
 
-/* coral Add place button, a bit smaller so it fits in the navbar */
-.navbar .navbar-add {
-  min-height: 38px;
-  padding: 0 var(--space-4);
-  color: var(--color-on-accent);
-}
-
 /* the teardrop map pin (the drawing is in PlaceMap.jsx). It fills the 30 x 40 box Leaflet gives it */
 .map-pin {
   width: 100%;
@@ -442,16 +412,6 @@ form button {
 .place-form-hint {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
-}
-
-/* the feature checkboxes in 2 columns, and not bold like the other labels */
-.place-form .filter-features {
-  grid-template-columns: 1fr 1fr;
-}
-
-.place-form .filter-check {
-  font-weight: 400;
-  margin-top: 0;
 }
 
 /* big screens: the form on the left and a big map on the right that stays while I scroll */
