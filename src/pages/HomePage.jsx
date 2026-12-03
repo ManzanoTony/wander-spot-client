@@ -24,20 +24,39 @@ function HomePage() {
 
   const [places, setPlaces] = useState(null);
 
-  // on phones I see the map or the list, "map" is what shows first
-  // it lives here in the page, so the choice stays when the phone rotates 
-  const [view, setView] = useState("map");
+  // When I open a place this page closes and forgets everything. So I keep the list or map choice,
+  // the filters and the scroll of the list in sessionStorage (it lasts until the tab is closed),
+  // and when I come back I start from there
+  const savedFeatures = sessionStorage.getItem("homeFeatures");
 
-  // the Map tab in the BottomNav links to this same page, so the page doesn't change.
-  // But every tap gives a new location.key, so then I show the map again
-  useEffect(() => {
-    setView("map");
-  }, [location.key]);
+  // on phones I see the map or the list, "map" is what shows first
+  const [view, setView] = useState(sessionStorage.getItem("homeView") || "map");
 
   // the filters. Empty means "no filter", so I get all the places
-  const [filterType, setFilterType] = useState("");
-  const [filterFeatures, setFilterFeatures] = useState([]);
-  const [filterVisited, setFilterVisited] = useState("");
+  const [filterType, setFilterType] = useState(sessionStorage.getItem("homeType") || "");
+  const [filterFeatures, setFilterFeatures] = useState(savedFeatures ? JSON.parse(savedFeatures) : []);
+  const [filterVisited, setFilterVisited] = useState(sessionStorage.getItem("homeVisited") || "");
+
+  // every page in the history has its own location.key. Back brings me to the same one, so I keep what I had.
+  // A new key means I came with the Map tab (or another link): then I show the map from the top
+  useEffect(() => {
+    if (location.key !== sessionStorage.getItem("homeKey")) {
+      setView("map");
+      sessionStorage.removeItem("homeScroll");
+    }
+    sessionStorage.setItem("homeKey", location.key);
+  }, [location.key]);
+
+  // every time the choice or a filter changes I save it
+  useEffect(() => {
+    sessionStorage.setItem("homeView", view);
+  }, [view]);
+
+  useEffect(() => {
+    sessionStorage.setItem("homeType", filterType);
+    sessionStorage.setItem("homeFeatures", JSON.stringify(filterFeatures)); // a list has to be saved as text
+    sessionStorage.setItem("homeVisited", filterVisited);
+  }, [filterType, filterFeatures, filterVisited]);
 
   // the filter panel is closed until I tap "Filters"
   const [showFilters, setShowFilters] = useState(false);
@@ -48,8 +67,15 @@ function HomePage() {
   // useRef keeps the timer between renders without showing anything on screen
   const scrollTimer = useRef(null);
 
-  const handleListScroll = () => {
+  // the list box, so I can put its scroll back where it was
+  const listRef = useRef(null);
+  const scrollRestored = useRef(false);
+
+  const handleListScroll = (e) => {
     setIsScrolling(true);
+
+    // how far down the list I am, for when I come back from a place
+    sessionStorage.setItem("homeScroll", e.target.scrollTop);
 
     // the timer starts again on every scroll, so the bar hides 1 second after the scrolling stops
     clearTimeout(scrollTimer.current);
@@ -174,6 +200,20 @@ function HomePage() {
     getData();
   }, [filterType, filterFeatures, filterVisited]);
 
+  // when the places are here the first time, the list goes back to where I was (only once,
+  // so after a filter change it doesn't jump)
+  useEffect(() => {
+    if (places === null || scrollRestored.current === true) {
+      return;
+    }
+    scrollRestored.current = true;
+
+    const savedScroll = sessionStorage.getItem("homeScroll");
+    if (savedScroll && listRef.current) {
+      listRef.current.scrollTop = Number(savedScroll);
+    }
+  }, [places]);
+
   // while I wait for the backend the first time I show the loader
   if (places === null) {
     return <Loader />;
@@ -277,7 +317,7 @@ function HomePage() {
         )}
 
         {/* the list floats on the map as a glass panel */}
-        <div className={listClass} onScroll={handleListScroll}>
+        <div className={listClass} onScroll={handleListScroll} ref={listRef}>
           {places.length === 0 && <p>{emptyMessage}</p>}
           {places.length > 0 && <p className="home-count">{countText}</p>}
 
