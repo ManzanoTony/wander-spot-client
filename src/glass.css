@@ -270,7 +270,22 @@ body {
 
 .home-map .leaflet-container {
   height: 100%;
-  background: #F2EFE9; /* the land color of OpenStreetMap, shows while the tiles load */
+}
+
+/* while the map squares (tiles) are still loading, the empty map shows this color.
+   Leaflet's default is light grey, so the gaps flashed white. Now they have the color of the map itself:
+   the beige land of the street map, the dark land in dark mode, a dark green-grey on the satellite.
+   This file loads after leaflet.css, so these rules win. On every map (home, details, form, my places) */
+.leaflet-container {
+  background: #EFEBE3;
+}
+
+[data-theme="dark"] .leaflet-container {
+  background: #1E2B2F;
+}
+
+.satellite-on .leaflet-container {
+  background: #2F3B30;
 }
 
 /* the zoom buttons go to the right, so they don't sit under the Filters button or the list */
