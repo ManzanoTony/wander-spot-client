@@ -76,6 +76,19 @@ function MapClickHandler(props) {
   return null;
 }
 
+// tells the page where the map is after every move or zoom
+// (the home page remembers it, so Add place can open on the same spot)
+function WatchView(props) {
+  const map = useMapEvents({
+    moveend: () => {
+      const center = map.getCenter();
+      props.onViewChange([center.lat, center.lng], map.getZoom());
+    },
+  });
+
+  return null;
+}
+
 // moves the map with a smooth flight every time the page sends a new target
 // offsetX moves the center to the left, so the place lands in the middle of the part I can see
 function FlyTo(props) {
@@ -239,6 +252,7 @@ function PlaceMap(props) {
       />
 
       {props.onMapClick && <MapClickHandler onMapClick={props.onMapClick} />}
+      {props.onViewChange && <WatchView onViewChange={props.onViewChange} />}
       {props.droppedPin && <Marker position={props.droppedPin} icon={wantToGoPin} />}
       {/* every map measures its box again when it changes size */}
       <KeepMapSize />

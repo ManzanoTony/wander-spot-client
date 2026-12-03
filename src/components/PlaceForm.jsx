@@ -60,7 +60,12 @@ function PlaceForm(props) {
   const [locateMessage, setLocateMessage] = useState(null);
 
   // satellite helps me put the pin on the exact spot
-  const [mapStyle, setMapStyle] = useState("map");
+  // when I add a place, the map starts like the home map was (map or satellite). When I edit, as the normal map
+  let startStyle = "map";
+  if (place.latitude === null && sessionStorage.getItem("homeMapStyle") === "satellite") {
+    startStyle = "satellite";
+  }
+  const [mapStyle, setMapStyle] = useState(startStyle);
   const [formError, setFormError] = useState(null);
 
   const navigate = useNavigate();
@@ -254,12 +259,18 @@ function PlaceForm(props) {
     droppedPin = [latitude, longitude];
   }
 
-  // when I edit, the map opens on the place. When I add, it shows Spain
+  // when I edit, the map opens on the place. When I add, it opens where the home map was (or on Spain)
   let mapCenter = [40.0, -3.7];
   let mapZoom = 6;
+  const savedView = sessionStorage.getItem("homeMapView");
   if (place.latitude !== null) {
     mapCenter = [place.latitude, place.longitude];
     mapZoom = 13;
+  } else if (savedView) {
+    // adding: the map opens on the same spot and zoom I was looking at on the home page
+    const view = JSON.parse(savedView);
+    mapCenter = view.center;
+    mapZoom = view.zoom;
   }
 
   return (

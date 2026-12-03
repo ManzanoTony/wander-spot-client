@@ -116,6 +116,16 @@ function HomePage() {
   // "map" or "satellite", the map starts as the normal map
   const [mapStyle, setMapStyle] = useState("map");
 
+  // I remember where the home map is and if it's the satellite, so Add place opens on the same spot.
+  // sessionStorage forgets it when the tab is closed
+  const handleViewChange = (center, zoom) => {
+    sessionStorage.setItem("homeMapView", JSON.stringify({ center: center, zoom: zoom }));
+  };
+
+  useEffect(() => {
+    sessionStorage.setItem("homeMapStyle", mapStyle);
+  }, [mapStyle]);
+
   const handleLocate = () => {
     setSearchMessage(null);
 
@@ -250,7 +260,7 @@ function HomePage() {
       <div className={layoutClass}>
         {/* the map is the background, everything else floats on top of it */}
         <div className="home-map">
-          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} />
+          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} onViewChange={handleViewChange} />
         </div>
 
         {/* shows where I am on the map */}
