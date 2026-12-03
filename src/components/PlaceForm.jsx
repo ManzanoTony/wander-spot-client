@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import PlaceMap from "./PlaceMap";
 import MessageDialog from "./MessageDialog";
 import MapStyleButton from "./MapStyleButton";
@@ -61,6 +62,19 @@ function PlaceForm(props) {
   // satellite helps me put the pin on the exact spot
   const [mapStyle, setMapStyle] = useState("map");
   const [formError, setFormError] = useState(null);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Cancel goes back to the page I was on before, the same as the Back pill. Nothing is saved.
+  // If I opened the form from a shared link there is no page before, then I go to the map
+  const handleCancel = () => {
+    if (location.key === "default") {
+      navigate("/");
+    } else {
+      navigate(-1);
+    }
+  };
 
   // the message under the search bar if the town is not found
   const [searchMessage, setSearchMessage] = useState(null);
@@ -450,8 +464,12 @@ function PlaceForm(props) {
         {formError && <p className="ws-error-text place-form-error">{formError}</p>}
         {errorMessage && <p className="ws-error-text place-form-error">{errorMessage}</p>}
 
-        {/* I can't save while the photo is uploading, or the place would be saved without it */}
-        <button className="ws-btn ws-btn--accent" type="submit" disabled={isUploading}>{buttonText}</button>
+        {/* Cancel is a quiet glass pill, Save the coral main button. type="button", so Cancel never saves */}
+        <div className="place-form-buttons">
+          <button className="ws-btn ws-btn--outline" type="button" onClick={handleCancel}>Cancel</button>
+          {/* I can't save while the photo is uploading, or the place would be saved without it */}
+          <button className="ws-btn ws-btn--accent" type="submit" disabled={isUploading}>{buttonText}</button>
+        </div>
       </form>
     </div>
   );

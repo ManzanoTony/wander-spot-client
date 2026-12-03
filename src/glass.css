@@ -399,6 +399,27 @@ body {
   margin-top: 0;
 }
 
+/* Cancel and Save at the end of the form: Save takes the rest of the row, it's the main button */
+.place-form-buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.place-form-buttons .ws-btn--accent {
+  flex: 1;
+}
+
+/* Cancel: white glass, like the other quiet buttons */
+.place-form-buttons .ws-btn--outline {
+  background: var(--glass-white);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+}
+
 /* 24px under Back: the title belongs to the form under it, so it gets more space above than below */
 .place-form-wrapper .back-pill {
   margin-bottom: 24px;
