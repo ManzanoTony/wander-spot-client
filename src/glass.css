@@ -692,6 +692,52 @@ body::before {
   }
 }
 
+/* ---------- the pin of the card under the mouse ---------- */
+
+/* only on computers with a mouse (phones have no hover). PlaceMap.jsx adds "pin-active" to the pin.
+   "scale" and "translate" are separate from "transform", so they don't break the drop animation */
+@media (hover: hover) {
+  .leaflet-marker-icon .map-pin {
+    transform-origin: 50% 95%; /* it grows from its tip, so the tip stays on the place */
+    transition: scale 200ms ease-out;
+  }
+
+  .leaflet-marker-icon.pin-active .map-pin {
+    scale: 1.35;
+  }
+
+  /* turquoise instead of coral, a bit stronger so it stands out */
+  .leaflet-marker-icon.pin-active .map-pin > path:first-of-type {
+    fill: var(--ws-turquoise);
+    fill-opacity: 0.95;
+  }
+
+  /* the blur layer has the normal size, so I hide it while the pin is big */
+  .leaflet-marker-icon.pin-active .pin-blur {
+    display: none;
+  }
+}
+
+/* one small hop. I keep the drop animation first in the list, so it doesn't play again
+   when the class goes away. Not with "Reduce motion": there the pin only grows and changes color */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .leaflet-marker-icon.pin-active .map-pin {
+    animation: ws-pin-drop 650ms var(--ease-out) backwards, pin-hop 450ms ease-out;
+  }
+}
+
+@keyframes pin-hop {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -8px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
 /* ---------- the filter sheet on phones ---------- */
 
 @media (max-width: 899px) {

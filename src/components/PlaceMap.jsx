@@ -203,6 +203,32 @@ function PlaceMap(props) {
   const center = props.center || [40.0, -3.7];
   const zoom = props.zoom || 6;
 
+  // ---------- the pin of the card under the mouse ----------
+
+  // I keep every place marker here, by the id of the place, so I can find one pin later
+  const markerRefs = useRef({});
+
+  // when the mouse is over a card in the list, its pin gets the class "pin-active":
+  // bigger, turquoise and one small hop (style in glass.css). Only that one pin changes,
+  // the others stay as they are. When the mouse leaves, the cleanup takes the class away
+  useEffect(() => {
+    if (!props.hoveredPlaceId) {
+      return;
+    }
+
+    const marker = markerRefs.current[props.hoveredPlaceId];
+    if (!marker || !marker.getElement()) {
+      return;
+    }
+
+    const pinElement = marker.getElement();
+    pinElement.classList.add("pin-active");
+
+    return () => {
+      pinElement.classList.remove("pin-active");
+    };
+  }, [props.hoveredPlaceId]);
+
   // ---------- which map images (tiles) I use ----------
 
   // MapTiler gives the modern map and the satellite photos, sharp on Retina screens.
@@ -286,8 +312,17 @@ function PlaceMap(props) {
           pinIcon = visitedPin;
         }
 
+        // zIndexOffset brings the highlighted pin in front of the pins next to it
         return (
-          <Marker key={eachPlace._id} position={[eachPlace.latitude, eachPlace.longitude]} icon={pinIcon}>
+          <Marker
+            key={eachPlace._id}
+            position={[eachPlace.latitude, eachPlace.longitude]}
+            icon={pinIcon}
+            zIndexOffset={props.hoveredPlaceId === eachPlace._id ? 1000 : 0}
+            ref={(marker) => {
+              markerRefs.current[eachPlace._id] = marker;
+            }}
+          >
             <Popup>
               <p>
                 <b>{eachPlace.name}</b>

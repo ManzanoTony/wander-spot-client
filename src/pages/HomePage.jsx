@@ -24,6 +24,9 @@ function HomePage() {
 
   const [places, setPlaces] = useState(null);
 
+  // the place whose card has the mouse over it, so the map can highlight its pin (null = none)
+  const [hoveredPlaceId, setHoveredPlaceId] = useState(null);
+
   // When I open a place this page closes and forgets everything. So I keep the list or map choice,
   // the filters and the scroll of the list in sessionStorage (it lasts until the tab is closed),
   // and when I come back I start from there
@@ -266,7 +269,7 @@ function HomePage() {
       <div className={layoutClass}>
         {/* the map is the background, everything else floats on top of it */}
         <div className="home-map">
-          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} onViewChange={handleViewChange} />
+          <PlaceMap places={places} flyTarget={flyTarget} flyOffsetX={flyOffsetX} userPosition={userPosition} mapStyle={mapStyle} fitToPlaces={true} fitPaddingLeft={listCover} onViewChange={handleViewChange} hoveredPlaceId={hoveredPlaceId} />
         </div>
 
         {/* shows where I am on the map */}
@@ -325,7 +328,14 @@ function HomePage() {
           {places.length > 0 && <p className="home-count">{countText}</p>}
 
           {places.map((eachPlace) => {
-            return <PlaceCard key={eachPlace._id} place={eachPlace} />;
+            return (
+              <PlaceCard
+                key={eachPlace._id}
+                place={eachPlace}
+                onHover={setHoveredPlaceId}
+                onLeave={() => setHoveredPlaceId(null)}
+              />
+            );
           })}
 
           {/* the home page has no footer (the map fills the screen), so About and Contact are here */}

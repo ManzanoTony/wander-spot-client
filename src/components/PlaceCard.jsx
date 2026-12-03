@@ -36,8 +36,30 @@ function PlaceCard(props) {
   // I only show the first 3 features, so the card stays small
   const someFeatures = place.features.slice(0, 3);
 
+  // when the mouse is over the card (or the keyboard is on it), I tell the page which place it is,
+  // so the map can make its pin bigger. Only the home and My places pages send these props
+  const handleMouseEnter = () => {
+    if (props.onHover) {
+      props.onHover(place._id);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (props.onLeave) {
+      props.onLeave();
+    }
+  };
+
   return (
-    <Link to={`/places/${place._id}`} className="place-card" title={place.name}>
+    <Link
+      to={`/places/${place._id}`}
+      className="place-card"
+      title={place.name}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleMouseEnter}
+      onBlur={handleMouseLeave}
+    >
       {/* a square photo on the left. Nothing covers it, the rating and my pin are next to the name */}
       <div className="place-card-photo">
         {/* loading lazy: the browser only downloads the photo when the card is about to show on the screen */}
