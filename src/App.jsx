@@ -121,6 +121,33 @@ function App() {
     };
   }, []);
 
+  // every scroll bar of the app only shows while I scroll (the sand bar in glass.css).
+  // "true" at the end listens to every box that scrolls (the page, the list, the filters...), not only the page
+  useEffect(() => {
+    const handleScroll = (e) => {
+      // when the whole page scrolls, the bar belongs to the html element
+      let element = e.target;
+      if (element === document) {
+        element = document.documentElement;
+      }
+
+      element.classList.add("is-scrolling");
+
+      // the timer starts again on every scroll, so the bar hides 1 second after the scrolling stops.
+      // I keep the timer on the element itself, so each box has its own
+      clearTimeout(element.scrollTimer);
+      element.scrollTimer = setTimeout(() => {
+        element.classList.remove("is-scrolling");
+      }, 1000);
+    };
+
+    document.addEventListener("scroll", handleScroll, true);
+
+    return () => {
+      document.removeEventListener("scroll", handleScroll, true);
+    };
+  }, []);
+
   return (
     // app-layout keeps the footer at the bottom of the screen, even on short pages (style in glass.css)
     <div className="app-layout">

@@ -246,6 +246,23 @@
   animation: none;
 }
 
+/* ---------- The filter sheet slides up on phones ---------- */
+
+@media (max-width: 899px) {
+  .filter-panel {
+    animation: ws-sheet-up 320ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes ws-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 /* ---------- "Reduce motion": no animations at all ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -258,7 +275,8 @@
   .ws-toast,
   .ws-toast--leaving,
   .ws-star-pop,
-  .ws-error-text {
+  .ws-error-text,
+  .filter-panel {
     animation: none;
   }
 

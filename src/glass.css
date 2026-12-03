@@ -188,38 +188,42 @@ body {
   border-color: rgba(255, 255, 255, 0.8);
 }
 
-/* the scroll bar of the list: no white lane behind it, and a thin round sand bar
-   that only shows while I scroll (HomePage adds is-scrolling for 1 second) */
+/* every scroll bar of the app (the page, the list, the filters...): no lane behind it,
+   and a thin round sand bar that only shows while I scroll (App.jsx adds is-scrolling for 1 second) */
 /* only Firefox uses these two, the other browsers use the rules below */
 @supports not selector(::-webkit-scrollbar) {
-  .home-list {
+  * {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent; /* hidden when I'm not scrolling */
   }
 
-  .home-list.is-scrolling {
+  .is-scrolling {
     scrollbar-color: #E9C98A transparent; /* sand bar, no lane */
   }
 }
 
 /* Chrome, Safari and Samsung Internet */
-.home-list::-webkit-scrollbar {
+::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
-/* the margin keeps the bar away from the round corners at the top and the bottom */
-.home-list::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
   background: transparent;
-  margin: 24px 0;
 }
 
-.home-list::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb {
   background: transparent;
   border-radius: 999px;
 }
 
-.home-list.is-scrolling::-webkit-scrollbar-thumb {
+.is-scrolling::-webkit-scrollbar-thumb {
   background: #E9C98A;
+}
+
+/* the margin keeps the bar of the list away from its round corners at the top and the bottom */
+.home-list::-webkit-scrollbar-track {
+  margin: 24px 0;
 }
 
 /* people who turn on "Reduce transparency" on their phone or Mac get solid colors */
@@ -330,12 +334,7 @@ body {
     z-index: 2;
     width: min(560px, calc(100% - 416px));
     max-height: calc(100% - 80px);
-    overflow-y: auto;
     margin: 0;
-    background: rgba(255, 255, 255, 0.7);
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    backdrop-filter: blur(16px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.6);
   }
 }
 
@@ -593,6 +592,46 @@ body {
   }
 }
 
+/* ---------- the filter sheet on phones ---------- */
+
+@media (max-width: 899px) {
+  /* the glass is the same as the list (the "glass" class), only the shadow goes up because the sheet is at the bottom */
+  .filter-panel {
+    border-bottom: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 -10px 30px rgba(15, 92, 99, 0.2);
+  }
+
+  /* the small grab bar on top, so it looks like a sheet I can put away */
+  .filter-panel::before {
+    content: "";
+    align-self: center;
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(15, 92, 99, 0.25);
+  }
+}
+
+/* the x to close: a small round glass button */
+.filter-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--glass-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(15, 92, 99, 0.14);
+  cursor: pointer;
+}
+
 /* ---------- the buttons in the filter panel ---------- */
 
 /* Clear: white glass, like Filters */
@@ -606,9 +645,10 @@ body {
     0 4px 14px rgba(15, 92, 99, 0.14);
 }
 
-/* Apply: turquoise glass, like Search */
+/* Show 15 places: turquoise glass, stronger than Search because it sits on the light panel
+   (at 0.7 the white text was too pale to read well) */
 .filter-panel .ws-btn:not(.ws-btn--outline) {
-  background: rgba(15, 124, 130, 0.7);
+  background: rgba(15, 124, 130, 0.92);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -618,6 +658,13 @@ body {
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .filter-panel,
+  .filter-close {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .filter-panel .ws-btn--outline {
     background: var(--color-surface);
     -webkit-backdrop-filter: none;
@@ -636,6 +683,7 @@ body {
 .satellite-on .map-search input,
 .satellite-on .home-toolbar .ws-btn--outline,
 .satellite-on .home-list,
+.satellite-on .filter-panel,
 .satellite-on .leaflet-bar,
 .satellite-on .leaflet-control-attribution,
 .satellite-on .locate-button,
@@ -646,6 +694,7 @@ body {
 .map-search input,
 .home-toolbar .ws-btn--outline,
 .home-list,
+.filter-panel,
 .home-map .leaflet-bar,
 .leaflet-container .leaflet-control-attribution,
 .locate-button,

@@ -51,21 +51,46 @@
   height: 18px;
 }
 
-/* the filter panel. On phones it covers the whole screen, so it's easy to tap.
-   z-index puts it on top of the map (Leaflet uses numbers up to 1000) */
+/* the filter panel. Phones and iPad portrait: a sheet that comes up from the bottom over the map,
+   like on Airbnb and Google Maps. The title stays on top, the buttons at the bottom, only the middle scrolls.
+   z-index puts it on top of the map and the BottomNav (Leaflet uses numbers up to 1000) */
 .filter-panel {
   position: fixed;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 2000;
-  overflow-y: auto;
-  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh; /* the top of the map still shows, so I know I'm still on the map */
+  padding: var(--space-2) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
   background: var(--color-surface);
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+}
+
+.filter-header h2 {
+  margin: 0;
+}
+
+/* the middle part: Type, Features and Visited. min-height 0 lets it get smaller and scroll */
+.filter-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  padding-bottom: var(--space-2);
 }
 
-.filter-panel > label {
+.filter-body > label {
   font-weight: 700;
   margin-top: var(--space-3);
 }
@@ -73,21 +98,43 @@
 .filter-buttons {
   display: flex;
   gap: var(--space-3);
-  margin-top: var(--space-4);
+  padding-top: var(--space-3);
 }
 
-/* on big screens the panel is a white box above the list and the map */
+/* on phones "Show 15 places" takes the rest of the row, it's the main button */
+.filter-buttons .ws-btn:last-child {
+  flex: 1;
+}
+
+/* an invisible layer over the map behind the sheet: tapping the map closes the filters.
+   It's not dark, so the glass of the sheet looks the same as the glass of the list */
+.filter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1999;
+}
+
+/* big screens: the panel is a card next to the list (its place and glass are in glass.css),
+   no dark layer, and the buttons on the right */
 @media (min-width: 900px) {
   .filter-panel {
-    position: static;
-    margin-bottom: var(--space-4);
-    border: 1px solid var(--color-border);
+    right: auto;
+    bottom: auto;
+    max-height: none;
+    padding: var(--space-4) var(--space-5) var(--space-5);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+  }
+
+  .filter-backdrop {
+    display: none;
   }
 
   .filter-buttons {
     justify-content: flex-end;
+  }
+
+  .filter-buttons .ws-btn:last-child {
+    flex: none;
   }
 }
 

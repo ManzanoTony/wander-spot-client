@@ -61,27 +61,14 @@ function HomePage() {
   // the filter panel is closed until I tap "Filters"
   const [showFilters, setShowFilters] = useState(false);
 
-  // true while the list is scrolling, so the sand scroll bar shows
-  const [isScrolling, setIsScrolling] = useState(false);
-
-  // useRef keeps the timer between renders without showing anything on screen
-  const scrollTimer = useRef(null);
-
   // the list box, so I can put its scroll back where it was
   const listRef = useRef(null);
   const scrollRestored = useRef(false);
 
+  // the sand scroll bar that shows while I scroll is done for the whole app in App.jsx
   const handleListScroll = (e) => {
-    setIsScrolling(true);
-
     // how far down the list I am, for when I come back from a place
     sessionStorage.setItem("homeScroll", e.target.scrollTop);
-
-    // the timer starts again on every scroll, so the bar hides 1 second after the scrolling stops
-    clearTimeout(scrollTimer.current);
-    scrollTimer.current = setTimeout(() => {
-      setIsScrolling(false);
-    }, 1000);
   };
 
   // where the map should fly after a search, and the message if nothing was found
@@ -253,12 +240,6 @@ function HomePage() {
   // the map moves half of that, so a place I fly to shows in the middle of the free part
   const flyOffsetX = listCover / 2;
 
-  // is-scrolling shows the sand scroll bar (the style is in glass.css)
-  let listClass = "home-list glass";
-  if (isScrolling) {
-    listClass = "home-list glass is-scrolling";
-  }
-
   // the satellite photos are dark, so the glass gets whiter to keep the text easy to read
   let layoutClass = "home-layout show-" + view;
   if (mapStyle === "satellite") {
@@ -304,6 +285,9 @@ function HomePage() {
           <MessageDialog message={locationMessage} handleClose={() => setLocationMessage(null)} />
         )}
 
+        {/* phones: an invisible layer over the map behind the filters. Tapping the map closes them, like the x */}
+        {showFilters && <div className="filter-backdrop" onClick={() => setShowFilters(false)}></div>}
+
         {showFilters && (
           <FilterPanel
             filterType={filterType}
@@ -313,11 +297,12 @@ function HomePage() {
             filterVisited={filterVisited}
             setFilterVisited={setFilterVisited}
             closePanel={() => setShowFilters(false)}
+            placeCount={places.length}
           />
         )}
 
         {/* the list floats on the map as a glass panel */}
-        <div className={listClass} onScroll={handleListScroll} ref={listRef}>
+        <div className="home-list glass" onScroll={handleListScroll} ref={listRef}>
           {places.length === 0 && <p>{emptyMessage}</p>}
           {places.length > 0 && <p className="home-count">{countText}</p>}
 
