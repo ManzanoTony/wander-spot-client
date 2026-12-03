@@ -767,8 +767,10 @@ body {
     color: var(--color-text);
   }
 
-  /* space at the bottom of every page, so the last thing is not hidden behind the BottomNav */
-  body {
+  /* space at the bottom of every page, so the last thing is not hidden behind the BottomNav
+     (or the Directions and Share bar of a place). Only when one of the two bars is really there:
+     while a place is loading there is no bar, so the footer can go all the way down */
+  body:has(.bottom-nav, .details-action-bar) {
     padding-bottom: calc(var(--bottomnav-h) + 8px + env(safe-area-inset-bottom));
   }
 
@@ -1412,9 +1414,10 @@ body {
   flex: 1;
 }
 
-/* phones and iPad portrait: the space of the bottom menu is not part of the app height */
+/* phones and iPad portrait: the space of the bottom menu is not part of the app height
+   (only when a bottom bar is there, the same as the padding of the body) */
 @media (max-width: 899px) {
-  .app-layout {
+  body:has(.bottom-nav, .details-action-bar) .app-layout {
     min-height: calc(100dvh - 8px - var(--bottomnav-h) - 8px - env(safe-area-inset-bottom));
   }
 }
