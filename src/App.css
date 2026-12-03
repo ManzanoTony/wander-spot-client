@@ -95,6 +95,12 @@
   margin-top: var(--space-3);
 }
 
+/* the middle part scrolls, so nothing inside may get squeezed to make it fit.
+   Without this, Safari on the iPhone made the Type box too low and cut the text */
+.filter-body > * {
+  flex-shrink: 0;
+}
+
 .filter-buttons {
   display: flex;
   gap: var(--space-3);

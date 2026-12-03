@@ -327,13 +327,15 @@ body {
     height: auto;
   }
 
+  /* the panel has the same top and bottom as the list, so they look like two columns.
+     The buttons stay at the bottom and only the middle scrolls if the window is low */
   .home-layout .filter-panel {
     position: absolute;
     top: 68px;
+    bottom: 12px;
     left: 404px;
     z-index: 2;
     width: min(560px, calc(100% - 416px));
-    max-height: calc(100% - 80px);
     margin: 0;
   }
 }
