@@ -1,45 +1,27 @@
 import { createContext, useEffect, useState } from "react";
 
-// the light or dark look of the whole app.
-// themeChoice is what the user picked: "auto" (follows the phone or computer), "light" or "dark".
-// theme is what really shows now: "light" or "dark" (the map uses it for its dark tiles)
+// the light or dark look of the whole app: "light" (the start) or "dark".
+// The choice is remembered in the browser, so the app opens the same way next time
 const ThemeContext = createContext();
 
 function ThemeWrapper(props) {
 
-  // the choice is remembered in the browser. The first time it's "auto"
-  const [themeChoice, setThemeChoice] = useState(localStorage.getItem("themeChoice") || "auto");
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme || "light");
+  // only "dark" is kept as dark, anything else (also an old "auto") starts light
+  let startTheme = "light";
+  if (localStorage.getItem("themeChoice") === "dark") {
+    startTheme = "dark";
+  }
+  const [theme, setTheme] = useState(startTheme);
 
+  // every time the theme changes, the CSS gets it (data-theme on the html element) and I remember it
   useEffect(() => {
-    // this tells me if the phone or computer is in dark mode right now
-    const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const applyTheme = () => {
-      let newTheme = themeChoice;
-      if (themeChoice === "auto") {
-        newTheme = darkMedia.matches ? "dark" : "light";
-      }
-      // the CSS reads data-theme on the html element (index.css and glass.css)
-      document.documentElement.dataset.theme = newTheme;
-      setTheme(newTheme);
-    };
-
-    applyTheme();
-    localStorage.setItem("themeChoice", themeChoice);
-
-    // on "auto" the app changes by itself when the phone switches to dark mode at night
-    darkMedia.addEventListener("change", applyTheme);
-
-    return () => {
-      darkMedia.removeEventListener("change", applyTheme);
-    };
-  }, [themeChoice]);
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("themeChoice", theme);
+  }, [theme]);
 
   const passedContext = {
-    themeChoice,
-    setThemeChoice,
     theme,
+    setTheme,
   };
 
   return (
