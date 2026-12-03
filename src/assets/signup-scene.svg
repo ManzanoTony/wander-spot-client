@@ -331,5 +331,4 @@
   <!-- glass on top of the whole scene -->
   <rect width="600" height="500" fill="url(#glassShine)" />
   <rect width="600" height="500" fill="url(#glassEdge)" />
-  <path d="M22 120 Q24 28 112 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round" />
 </svg>
