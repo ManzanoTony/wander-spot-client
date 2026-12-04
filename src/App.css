@@ -273,8 +273,6 @@ main:has(> .loader) {
   text-decoration: none;
 }
 
-/* coral border on hover, like a chosen pin */
-
 /* the been there / want to go tag on the cards */
 .place-tag {
   display: inline-block;
