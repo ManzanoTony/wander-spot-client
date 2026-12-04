@@ -2384,3 +2384,14 @@ body::before {
     0 2px 6px rgba(0, 0, 0, 0.35),
     0 16px 40px rgba(0, 0, 0, 0.5);
 }
+
+/* the x and the arrows of the big photo viewer: dark glass with a light icon at night
+   (the white buttons of light mode had light icons on them, so they couldn't be seen) */
+[data-theme="dark"] .viewer-button {
+  color: var(--color-text);
+  background: rgba(20, 56, 61, 0.92);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+}
