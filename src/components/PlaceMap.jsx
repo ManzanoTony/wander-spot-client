@@ -323,12 +323,11 @@ function PlaceMap(props) {
               markerRefs.current[eachPlace._id] = marker;
             }}
           >
+            {/* the class names give it the look of the app (glass.css), Leaflet's own look is plain */}
             <Popup>
-              <p>
-                <b>{eachPlace.name}</b>
-              </p>
-              <p>{eachPlace.type}</p>
-              <Link to={`/places/${eachPlace._id}`}>See details</Link>
+              <p className="popup-name">{eachPlace.name}</p>
+              <p className="popup-type">{eachPlace.type}</p>
+              <Link className="popup-link" to={`/places/${eachPlace._id}`}>See details</Link>
             </Popup>
           </Marker>
         );
