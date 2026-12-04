@@ -101,6 +101,17 @@ src/
    npm run dev
    ```
 
+Guiding and learning
+
+YouTube channel https://www.youtube.com/@BroCodez (Bro Code).
+https://www.w3schools.com/js/
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+Ironhack guides, materials, and teachers.
+Other Ironhack fellow students.
+AI use:
+
+Claude: for debugging, concepts explanation, guiding through some logics, and animation image generation and css. 
+
 ## Author
 
 Gregory Manzano ([ManzanoTony](https://github.com/ManzanoTony)), Ironhack Full Stack Web Development bootcamp, 2026.
