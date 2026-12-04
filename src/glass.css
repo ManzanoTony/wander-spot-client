@@ -514,22 +514,32 @@ body::before {
   }
 }
 
-/* the Use my location button in the search row of the add and edit form, a white glass pill */
+/* the Use my location button after Search in the add and edit form, a white glass pill.
+   A bit more space before it, so it looks like its own button and not part of the search */
 .place-form-locate {
   flex: none;
   gap: 6px;
+  margin-left: var(--space-2);
   padding: 0 var(--space-3);
 }
 
-/* phones: only the icon, so the search box keeps enough room */
+/* phones: the search box and Search on the first row, Use my location (with its words) on a row under them.
+   A grid with 2 columns: the box takes the free space, Search is as wide as its word */
 @media (max-width: 899px) {
-  .place-form-locate {
-    width: var(--map-btn);
-    padding: 0;
+  .place-form-map .map-search {
+    display: grid;
+    grid-template-columns: 1fr auto;
   }
 
-  .place-form-locate .locate-text {
-    display: none;
+  /* the button and the error message take the whole second row, the button stays on the left */
+  .place-form-locate,
+  .place-form-map .map-search-message {
+    grid-column: 1 / -1;
+  }
+
+  .place-form-locate {
+    justify-self: start;
+    margin-left: 0;
   }
 }
 

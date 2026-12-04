@@ -279,15 +279,15 @@ function PlaceForm(props) {
         {/* search a town to move the map there, then tap the spot. It's outside the place form
             (a form can't be inside another form) */}
         <MapSearchBar handleSearch={handleSearch} message={searchMessage}>
-          {/* type="button", so it doesn't start the search. On phones only the icon shows (CSS) */}
-          <button className="ws-btn ws-btn--outline place-form-locate" type="button" onClick={handleUseMyLocation} aria-label="Use my location">
+          {/* type="button", so it doesn't start the search. On phones it goes on its own row under the search box (CSS) */}
+          <button className="ws-btn ws-btn--outline place-form-locate" type="button" onClick={handleUseMyLocation}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2"
               strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="6" />
               <circle cx="12" cy="12" r="2" fill="currentColor" />
               <path d="M12 2 L12 5 M12 19 L12 22 M2 12 L5 12 M19 12 L22 12" />
             </svg>
-            <span className="locate-text">My location</span>
+            <span className="locate-text">Use my location</span>
           </button>
         </MapSearchBar>
 
