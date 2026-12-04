@@ -1,9 +1,17 @@
+import { useEffect } from "react";
 import aboutPhoto from "../assets/about-us.jpg";
 import BackButton from "../components/BackButton";
 
 // who we are and why we made WanderSpot. Public, no login needed.
 // To write to us there is the Contact button in the footer
 function AboutPage() {
+
+  // the page keeps the scroll of the page before, so I go back to the top (the photo) when it opens.
+  // "instant" so it jumps there and doesn't slide down the whole text
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   return (
     <div className="about-wrapper">
       <BackButton />

@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
-import placeholderImg from "../assets/place-placeholder-glass.svg";
+import placeholderImg from "../assets/logo-badge-glass.svg";
 import photoSize from "../utils/photoSize";
 import { PinIcon } from "./NavIcons";
 

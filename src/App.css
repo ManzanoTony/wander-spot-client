@@ -319,9 +319,10 @@ main:has(> .loader) {
   border-radius: var(--radius-sm);
 }
 
-/* no photo yet: the whole badge drawing shows on its aqua background */
+/* no photo yet: my round badge, big in the middle of the aqua box (the padding is the space around it) */
 .place-card img.place-card-placeholder {
   object-fit: contain;
+  padding: 14px;
   background: var(--ws-aqua);
 }
 
